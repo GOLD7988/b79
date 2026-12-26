@@ -35,8 +35,10 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   float R = r0 * SPREAD;
   vec3 acc = inputColor.rgb; float wsum = 1.0;
   if (R > 0.5) {
-    for (int i = 0; i < TAPS; i++) {
-      float rr = sqrt((float(i) + 0.5) / float(TAPS)) * R;
+    // at least one tap per covered pixel; small discs do not need the full pattern
+    int n = int(clamp(ceil(R * R * 1.2) + 8.0, 10.0, float(TAPS)));
+    for (int i = 0; i < n; i++) {
+      float rr = sqrt((float(i) + 0.5) / float(n)) * R;
       float a = float(i) * GOLDEN + ROT;
       vec2 suv = uv + vec2(cos(a), sin(a)) * rr * texelSize;
       float ds = distAt(suv);
