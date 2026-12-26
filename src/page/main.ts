@@ -55,6 +55,6 @@ const render = async (w: number, h: number) => {
 };
 saveBtns[0].onclick = () => render(1080, 1920); saveBtns[1].onclick = () => render(1440, 2560);
 setTimeout(() => {
-  try { film = new Film(canvas, ...PREV); t = 37.95; film.render(t); bar.value = String(t); say("اضغط تشغيل وشوف الفيلم كامل."); saveBtns.forEach((b) => (b.disabled = false)); play.disabled = bar.disabled = false; canvas.dataset.ready = "1"; requestAnimationFrame(loop); }
+  try { film = new Film(canvas, ...PREV); t = 38.55; film.render(t); bar.value = String(t); say("اضغط تشغيل وشوف الفيلم كامل."); saveBtns.forEach((b) => (b.disabled = false)); play.disabled = bar.disabled = false; canvas.dataset.ready = "1"; requestAnimationFrame(loop); }
   catch (e: any) { say(`ما اشتغل العرض ثلاثي الأبعاد على هذا الجهاز: ${e?.message ?? e}`); }
 }, 60);
