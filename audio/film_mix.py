@@ -197,7 +197,7 @@ duck = np.interp(np.arange(N), np.arange(len(sm)) * 64, sm)
 ir = make_ir(1.1, 5); mus = mus + .16 * convolve_st(mus, ir)[:, :N]; fx = fx + .06 * convolve_st(fx, ir)[:, :N]
 mus = hp(mus, 35); fx = hp(fx, 35)
 mus *= dbg(-23.5 - integrated(mus)); fx *= dbg(-23.0 - integrated(fx))
-mus *= dbg(-4.5) ** duck; fx *= dbg(-3.5) ** duck
+loud = np.interp(t, [29.3, 29.6, 32.7, 33.0, 53.4, 53.7, 59.2, 59.5], [0, .5, .5, 0, 0, 1, 1, 0]); mus *= dbg(-4.5) ** duck * dbg(-2.5) ** (duck * loud); fx *= dbg(-4.5) ** duck * dbg(-2.5) ** (duck * loud)
 fade = np.clip((DUR - t) / .35, 0, 1); y = (st(vo) + mus + fx) * fade
 y = np.tanh(y * 1.15) / 1.15; y *= dbg(-14.3 - integrated(y)); 
 pk = np.abs(y).max(); lim = dbg(-3.6)
