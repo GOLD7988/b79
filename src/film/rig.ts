@@ -12,15 +12,15 @@ export type Pose = {
   yaw: number; pitch: number; tilt: number; face: Face; hatOn: boolean; wind: number; t: number; foot: number; point: number;
 };
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-const pill = (a: P2, b: P2, ra: number, rb: number, n = 14): P2[] => {
+export const pill = (a: P2, b: P2, ra: number, rb: number, n = 14): P2[] => {
   const th = Math.atan2(b[1] - a[1], b[0] - a[0]), o: P2[] = [];
   for (let i = 0; i <= n; i++) { const k = th + Math.PI / 2 + (Math.PI * i) / n; o.push([a[0] + ra * Math.cos(k), a[1] + ra * Math.sin(k)]); }
   for (let i = 0; i <= n; i++) { const k = th - Math.PI / 2 + (Math.PI * i) / n; o.push([b[0] + rb * Math.cos(k), b[1] + rb * Math.sin(k)]); }
   return o;
 };
-const bez = (a: THREE.Vector3, k: THREE.Vector3, b: THREE.Vector3, n = 12) => new THREE.QuadraticBezierCurve3(a, k.clone().multiplyScalar(2).sub(a.clone().add(b).multiplyScalar(0.5)), b).getPoints(n);
+export const bez = (a: THREE.Vector3, k: THREE.Vector3, b: THREE.Vector3, n = 12) => new THREE.QuadraticBezierCurve3(a, k.clone().multiplyScalar(2).sub(a.clone().add(b).multiplyScalar(0.5)), b).getPoints(n);
 
-export type HeadLook = { skin: string; hat: string; hatKind: "helmet" | "cap" | "pilot" | "beanie" | "none"; hair: string; seed: number; moustache?: string; long?: boolean; bun?: boolean; glasses?: boolean; headset?: boolean; beard?: string; bald?: boolean };
+export type HeadLook = { skin: string; hat: string; hatKind: "helmet" | "cap" | "pilot" | "beanie" | "none"; hair: string; seed: number; moustache?: string; long?: boolean; bun?: boolean; glasses?: boolean; headset?: boolean; beard?: string; bald?: boolean; neat?: boolean };
 /** features sit on the head sphere and slide round it as the head turns */
 export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THREE.Vector3; u: THREE.Vector3 }, cam: { r: THREE.Vector3; u: THREE.Vector3; back: THREE.Vector3 },
   L: HeadLook, F: Face, hatOn: boolean, light: number, wind: number) => {
@@ -42,7 +42,7 @@ export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THR
   };
   const dome = (b0: number, k: number, col: string, bangs: number) => {
     const rim: P2[] = [];
-    const N = 60, loop = Array.from({ length: N }, (_, i) => at((i / N) * Math.PI * 2, b0 + (bangs ? 0.07 * Math.sin((i / N) * Math.PI * 2 * 11) : 0), k));
+    const N = 60, loop = Array.from({ length: N }, (_, i) => at((i / N) * Math.PI * 2, b0 + (bangs ? (L.neat ? 0.055 * Math.sin((i / N) * Math.PI * 2 * 3 + 0.9) + 0.02 * Math.sin((i / N) * Math.PI * 2 * 9) : 0.07 * Math.sin((i / N) * Math.PI * 2 * 11)) : 0), k));
     const st = loop.findIndex((q, i) => q.z > 0 && loop[(i + N - 1) % N].z <= 0); if (st < 0) return [];
     for (let i = 0; i < N && loop[(st + i) % N].z > 0; i++) { const q = loop[(st + i) % N]; rim.push([q.x, q.y]); }
     if (rim.length < 3) return [];
@@ -59,10 +59,15 @@ export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THR
   if (L.bun) { const q = loc(-0.25 * fx, 1.16); p.ell(q[0], q[1], R * 0.36, R * 0.33, L.hair, ow * 0.9); }
   if ((hat === "helmet" || hat === "cap") && front < -0.1) visor(mul(L.hat, [0.75, 0.75, 0.8]));
   p.shadedFill(hp, L.skin, mul(L.skin, [0.8, 0.74, 0.84]), light, R, 0.4);
-  if (!L.bald) p.clip(hp, () => { const side = (b: number) => 1.34 + 0.62 * clamp(-b / 0.62) ** 1.6, row = (k: number) => Array.from({ length: 13 }, (_, j) => { void k; const b = -0.62 + j * 0.15, s = side(b); return at(lerp(s, 2 * Math.PI - s, Math.min(k, 1)), b); }); for (let i = 0; i < 30; i++) { const e0 = row(i / 30), e1 = row((i + 1.1) / 30); for (let j = 0; j < 12; j++) { const q = [e0[j], e1[j], e1[Math.min(12, j + 1)], e0[Math.min(12, j + 1)]]; if (q.every((v) => v.z > -0.12)) { const pts = q.map((v) => [v.x, v.y] as P2); p.poly(pts, L.hair, 0); p.stroke([...pts, pts[0]], 0.9 * u, L.hair); } } } });
+  const backHair = () => p.clip(hp, () => { const side = (b: number) => 1.34 + 0.62 * clamp(-b / 0.62) ** 1.6, row = (k: number) => Array.from({ length: 13 }, (_, j) => { void k; const b = -0.62 + j * 0.15, s = side(b); return at(lerp(s, 2 * Math.PI - s, Math.min(k, 1)), b); }); for (let i = 0; i < 30; i++) { const e0 = row(i / 30), e1 = row((i + 1.1) / 30); for (let j = 0; j < 12; j++) { const q = [e0[j], e1[j], e1[Math.min(12, j + 1)], e0[Math.min(12, j + 1)]]; if (q.every((v) => v.z > -0.12)) { const pts = q.map((v) => [v.x, v.y] as P2); p.poly(pts, L.hair, 0); p.stroke([...pts, pts[0]], 0.9 * u, L.hair); } } } });
+  if (!L.bald) backHair();
   const eyeAt: { q: ReturnType<typeof at>; s: number; kx: number }[] = [];
   p.clip(hp, () => {
-    if (L.beard) { const pts: P2[] = []; for (let i = -10; i <= 10; i++) { const q = at(i / 10 * 1.35, -0.12 - 0.12 * Math.cos((i / 10) * Math.PI), 1); pts.push([q.x, q.y]); } if (front > -0.2) p.poly([...pts, loc(1.3, -1.3), loc(-1.3, -1.3)], L.beard, 3 * u); }
+    if (L.beard) { // jaw hair as a patch on the sphere: complete from the front, three-quarter and side
+      const top = (a: number) => { const x = Math.abs(a); const k = clamp((x - 0.3) / 1.2); return -0.25 + 0.05 * Math.cos(Math.min(x, 0.5) * 6.28) + 0.4 * k * k * (3 - 2 * k); }, cells: P2[][] = [];
+      for (let i = -24; i < 24; i++) for (let j = 0; j < 9; j++) { const a0 = (i / 24) * 1.5, a1 = ((i + 1) / 24) * 1.5, b = (a: number, n: number) => lerp(top(a), -1.45, n / 9), q = [at(a0, b(a0, j)), at(a1, b(a1, j)), at(a1, b(a1, j + 1)), at(a0, b(a0, j + 1))]; if (q.every((v) => v.z > -0.14)) cells.push(q.map((v) => [v.x, v.y] as P2)); }
+      cells.forEach((q) => p.stroke([...q, q[0]], 5 * u)); cells.forEach((q) => { p.poly(q, L.beard!, 0); p.stroke([...q, q[0]], 0.9 * u, L.beard!); });
+    }
     // cheeks on a real smile
     const joy = clamp((F.curve - 0.5) * 2) * clamp(F.w); if (joy > 0.05) for (const s of [-1, 1]) { const q = at(s * 0.62, -0.26); if (q.z > 0.1) { p.g.globalAlpha = 0.38 * joy; p.ell(q.x, q.y, 9 * u * q.kx, 6 * u, "#ff8f7a", 0); p.g.globalAlpha = 1; } }
     for (const s of [-1, 1]) {
@@ -95,7 +100,7 @@ export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THR
   });
   p.inkRing(hp, ow, thick);
   // hats and hair
-  if (hat === "none" && !L.bald) { const pts = dome(0.58, 1.05, L.hair, 1); if (pts.length) p.inkRing(pts, ow * 0.95, thick); }
+  if (hat === "none" && !L.bald) { const pts = dome(0.58, 1.05, L.hair, 1); if (pts.length) p.inkRing(pts, ow * 0.95, thick); if (L.neat) backHair(); }
   if (hat === "helmet" || hat === "cap" || hat === "beanie") {
     const pts = dome(hat === "helmet" ? 0.56 : hat === "beanie" ? 0.6 : 0.62, hat === "beanie" ? 1.08 : 1.09, L.hat, 0);
     if (pts.length) {
@@ -256,18 +261,20 @@ export class Crowd {
   }
 }
 
-export type ALook = HeadLook & { shirt: string; shirtSh: string; pants?: string; shoe?: string; outfit: "pilot" | "hivis" | "plain" | "stripes" | "tee" | "kid"; accent?: string; bars?: number; scarf?: string; k?: number; fat?: number };
+export type ALook = HeadLook & { shirt: string; shirtSh: string; pants?: string; shoe?: string; outfit: "pilot" | "hivis" | "plain" | "stripes" | "tee" | "kid" | "sweater" | "coat"; under?: string; accent?: string; bars?: number; scarf?: string; k?: number; fat?: number };
 export type APose = {
   root: THREE.Vector3; by: number; hip?: number; sit?: number; lean?: number; side?: number; crouch?: number;
   /** hands in body space (side, up, forward); undefined = hanging. fingers: 0 fist, 1 thumb up, 2 pointing */
   hl?: number[]; hr?: number[]; gl?: number; gr?: number; feet?: number[][]; noLegs?: boolean;
   yaw: number; pitch: number; tilt: number; face: Face; t: number; hat?: boolean; wind?: number;
   /** extra drawing with the pen, sorted by depth: hand = "l" | "r" gives the prop its anchor */
+  /** draw the arms on a second card at hand depth (hands on desks, consoles, wheels) */
+  armsFront?: boolean;
   props?: { at: "l" | "r" | "chest"; z?: number; f: (p: Pen, x: number, y: number) => void }[];
 };
 /** standing / seated figure, same projected-skeleton idea as the cyclists */
 export class Actor {
-  static S = 2.9; mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; tex: THREE.CanvasTexture; pen: Pen; proxy = new THREE.Group(); used = false;
+  static S = 2.9; mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; tex: THREE.CanvasTexture; pen: Pen; proxy = new THREE.Group(); used = false; front: { mesh: THREE.Mesh; tex: THREE.CanvasTexture; pen: Pen } | null = null;
   constructor(public look: ALook, public res = 896) {
     const cv = document.createElement("canvas"); cv.width = cv.height = res; this.pen = new Pen(cv.getContext("2d")!); this.pen.ol = 0.02;
     this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 4;
@@ -279,7 +286,7 @@ export class Actor {
   draw(P: APose, camera: THREE.PerspectiveCamera, sun: THREE.Vector3, off = 0.12) {
     this.used = true;
     const L = this.look, K = L.k ?? 1, S = Actor.S * K, k = this.res / S, p = this.pen, g = p.g, fat = L.fat ?? 1;
-    const sit = P.sit ?? 0, hipY = (P.hip ?? lerp(0.8, 0.5, sit)) - (P.crouch ?? 0), bf = V(Math.sin(P.by), 0, Math.cos(P.by)), bs = V(Math.cos(P.by), 0, -Math.sin(P.by));
+    const sit = P.sit ?? 0, hipY = (P.hip ?? lerp(0.852, 0.5, sit)) - (P.crouch ?? 0), bf = V(Math.sin(P.by), 0, Math.cos(P.by)), bs = V(Math.cos(P.by), 0, -Math.sin(P.by));
     const W = (x: number, y: number, z: number) => P.root.clone().addScaledVector(bs, x * K).addScaledVector(bf, z * K).add(V(0, y * K, 0));
     const lean = P.lean ?? 0, sd = P.side ?? 0, hip = W(0, hipY, 0), neck = W(Math.sin(sd) * 0.5, hipY + 0.5 * Math.cos(sd) * Math.cos(lean), Math.sin(lean) * 0.5);
     const anchor = W(Math.sin(sd) * 0.3, hipY + 0.28, Math.sin(lean) * 0.25), dv = camera.position.clone().sub(anchor), dc = dv.length(), back = dv.normalize();
@@ -288,7 +295,7 @@ export class Actor {
     this.proxy.position.copy(hip); this.proxy.scale.setScalar(K);
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.res, this.res); g.setTransform(k * K, 0, 0, k * K, this.res / 2, this.res / 2);
     const X = (q: THREE.Vector3): P2 => { const d = q.clone().sub(anchor); return [d.dot(r) / K, -d.dot(u) / K]; }, D = (q: THREE.Vector3) => q.clone().sub(anchor).dot(back) / K;
-    const items: { z: number; f: () => void }[] = [], put = (z: number, f: () => void) => items.push({ z, f });
+    const items: { z: number; f: () => void }[] = [], put = (z: number, f: () => void) => items.push({ z, f }), arms: { z: number; f: (p: Pen) => void }[] = []; let reach = 0;
     const light = Math.atan2(-sun.dot(u), sun.dot(r)), thick = thickAngle(light), pants = L.pants ?? INK, shoe = L.shoe ?? "#2b2740";
     // legs
     if (!P.noLegs) for (const s of [-1, 1]) {
@@ -309,6 +316,8 @@ export class Actor {
         if (L.outfit === "pilot") { band(-0.34, 0.3, "#263056"); band(-0.1, 0.16, "#263056"); band(0.03, 0.05, "#171a33"); poly3([[-0.1, 0.03], [0.1, 0.03], [0.1, 0.0], [-0.1, 0.0]], "#ffc23a", 0.012); poly3([[-0.13, 1.02], [0.13, 1.02], [0.17, 0.42], [0, 0.26], [-0.17, 0.42]], L.accent ?? "#ff5a3c"); for (const s of [-1, 1]) poly3([[s * 0.1, 1.12], [s * 0.62, 1.0], [s * 0.28, 0.78]], "#ffffff"); poly3([[0.5, 0.62], [0.86, 0.62], [0.84, 0.4], [0.5, 0.4]], mul(L.shirt, [0.93, 0.92, 0.95]), 0.012); }
         else if (L.outfit === "hivis") { band(0.3, 0.085, "#ffe34d"); band(0.3, 0.035, "#f4f6ff"); band(0.68, 0.085, "#ffe34d"); band(0.68, 0.035, "#f4f6ff"); const z0 = T(0, 0), z1 = T(0, 1); if (z0.z > 0.05) p.stroke([X(z0.q), X(z1.q)], 0.014); }
         else if (L.outfit === "stripes") { for (const h of [0.1, 0.38, 0.66, 0.94]) band(h, 0.07, L.accent ?? "#fff3dc"); }
+        else if (L.outfit === "sweater") { band(-0.02, 0.035, mul(L.shirt, [0.78, 0.76, 0.84])); poly3([[-0.62, 1.1], [0.62, 1.1], [0.34, 0.86], [0, 0.66], [-0.34, 0.86]], L.under ?? "#fff3dc"); poly3([[-0.15, 1.05], [0.15, 1.05], [0.17, 0.78], [0, 0.66], [-0.17, 0.78]], L.accent ?? "#c8443a"); }
+        else if (L.outfit === "coat") { poly3([[-0.5, 1.1], [0.5, 1.1], [0.2, 0.7], [0, 0.35], [-0.2, 0.7]], L.under ?? "#fff3dc"); for (const s of [-1, 1]) poly3([[s * 0.5, 1.1], [s * 0.95, 1.0], [s * 0.7, 0.72], [s * 0.08, 0.36]], mul(L.shirt, [1.12, 1.12, 1.1])); const z0 = T(0.06, -0.3), z1 = T(0.06, 0.36); if (z0.z > 0.05) p.stroke([X(z0.q), X(z1.q)], 0.014); for (const h of [0.22, 0.02]) { const v = T(0.24, h); if (v.z > 0.1) p.dot(...X(v.q), 0.015); } }
         else if (L.outfit === "kid") { for (const h of [0.35, 0.68]) band(h, 0.08, L.accent ?? "#fff3dc"); }
         else if (L.outfit === "plain") { for (const s of [-1, 1]) poly3([[s * 0.06, 1.1], [s * 0.6, 1.0], [s * 0.24, 0.8]], L.accent ?? "#fff3dc"); for (const h of [0.6, 0.35, 0.1]) { const v = T(0, h); if (v.z > 0.1) p.dot(...X(v.q), 0.014); } }
         g.globalAlpha = 0.2; p.poly(pill([a[0] - Math.cos(light) * 0.17 * fat, a[1]], [b[0] - Math.cos(light) * 0.17 * fat, b[1]], 0.13 * fat, 0.11 * fat), "#2a1c50", 0); g.globalAlpha = 1;
@@ -329,17 +338,23 @@ export class Actor {
       const spec = s < 0 ? P.hl : P.hr, sh = T(s * 1.45, 0.82, 0.86).q, h3 = spec ?? [s * 0.27, hipY + 0.0, 0.05], hand = W(h3[0], h3[1], h3[2]), len = hand.distanceTo(sh) / K, out = clamp(0.26 - len * 0.3, 0.03, 0.2);
       const el = sh.clone().lerp(hand, 0.5).addScaledVector(bs, s * out * K).add(V(0, -out * 0.7 * K, 0)), z = Math.max((D(sh) + D(hand)) / 2, D(hand) - 0.1) + 0.1, gst = (s < 0 ? P.gl : P.gr) ?? 0, pr = P.props?.filter((q) => q.at === (s < 0 ? "l" : "r")) ?? [];
       const over = h3[1] > hipY + 0.42 && D(hand) > D(headC) - 0.05 ? D(headC) + 0.3 : -9; // a raised hand in front of the face stays in front
-      put(Math.max(z, over), () => {
+      reach = Math.max(reach, D(hand)); const arm = (p: Pen) => {
         const pts = bez(sh, el, hand, 12).map(X), hc = X(hand); p.stroke(pts, 0.082); p.stroke(pts, 0.046, L.outfit === "tee" || L.outfit === "kid" ? L.skin : L.shirt);
         pr.filter((q) => (q.z ?? 0) < 0).forEach((q) => q.f(p, hc[0], hc[1]));
         if (gst === 1) { p.stroke([hc, [hc[0], hc[1] - 0.12]], 0.075); p.stroke([hc, [hc[0], hc[1] - 0.12]], 0.04, L.skin); }
         if (gst === 2) { const n = pts[pts.length - 3], dx = hc[0] - n[0], dy = hc[1] - n[1], l = Math.hypot(dx, dy) || 1, tip: P2 = [hc[0] + (dx / l) * 0.14, hc[1] + (dy / l) * 0.14]; p.stroke([hc, tip], 0.068); p.stroke([hc, tip], 0.034, L.skin); }
         p.dot(hc[0], hc[1], 0.07); p.dot(hc[0], hc[1], 0.05, L.skin);
         pr.filter((q) => (q.z ?? 0) >= 0).forEach((q) => q.f(p, hc[0], hc[1]));
-      });
+      };
+      if (P.armsFront) arms.push({ z: Math.max(z, over), f: arm }); else put(Math.max(z, over), () => arm(p));
     }
     for (const q of P.props?.filter((q) => q.at === "chest") ?? []) { const v = T(0, 0.55, 1.05); put(D(v.q) + (q.z ?? 0.05), () => { const c = X(v.q); q.f(p, c[0], c[1]); }); }
     items.sort((a, b) => a.z - b.z).forEach((i) => i.f());
     this.tex.needsUpdate = true;
+    if (P.armsFront) {
+      if (!this.front) { const cv = document.createElement("canvas"); cv.width = cv.height = this.res; const tex = new THREE.CanvasTexture(cv), pen = new Pen(cv.getContext("2d")!); pen.ol = 0.02; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; const m = this.mat.clone(); m.map = tex; const mesh = new THREE.Mesh(this.mesh.geometry, m); mesh.layers.mask = this.mesh.layers.mask; this.mesh.parent?.add(mesh); this.front = { mesh, tex, pen }; }
+      const F = this.front, q = F.pen.g, o2 = Math.min(Math.max(of, reach * K + 0.06), dc * 0.8); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, this.res, this.res); q.setTransform(k * K, 0, 0, k * K, this.res / 2, this.res / 2); arms.sort((a, b) => a.z - b.z).forEach((a) => a.f(F.pen)); F.tex.needsUpdate = true;
+      F.mesh.position.copy(anchor).addScaledVector(back, o2); F.mesh.scale.setScalar(S * (dc - o2) / dc); F.mesh.quaternion.copy(this.mesh.quaternion); (F.mesh.material as THREE.MeshBasicMaterial).color.copy(this.mat.color); F.mesh.visible = true;
+    } else if (this.front) this.front.mesh.visible = false;
   }
 }

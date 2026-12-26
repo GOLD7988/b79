@@ -9,6 +9,7 @@ const M: Record<string, Partial<Face>> = {
   shock: { eye: 1, brow: 1.1, tilt: 0.4, open: 1.05, w: 0.72 }, scream: { eye: 1.12, brow: 1.2, tilt: 1, open: 1.5, w: 1.05, curve: -0.2, sweat: 1 }, stunned: { eye: 1, brow: 0.9, tilt: 0.25, w: 0.5, curve: -0.1 },
   grit: { eye: 0.62, lid: 0.12, brow: -0.5, tilt: -1.15, open: 0.62, w: 1.1, teeth: 1, sweat: 1 }, focus: { eye: 0.55, lid: 0.18, brow: -0.55, tilt: -1.2, w: 0.75, curve: 0.25, skew: 0.35 },
   smirk: { lid: 0.3, brow: 0.15, tilt: -0.5, asym: 0.75, w: 0.95, curve: 0.95, skew: 0.6 }, guilty: { eye: 0.85, brow: 0.8, tilt: 1.1, open: 0.5, w: 1.1, curve: 0.1, teeth: 1, sweat: 1 },
+  calm: { lid: 0.12, brow: 0.1, w: 0.5, curve: 0.05 }, read: { lid: 0.3, brow: -0.05, tilt: -0.2, w: 0.42, py: -0.7 }, tired: { lid: 0.5, brow: 0.15, tilt: 0.55, w: 0.5, curve: -0.5 }, sad: { lid: 0.25, brow: 0.45, tilt: 1, w: 0.62, curve: -1, py: -0.3 }, notice: { eye: 0.75, brow: 0.7, tilt: 0.1, w: 0.42, open: 0.12 }, awe: { eye: 1, brow: 1.05, tilt: 0.35, open: 0.5, w: 0.5 }, fear: { eye: 1.08, brow: 1, tilt: 1.1, open: 0.42, w: 0.8, curve: -0.7 }, serious: { eye: 0.35, lid: 0.15, brow: -0.15, tilt: -0.55, w: 0.6, curve: -0.25 },
   sleep: { lid: 1, brow: 0.1, tilt: 0.3, open: 0.4, w: 0.42 }, bite: { eye: 0, brow: 0.3, open: 1.0, w: 0.85, happy: 0 }, idea: { eye: 0.85, brow: 1.2, tilt: -0.1, open: 0.75, w: 1.05, curve: 1 },
 };
 const K: (keyof Face)[] = ["lid", "eye", "px", "py", "brow", "tilt", "open", "w", "curve", "happy", "teeth", "sweat", "asym", "skew"];

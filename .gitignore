@@ -9,3 +9,5 @@ voice/vo.wav
 __pycache__
 episodes/*/voice/audition
 episodes/*/voice/voice_parts
+episodes/*/voice/vo.wav
+episodes/*/voice/log.txt

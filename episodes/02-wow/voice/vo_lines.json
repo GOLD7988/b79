@@ -1,0 +1,1730 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 0.0,
+  "end": 3.368,
+  "text": "August fifteenth, nineteen seventy-seven."
+ },
+ {
+  "n": 1,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 3.668,
+  "end": 4.767,
+  "text": "Ohio."
+ },
+ {
+  "n": 2,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 5.067,
+  "end": 8.314,
+  "text": "It is night, and a machine is listening to the sky."
+ },
+ {
+  "n": 3,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 8.614,
+  "end": 10.517,
+  "text": "No one is in the room."
+ },
+ {
+  "n": 4,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 10.817,
+  "end": 14.846,
+  "text": "For seventy-two seconds, something rises out of the silence."
+ },
+ {
+  "n": 5,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 15.146,
+  "end": 16.936,
+  "text": "It grows stronger."
+ },
+ {
+  "n": 6,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 17.236,
+  "end": 18.127,
+  "text": "It peaks."
+ },
+ {
+  "n": 7,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 18.427,
+  "end": 21.375,
+  "text": "And then it fades, back into the dark."
+ },
+ {
+  "n": 8,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 21.675,
+  "end": 25.901,
+  "text": "The machine records it, as six characters on a sheet of paper."
+ },
+ {
+  "n": 9,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 26.201,
+  "end": 28.191,
+  "text": "And it keeps listening."
+ },
+ {
+  "n": 10,
+  "beat": 0,
+  "voice": "am_onyx",
+  "start": 28.891,
+  "end": 31.235,
+  "text": "The signal never comes back."
+ },
+ {
+  "n": 11,
+  "beat": 1,
+  "voice": "am_onyx",
+  "start": 32.185,
+  "end": 38.653,
+  "text": "In almost fifty years, some of the most powerful telescopes on Earth have been turned toward that same patch of sky."
+ },
+ {
+  "n": 12,
+  "beat": 1,
+  "voice": "am_onyx",
+  "start": 38.953,
+  "end": 40.57,
+  "text": "They have heard nothing."
+ },
+ {
+  "n": 13,
+  "beat": 1,
+  "voice": "am_onyx",
+  "start": 40.87,
+  "end": 44.343,
+  "text": "The telescope that found it no longer exists."
+ },
+ {
+  "n": 14,
+  "beat": 1,
+  "voice": "am_onyx",
+  "start": 44.643,
+  "end": 48.136,
+  "text": "And the question it left behind is still open."
+ },
+ {
+  "n": 15,
+  "beat": 1,
+  "voice": "am_onyx",
+  "start": 48.436,
+  "end": 51.906,
+  "text": "What was there, for those seventy-two seconds?"
+ },
+ {
+  "n": 16,
+  "beat": 2,
+  "voice": "am_onyx",
+  "start": 53.506,
+  "end": 56.255,
+  "text": "The telescope was called Big Ear."
+ },
+ {
+  "n": 17,
+  "beat": 2,
+  "voice": "am_onyx",
+  "start": 56.555,
+  "end": 61.205,
+  "text": "It stood in the open fields of Ohio, larger than three football fields."
+ },
+ {
+  "n": 18,
+  "beat": 2,
+  "voice": "am_onyx",
+  "start": 61.505,
+  "end": 64.127,
+  "text": "It had no dome, and no lens."
+ },
+ {
+  "n": 19,
+  "beat": 2,
+  "voice": "am_onyx",
+  "start": 64.427,
+  "end": 68.874,
+  "text": "Only two walls of metal, facing each other across a floor of aluminum."
+ },
+ {
+  "n": 20,
+  "beat": 2,
+  "voice": "am_onyx",
+  "start": 69.174,
+  "end": 72.697,
+  "text": "Students built it by hand, over seven years."
+ },
+ {
+  "n": 21,
+  "beat": 2,
+  "voice": "am_onyx",
+  "start": 72.997,
+  "end": 75.879,
+  "text": "And it was made to hear what no human being can."
+ },
+ {
+  "n": 22,
+  "beat": 3,
+  "voice": "am_onyx",
+  "start": 76.829,
+  "end": 80.423,
+  "text": "In nineteen seventy-two, its funding was cut."
+ },
+ {
+  "n": 23,
+  "beat": 3,
+  "voice": "am_onyx",
+  "start": 80.723,
+  "end": 84.116,
+  "text": "An astronomer named Jerry Ehman lost his position."
+ },
+ {
+  "n": 24,
+  "beat": 3,
+  "voice": "am_onyx",
+  "start": 84.416,
+  "end": 87.044,
+  "text": "But the telescope still worked."
+ },
+ {
+  "n": 25,
+  "beat": 3,
+  "voice": "am_onyx",
+  "start": 87.344,
+  "end": 90.918,
+  "text": "So the people who remained gave it another task."
+ },
+ {
+  "n": 26,
+  "beat": 3,
+  "voice": "am_onyx",
+  "start": 91.218,
+  "end": 94.534,
+  "text": "They would listen for a signal from someone else."
+ },
+ {
+  "n": 27,
+  "beat": 3,
+  "voice": "am_onyx",
+  "start": 94.834,
+  "end": 98.152,
+  "text": "It would become the longest search of its kind in history."
+ },
+ {
+  "n": 28,
+  "beat": 3,
+  "voice": "am_onyx",
+  "start": 98.452,
+  "end": 101.651,
+  "text": "And Jerry Ehman came back to it, as a volunteer."
+ },
+ {
+  "n": 29,
+  "beat": 4,
+  "voice": "am_onyx",
+  "start": 102.601,
+  "end": 105.407,
+  "text": "The work was slow, and silent."
+ },
+ {
+  "n": 30,
+  "beat": 4,
+  "voice": "am_onyx",
+  "start": 105.707,
+  "end": 108.734,
+  "text": "Every few days, the printouts arrived."
+ },
+ {
+  "n": 31,
+  "beat": 4,
+  "voice": "am_onyx",
+  "start": 109.034,
+  "end": 112.619,
+  "text": "Thousands of numbers, each one a measurement of the sky."
+ },
+ {
+  "n": 32,
+  "beat": 4,
+  "voice": "am_onyx",
+  "start": 112.919,
+  "end": 116.016,
+  "text": "And almost all of them said the same thing."
+ },
+ {
+  "n": 33,
+  "beat": 4,
+  "voice": "am_onyx",
+  "start": 116.316,
+  "end": 117.108,
+  "text": "Nothing."
+ },
+ {
+  "n": 34,
+  "beat": 4,
+  "voice": "am_onyx",
+  "start": 117.708,
+  "end": 118.5,
+  "text": "Nothing."
+ },
+ {
+  "n": 35,
+  "beat": 4,
+  "voice": "am_onyx",
+  "start": 119.2,
+  "end": 119.993,
+  "text": "Nothing."
+ },
+ {
+  "n": 36,
+  "beat": 5,
+  "voice": "am_onyx",
+  "start": 120.943,
+  "end": 125.748,
+  "text": "Then, a few days after the fifteenth of August, he reached a page unlike the others."
+ },
+ {
+  "n": 37,
+  "beat": 5,
+  "voice": "am_onyx",
+  "start": 126.048,
+  "end": 129.218,
+  "text": "In one narrow column, six characters."
+ },
+ {
+  "n": 38,
+  "beat": 5,
+  "voice": "am_onyx",
+  "start": 129.518,
+  "end": 131.648,
+  "text": "He circled them in red."
+ },
+ {
+  "n": 39,
+  "beat": 5,
+  "voice": "am_onyx",
+  "start": 131.948,
+  "end": 134.624,
+  "text": "And in the margin, he wrote a single word."
+ },
+ {
+  "n": 40,
+  "beat": 5,
+  "voice": "am_onyx",
+  "start": 136.024,
+  "end": 136.718,
+  "text": "Wow."
+ },
+ {
+  "n": 41,
+  "beat": 6,
+  "voice": "am_onyx",
+  "start": 139.318,
+  "end": 140.021,
+  "text": "Six."
+ },
+ {
+  "n": 42,
+  "beat": 6,
+  "voice": "am_onyx",
+  "start": 140.321,
+  "end": 140.954,
+  "text": "E."
+ },
+ {
+  "n": 43,
+  "beat": 6,
+  "voice": "am_onyx",
+  "start": 141.254,
+  "end": 141.915,
+  "text": "Q."
+ },
+ {
+  "n": 44,
+  "beat": 6,
+  "voice": "am_onyx",
+  "start": 142.215,
+  "end": 142.868,
+  "text": "U."
+ },
+ {
+  "n": 45,
+  "beat": 6,
+  "voice": "am_onyx",
+  "start": 143.168,
+  "end": 143.819,
+  "text": "J."
+ },
+ {
+  "n": 46,
+  "beat": 6,
+  "voice": "am_onyx",
+  "start": 144.119,
+  "end": 144.903,
+  "text": "Five."
+ },
+ {
+  "n": 47,
+  "beat": 6,
+  "voice": "am_onyx",
+  "start": 145.203,
+  "end": 149.098,
+  "text": "For decades, people have tried to read it as a message."
+ },
+ {
+  "n": 48,
+  "beat": 6,
+  "voice": "am_onyx",
+  "start": 149.398,
+  "end": 151.187,
+  "text": "It is not a message."
+ },
+ {
+  "n": 49,
+  "beat": 6,
+  "voice": "am_onyx",
+  "start": 151.487,
+  "end": 153.207,
+  "text": "It is a measurement."
+ },
+ {
+  "n": 50,
+  "beat": 7,
+  "voice": "am_onyx",
+  "start": 154.157,
+  "end": 160.248,
+  "text": "Every twelve seconds, the computer weighed the sky against the silence behind it, and printed one character."
+ },
+ {
+  "n": 51,
+  "beat": 7,
+  "voice": "am_onyx",
+  "start": 160.548,
+  "end": 162.749,
+  "text": "A blank meant silence."
+ },
+ {
+  "n": 52,
+  "beat": 7,
+  "voice": "am_onyx",
+  "start": 163.049,
+  "end": 165.766,
+  "text": "A low number meant almost nothing."
+ },
+ {
+  "n": 53,
+  "beat": 7,
+  "voice": "am_onyx",
+  "start": 166.066,
+  "end": 168.863,
+  "text": "And beyond nine, it used letters."
+ },
+ {
+  "n": 54,
+  "beat": 7,
+  "voice": "am_onyx",
+  "start": 169.163,
+  "end": 172.84,
+  "text": "The further into the alphabet, the stronger the signal."
+ },
+ {
+  "n": 55,
+  "beat": 7,
+  "voice": "am_onyx",
+  "start": 173.14,
+  "end": 177.183,
+  "text": "Almost every mark on those pages was a blank, a one, or a two."
+ },
+ {
+  "n": 56,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 178.133,
+  "end": 180.951,
+  "text": "Read that way, the column becomes a shape."
+ },
+ {
+  "n": 57,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 181.251,
+  "end": 181.954,
+  "text": "Six."
+ },
+ {
+  "n": 58,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 182.254,
+  "end": 183.226,
+  "text": "Fourteen."
+ },
+ {
+  "n": 59,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 183.526,
+  "end": 184.664,
+  "text": "Twenty-six."
+ },
+ {
+  "n": 60,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 184.964,
+  "end": 185.766,
+  "text": "Thirty."
+ },
+ {
+  "n": 61,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 186.066,
+  "end": 187.043,
+  "text": "Nineteen."
+ },
+ {
+  "n": 62,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 187.343,
+  "end": 188.127,
+  "text": "Five."
+ },
+ {
+  "n": 63,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 188.427,
+  "end": 189.876,
+  "text": "A slow rise."
+ },
+ {
+  "n": 64,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 190.176,
+  "end": 194.22,
+  "text": "A peak, thirty times stronger than the background of space."
+ },
+ {
+  "n": 65,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 194.52,
+  "end": 196.012,
+  "text": "And a slow fall."
+ },
+ {
+  "n": 66,
+  "beat": 8,
+  "voice": "am_onyx",
+  "start": 196.312,
+  "end": 199.332,
+  "text": "No one there had ever seen anything so strong."
+ },
+ {
+  "n": 67,
+  "beat": 9,
+  "voice": "am_onyx",
+  "start": 200.282,
+  "end": 203.601,
+  "text": "And it lasted for seventy-two seconds."
+ },
+ {
+  "n": 68,
+  "beat": 9,
+  "voice": "am_onyx",
+  "start": 203.901,
+  "end": 207.71,
+  "text": "That number is the reason this signal is still taken seriously."
+ },
+ {
+  "n": 69,
+  "beat": 10,
+  "voice": "am_onyx",
+  "start": 209.31,
+  "end": 212.352,
+  "text": "Big Ear could not follow the stars."
+ },
+ {
+  "n": 70,
+  "beat": 10,
+  "voice": "am_onyx",
+  "start": 212.652,
+  "end": 216.469,
+  "text": "It stayed still, and let the turning Earth carry the sky past it."
+ },
+ {
+  "n": 71,
+  "beat": 10,
+  "voice": "am_onyx",
+  "start": 216.769,
+  "end": 221.428,
+  "text": "Any single point in the sky would cross its view in seventy-two seconds."
+ },
+ {
+  "n": 72,
+  "beat": 10,
+  "voice": "am_onyx",
+  "start": 221.728,
+  "end": 224.295,
+  "text": "Rising for thirty-six."
+ },
+ {
+  "n": 73,
+  "beat": 10,
+  "voice": "am_onyx",
+  "start": 224.595,
+  "end": 226.939,
+  "text": "Falling for thirty-six."
+ },
+ {
+  "n": 74,
+  "beat": 11,
+  "voice": "am_onyx",
+  "start": 227.889,
+  "end": 231.103,
+  "text": "A signal from the ground would not behave that way."
+ },
+ {
+  "n": 75,
+  "beat": 11,
+  "voice": "am_onyx",
+  "start": 231.403,
+  "end": 233.171,
+  "text": "Neither would an aircraft."
+ },
+ {
+  "n": 76,
+  "beat": 11,
+  "voice": "am_onyx",
+  "start": 233.471,
+  "end": 236.515,
+  "text": "Something fixed among the stars would."
+ },
+ {
+  "n": 77,
+  "beat": 11,
+  "voice": "am_onyx",
+  "start": 236.815,
+  "end": 242.624,
+  "text": "And when the recorded curve was laid over the one that theory predicted, they matched, almost perfectly."
+ },
+ {
+  "n": 78,
+  "beat": 12,
+  "voice": "am_onyx",
+  "start": 243.574,
+  "end": 246.043,
+  "text": "Then, there was the frequency."
+ },
+ {
+  "n": 79,
+  "beat": 12,
+  "voice": "am_onyx",
+  "start": 246.343,
+  "end": 251.729,
+  "text": "The signal appeared in one narrow channel, close to fourteen hundred and twenty mega hertz."
+ },
+ {
+  "n": 80,
+  "beat": 12,
+  "voice": "am_onyx",
+  "start": 252.029,
+  "end": 256.864,
+  "text": "The natural frequency of hydrogen, the most abundant element in the universe."
+ },
+ {
+  "n": 81,
+  "beat": 12,
+  "voice": "am_onyx",
+  "start": 257.164,
+  "end": 264.836,
+  "text": "In nineteen fifty-nine, two physicists proposed that if another civilization ever wished to be found, this is where it might call."
+ },
+ {
+  "n": 82,
+  "beat": 12,
+  "voice": "am_onyx",
+  "start": 265.136,
+  "end": 269.491,
+  "text": "Because anyone, anywhere, who studies the stars, would know that number."
+ },
+ {
+  "n": 83,
+  "beat": 13,
+  "voice": "am_onyx",
+  "start": 270.441,
+  "end": 273.691,
+  "text": "And on Earth, that frequency is protected."
+ },
+ {
+  "n": 84,
+  "beat": 13,
+  "voice": "am_onyx",
+  "start": 273.991,
+  "end": 277.056,
+  "text": "No one is permitted to transmit there."
+ },
+ {
+  "n": 85,
+  "beat": 13,
+  "voice": "am_onyx",
+  "start": 277.356,
+  "end": 280.484,
+  "text": "It is kept silent, so that we can listen."
+ },
+ {
+  "n": 86,
+  "beat": 13,
+  "voice": "am_onyx",
+  "start": 281.184,
+  "end": 282.497,
+  "text": "But on that night..."
+ },
+ {
+  "n": 87,
+  "beat": 13,
+  "voice": "am_onyx",
+  "start": 283.147,
+  "end": 285.144,
+  "text": "it was not silent."
+ },
+ {
+  "n": 88,
+  "beat": 14,
+  "voice": "am_onyx",
+  "start": 286.744,
+  "end": 288.766,
+  "text": "But something was wrong."
+ },
+ {
+  "n": 89,
+  "beat": 14,
+  "voice": "am_onyx",
+  "start": 289.066,
+  "end": 292.634,
+  "text": "Big Ear had two receivers, side by side."
+ },
+ {
+  "n": 90,
+  "beat": 14,
+  "voice": "am_onyx",
+  "start": 292.934,
+  "end": 296.357,
+  "text": "Every point in the sky passed through the first."
+ },
+ {
+  "n": 91,
+  "beat": 14,
+  "voice": "am_onyx",
+  "start": 296.657,
+  "end": 300.153,
+  "text": "And then, about three minutes later, through the second."
+ },
+ {
+  "n": 92,
+  "beat": 14,
+  "voice": "am_onyx",
+  "start": 300.453,
+  "end": 303.527,
+  "text": "Anything out there should have been heard twice."
+ },
+ {
+  "n": 93,
+  "beat": 15,
+  "voice": "am_onyx",
+  "start": 304.477,
+  "end": 307.369,
+  "text": "Ehman searched for the second signal."
+ },
+ {
+  "n": 94,
+  "beat": 15,
+  "voice": "am_onyx",
+  "start": 308.269,
+  "end": 309.741,
+  "text": "It was not there."
+ },
+ {
+  "n": 95,
+  "beat": 15,
+  "voice": "am_onyx",
+  "start": 310.541,
+  "end": 312.895,
+  "text": "One receiver had heard it."
+ },
+ {
+  "n": 96,
+  "beat": 15,
+  "voice": "am_onyx",
+  "start": 313.195,
+  "end": 314.911,
+  "text": "The other heard nothing."
+ },
+ {
+  "n": 97,
+  "beat": 15,
+  "voice": "am_onyx",
+  "start": 315.211,
+  "end": 318.695,
+  "text": "Somewhere in those three minutes, something had either begun..."
+ },
+ {
+  "n": 98,
+  "beat": 15,
+  "voice": "am_onyx",
+  "start": 319.345,
+  "end": 320.471,
+  "text": "or ended."
+ },
+ {
+  "n": 99,
+  "beat": 15,
+  "voice": "am_onyx",
+  "start": 320.771,
+  "end": 324.478,
+  "text": "And the computer had not recorded which of the two had heard it."
+ },
+ {
+  "n": 100,
+  "beat": 16,
+  "voice": "am_onyx",
+  "start": 325.428,
+  "end": 328.693,
+  "text": "They returned to the same place in the sky."
+ },
+ {
+  "n": 101,
+  "beat": 16,
+  "voice": "am_onyx",
+  "start": 328.993,
+  "end": 330.938,
+  "text": "Again, and again."
+ },
+ {
+  "n": 102,
+  "beat": 16,
+  "voice": "am_onyx",
+  "start": 331.238,
+  "end": 336.031,
+  "text": "\"We should have seen it again,\" Ehman said, \"when we looked for it fifty times.\""
+ },
+ {
+  "n": 103,
+  "beat": 16,
+  "voice": "am_onyx",
+  "start": 336.731,
+  "end": 337.982,
+  "text": "They never did."
+ },
+ {
+  "n": 104,
+  "beat": 17,
+  "voice": "am_onyx",
+  "start": 338.932,
+  "end": 342.747,
+  "text": "Five days after the signal, a rocket left Cape Canaveral."
+ },
+ {
+  "n": 105,
+  "beat": 17,
+  "voice": "am_onyx",
+  "start": 343.047,
+  "end": 347.687,
+  "text": "On board was Voyager Two, and a golden record, carrying the sounds of Earth."
+ },
+ {
+  "n": 106,
+  "beat": 17,
+  "voice": "am_onyx",
+  "start": 347.987,
+  "end": 351.179,
+  "text": "A message, for anyone who might one day find it."
+ },
+ {
+  "n": 107,
+  "beat": 17,
+  "voice": "am_onyx",
+  "start": 351.479,
+  "end": 355.5,
+  "text": "In the same week, humanity sent its voice into the dark."
+ },
+ {
+  "n": 108,
+  "beat": 17,
+  "voice": "am_onyx",
+  "start": 355.8,
+  "end": 358.916,
+  "text": "And, perhaps, failed to recognize another."
+ },
+ {
+  "n": 109,
+  "beat": 18,
+  "voice": "am_onyx",
+  "start": 360.516,
+  "end": 362.799,
+  "text": "So they began with the ordinary."
+ },
+ {
+  "n": 110,
+  "beat": 18,
+  "voice": "am_onyx",
+  "start": 363.099,
+  "end": 364.276,
+  "text": "A satellite."
+ },
+ {
+  "n": 111,
+  "beat": 18,
+  "voice": "am_onyx",
+  "start": 364.576,
+  "end": 369.757,
+  "text": "But satellites cross the sky quickly, and this source had stayed still among the stars."
+ },
+ {
+  "n": 112,
+  "beat": 18,
+  "voice": "am_onyx",
+  "start": 370.057,
+  "end": 373.287,
+  "text": "And nothing should have been transmitting on that frequency."
+ },
+ {
+  "n": 113,
+  "beat": 19,
+  "voice": "am_onyx",
+  "start": 374.237,
+  "end": 375.391,
+  "text": "An aircraft."
+ },
+ {
+  "n": 114,
+  "beat": 19,
+  "voice": "am_onyx",
+  "start": 375.691,
+  "end": 377.534,
+  "text": "The same objection."
+ },
+ {
+  "n": 115,
+  "beat": 19,
+  "voice": "am_onyx",
+  "start": 377.834,
+  "end": 381.996,
+  "text": "No aircraft hangs among the stars for seventy-two seconds."
+ },
+ {
+  "n": 116,
+  "beat": 20,
+  "voice": "am_onyx",
+  "start": 382.946,
+  "end": 384.215,
+  "text": "A reflection."
+ },
+ {
+  "n": 117,
+  "beat": 20,
+  "voice": "am_onyx",
+  "start": 384.515,
+  "end": 389.507,
+  "text": "A transmission from Earth, striking a fragment of debris in orbit, and returning."
+ },
+ {
+  "n": 118,
+  "beat": 20,
+  "voice": "am_onyx",
+  "start": 389.807,
+  "end": 392.804,
+  "text": "For a time, Ehman considered it himself."
+ },
+ {
+  "n": 119,
+  "beat": 20,
+  "voice": "am_onyx",
+  "start": 393.104,
+  "end": 396.851,
+  "text": "But that fragment would have to be almost perfectly still."
+ },
+ {
+  "n": 120,
+  "beat": 20,
+  "voice": "am_onyx",
+  "start": 397.151,
+  "end": 398.426,
+  "text": "Not drifting."
+ },
+ {
+  "n": 121,
+  "beat": 20,
+  "voice": "am_onyx",
+  "start": 398.726,
+  "end": 399.848,
+  "text": "Not turning."
+ },
+ {
+  "n": 122,
+  "beat": 20,
+  "voice": "am_onyx",
+  "start": 400.148,
+  "end": 402.581,
+  "text": "In the end, he came to doubt it."
+ },
+ {
+  "n": 123,
+  "beat": 21,
+  "voice": "am_onyx",
+  "start": 403.531,
+  "end": 406.508,
+  "text": "One by one, the ordinary answers fell away."
+ },
+ {
+  "n": 124,
+  "beat": 21,
+  "voice": "am_onyx",
+  "start": 406.808,
+  "end": 410.198,
+  "text": "What remained was the explanation no one could prove."
+ },
+ {
+  "n": 125,
+  "beat": 21,
+  "voice": "am_onyx",
+  "start": 410.498,
+  "end": 412.694,
+  "text": "Ehman never claimed it."
+ },
+ {
+  "n": 126,
+  "beat": 21,
+  "voice": "am_onyx",
+  "start": 412.994,
+  "end": 416.34,
+  "text": "He would not build an answer on a single event."
+ },
+ {
+  "n": 127,
+  "beat": 21,
+  "voice": "am_onyx",
+  "start": 416.64,
+  "end": 420.302,
+  "text": "Because something that happens only once cannot be tested."
+ },
+ {
+  "n": 128,
+  "beat": 21,
+  "voice": "am_onyx",
+  "start": 420.602,
+  "end": 422.795,
+  "text": "It can only be remembered."
+ },
+ {
+  "n": 129,
+  "beat": 22,
+  "voice": "am_onyx",
+  "start": 424.395,
+  "end": 427.023,
+  "text": "One man could not let it rest."
+ },
+ {
+  "n": 130,
+  "beat": 22,
+  "voice": "am_onyx",
+  "start": 427.323,
+  "end": 431.314,
+  "text": "Robert Gray was a data analyst, not a professional astronomer."
+ },
+ {
+  "n": 131,
+  "beat": 22,
+  "voice": "am_onyx",
+  "start": 431.614,
+  "end": 435.993,
+  "text": "He spent decades looking for a signal that had lasted just over a minute."
+ },
+ {
+  "n": 132,
+  "beat": 22,
+  "voice": "am_onyx",
+  "start": 436.293,
+  "end": 443.735,
+  "text": "In nineteen ninety-five, and again in nineteen ninety-six, he was given time on the Very Large Array, in New Mexico."
+ },
+ {
+  "n": 133,
+  "beat": 22,
+  "voice": "am_onyx",
+  "start": 444.035,
+  "end": 446.382,
+  "text": "Twenty-seven antennas."
+ },
+ {
+  "n": 134,
+  "beat": 22,
+  "voice": "am_onyx",
+  "start": 446.682,
+  "end": 450.016,
+  "text": "More than a hundred times as sensitive as Big Ear."
+ },
+ {
+  "n": 135,
+  "beat": 22,
+  "voice": "am_onyx",
+  "start": 450.316,
+  "end": 453.662,
+  "text": "He aimed them at the same point in the sky."
+ },
+ {
+  "n": 136,
+  "beat": 22,
+  "voice": "am_onyx",
+  "start": 454.562,
+  "end": 455.962,
+  "text": "There was nothing there."
+ },
+ {
+  "n": 137,
+  "beat": 23,
+  "voice": "am_onyx",
+  "start": 456.912,
+  "end": 458.341,
+  "text": "He kept searching."
+ },
+ {
+  "n": 138,
+  "beat": 23,
+  "voice": "am_onyx",
+  "start": 458.641,
+  "end": 461.971,
+  "text": "He died in twenty twenty-one, without an answer."
+ },
+ {
+  "n": 139,
+  "beat": 23,
+  "voice": "am_onyx",
+  "start": 462.271,
+  "end": 468.695,
+  "text": "The following year, two more telescopes watched a star much like our Sun, in the region the signal came from."
+ },
+ {
+  "n": 140,
+  "beat": 23,
+  "voice": "am_onyx",
+  "start": 468.995,
+  "end": 470.642,
+  "text": "Again, silence."
+ },
+ {
+  "n": 141,
+  "beat": 24,
+  "voice": "am_onyx",
+  "start": 471.592,
+  "end": 475.72,
+  "text": "In twenty seventeen, a researcher announced that the mystery was solved."
+ },
+ {
+  "n": 142,
+  "beat": 24,
+  "voice": "am_onyx",
+  "start": 476.02,
+  "end": 480.618,
+  "text": "It had been a comet, unknown at the time, passing through that part of the sky."
+ },
+ {
+  "n": 143,
+  "beat": 24,
+  "voice": "am_onyx",
+  "start": 480.918,
+  "end": 483.487,
+  "text": "The claim went around the world."
+ },
+ {
+  "n": 144,
+  "beat": 24,
+  "voice": "am_onyx",
+  "start": 483.787,
+  "end": 487.491,
+  "text": "But other astronomers examined it, and disagreed."
+ },
+ {
+  "n": 145,
+  "beat": 24,
+  "voice": "am_onyx",
+  "start": 487.791,
+  "end": 491.609,
+  "text": "A comet could not have been so bright, or so brief."
+ },
+ {
+  "n": 146,
+  "beat": 24,
+  "voice": "am_onyx",
+  "start": 491.909,
+  "end": 495.053,
+  "text": "And the second receiver should have heard it, too."
+ },
+ {
+  "n": 147,
+  "beat": 25,
+  "voice": "am_onyx",
+  "start": 496.003,
+  "end": 498.428,
+  "text": "One thing might have settled it."
+ },
+ {
+  "n": 148,
+  "beat": 25,
+  "voice": "am_onyx",
+  "start": 498.728,
+  "end": 502.469,
+  "text": "To go back to Big Ear, and listen again, with the same instrument."
+ },
+ {
+  "n": 149,
+  "beat": 25,
+  "voice": "am_onyx",
+  "start": 502.769,
+  "end": 505.188,
+  "text": "That was no longer possible."
+ },
+ {
+  "n": 150,
+  "beat": 26,
+  "voice": "am_onyx",
+  "start": 506.788,
+  "end": 510.218,
+  "text": "The land beneath the telescope had been sold."
+ },
+ {
+  "n": 151,
+  "beat": 26,
+  "voice": "am_onyx",
+  "start": 510.518,
+  "end": 514.309,
+  "text": "In nineteen ninety-eight, Big Ear was taken apart."
+ },
+ {
+  "n": 152,
+  "beat": 26,
+  "voice": "am_onyx",
+  "start": 514.609,
+  "end": 518.751,
+  "text": "And the longest search for intelligent life in history ended with it."
+ },
+ {
+  "n": 153,
+  "beat": 26,
+  "voice": "am_onyx",
+  "start": 519.051,
+  "end": 522.71,
+  "text": "The ground was cleared, to make room for a golf course."
+ },
+ {
+  "n": 154,
+  "beat": 27,
+  "voice": "am_onyx",
+  "start": 523.66,
+  "end": 525.425,
+  "text": "There is nothing there now."
+ },
+ {
+  "n": 155,
+  "beat": 27,
+  "voice": "am_onyx",
+  "start": 525.725,
+  "end": 527.129,
+  "text": "No receiver."
+ },
+ {
+  "n": 156,
+  "beat": 27,
+  "voice": "am_onyx",
+  "start": 527.429,
+  "end": 528.678,
+  "text": "No walls."
+ },
+ {
+  "n": 157,
+  "beat": 27,
+  "voice": "am_onyx",
+  "start": 528.978,
+  "end": 531.826,
+  "text": "Only grass, and the same sky."
+ },
+ {
+  "n": 158,
+  "beat": 27,
+  "voice": "am_onyx",
+  "start": 532.126,
+  "end": 537.501,
+  "text": "If the signal returned tonight, to the place where it was first heard, there would be nothing left to hear it."
+ },
+ {
+  "n": 159,
+  "beat": 28,
+  "voice": "am_onyx",
+  "start": 539.101,
+  "end": 544.246,
+  "text": "On the fifteenth of August, twenty twelve, thirty-five years to the day, we tried to answer."
+ },
+ {
+  "n": 160,
+  "beat": 28,
+  "voice": "am_onyx",
+  "start": 544.546,
+  "end": 553.08,
+  "text": "From the Arecibo Observatory, in Puerto Rico, thousands of messages, written by ordinary people, were sent out toward the stars."
+ },
+ {
+  "n": 161,
+  "beat": 29,
+  "voice": "am_onyx",
+  "start": 554.03,
+  "end": 559.981,
+  "text": "But according to the observatory's former director, the transmitter overheated soon after it began."
+ },
+ {
+  "n": 162,
+  "beat": 29,
+  "voice": "am_onyx",
+  "start": 560.281,
+  "end": 563.747,
+  "text": "No one knows how much of the message was sent."
+ },
+ {
+  "n": 163,
+  "beat": 29,
+  "voice": "am_onyx",
+  "start": 564.047,
+  "end": 567.065,
+  "text": "Whatever escaped is still travelling."
+ },
+ {
+  "n": 164,
+  "beat": 29,
+  "voice": "am_onyx",
+  "start": 567.365,
+  "end": 570.065,
+  "text": "It will be, long after all of us are gone."
+ },
+ {
+  "n": 165,
+  "beat": 30,
+  "voice": "am_onyx",
+  "start": 571.015,
+  "end": 575.053,
+  "text": "In twenty twenty, after its cables failed, Arecibo collapsed."
+ },
+ {
+  "n": 166,
+  "beat": 30,
+  "voice": "am_onyx",
+  "start": 575.353,
+  "end": 578.588,
+  "text": "The telescope that heard the signal is gone."
+ },
+ {
+  "n": 167,
+  "beat": 30,
+  "voice": "am_onyx",
+  "start": 578.888,
+  "end": 582.094,
+  "text": "The telescope that tried to answer is gone."
+ },
+ {
+  "n": 168,
+  "beat": 30,
+  "voice": "am_onyx",
+  "start": 582.694,
+  "end": 584.941,
+  "text": "Only the question is left."
+ },
+ {
+  "n": 169,
+  "beat": 31,
+  "voice": "am_onyx",
+  "start": 586.541,
+  "end": 589.462,
+  "text": "But Arecibo left something behind."
+ },
+ {
+  "n": 170,
+  "beat": 31,
+  "voice": "am_onyx",
+  "start": 589.762,
+  "end": 591.145,
+  "text": "Its recordings."
+ },
+ {
+  "n": 171,
+  "beat": 31,
+  "voice": "am_onyx",
+  "start": 591.445,
+  "end": 596.079,
+  "text": "A team led by Ahbel Mendez searched through them, and found something familiar."
+ },
+ {
+  "n": 172,
+  "beat": 31,
+  "voice": "am_onyx",
+  "start": 596.379,
+  "end": 599.836,
+  "text": "Narrow signals, close to the frequency of hydrogen."
+ },
+ {
+  "n": 173,
+  "beat": 31,
+  "voice": "am_onyx",
+  "start": 600.136,
+  "end": 603.546,
+  "text": "The same kind of signal, about a hundred times weaker."
+ },
+ {
+  "n": 174,
+  "beat": 31,
+  "voice": "am_onyx",
+  "start": 603.846,
+  "end": 608.323,
+  "text": "They came from clouds of cold hydrogen, drifting between the stars."
+ },
+ {
+  "n": 175,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 609.273,
+  "end": 611.371,
+  "text": "Their idea is this."
+ },
+ {
+  "n": 176,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 611.671,
+  "end": 614.562,
+  "text": "Beyond one of those clouds lies a magnetar."
+ },
+ {
+  "n": 177,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 614.862,
+  "end": 620.529,
+  "text": "The collapsed core of a dead star, with one of the strongest magnetic fields in the universe."
+ },
+ {
+  "n": 178,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 620.829,
+  "end": 624.056,
+  "text": "Without warning, it releases a burst of energy."
+ },
+ {
+  "n": 179,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 624.356,
+  "end": 626.881,
+  "text": "The burst reaches the cloud."
+ },
+ {
+  "n": 180,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 627.181,
+  "end": 631.281,
+  "text": "And for a moment, its atoms no longer behave as separate atoms."
+ },
+ {
+  "n": 181,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 631.581,
+  "end": 634.595,
+  "text": "They release their light together, as one."
+ },
+ {
+  "n": 182,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 635.095,
+  "end": 638.441,
+  "text": "A single flash, near the frequency of hydrogen."
+ },
+ {
+  "n": 183,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 639.041,
+  "end": 639.828,
+  "text": "And then..."
+ },
+ {
+  "n": 184,
+  "beat": 32,
+  "voice": "am_onyx",
+  "start": 640.478,
+  "end": 641.469,
+  "text": "darkness."
+ },
+ {
+  "n": 185,
+  "beat": 33,
+  "voice": "am_onyx",
+  "start": 642.419,
+  "end": 646.381,
+  "text": "The study was published in December of twenty twenty-six."
+ },
+ {
+  "n": 186,
+  "beat": 33,
+  "voice": "am_onyx",
+  "start": 646.681,
+  "end": 649.3,
+  "text": "It would explain the frequency."
+ },
+ {
+  "n": 187,
+  "beat": 33,
+  "voice": "am_onyx",
+  "start": 649.6,
+  "end": 652.073,
+  "text": "It would explain the strength."
+ },
+ {
+  "n": 188,
+  "beat": 33,
+  "voice": "am_onyx",
+  "start": 652.373,
+  "end": 655.799,
+  "text": "And it would explain why the signal has never returned."
+ },
+ {
+  "n": 189,
+  "beat": 33,
+  "voice": "am_onyx",
+  "start": 656.099,
+  "end": 659.389,
+  "text": "It may be the best answer anyone has found."
+ },
+ {
+  "n": 190,
+  "beat": 33,
+  "voice": "am_onyx",
+  "start": 659.689,
+  "end": 662.042,
+  "text": "But it has not been proven."
+ },
+ {
+  "n": 191,
+  "beat": 33,
+  "voice": "am_onyx",
+  "start": 662.342,
+  "end": 665.581,
+  "text": "No one has identified the star, or the cloud."
+ },
+ {
+  "n": 192,
+  "beat": 33,
+  "voice": "am_onyx",
+  "start": 665.881,
+  "end": 669.355,
+  "text": "And the authors themselves say that more work is needed."
+ },
+ {
+  "n": 193,
+  "beat": 34,
+  "voice": "am_onyx",
+  "start": 670.955,
+  "end": 673.157,
+  "text": "So this is what we know."
+ },
+ {
+  "n": 194,
+  "beat": 34,
+  "voice": "am_onyx",
+  "start": 673.457,
+  "end": 677.132,
+  "text": "On one night in nineteen seventy-seven, something was there."
+ },
+ {
+  "n": 195,
+  "beat": 34,
+  "voice": "am_onyx",
+  "start": 677.432,
+  "end": 678.631,
+  "text": "It was strong."
+ },
+ {
+  "n": 196,
+  "beat": 34,
+  "voice": "am_onyx",
+  "start": 678.931,
+  "end": 680.127,
+  "text": "It was narrow."
+ },
+ {
+  "n": 197,
+  "beat": 34,
+  "voice": "am_onyx",
+  "start": 680.427,
+  "end": 685.341,
+  "text": "It crossed the sky the way a star would, on a frequency that should have been silent."
+ },
+ {
+  "n": 198,
+  "beat": 34,
+  "voice": "am_onyx",
+  "start": 685.641,
+  "end": 688.188,
+  "text": "And it has not been heard since."
+ },
+ {
+  "n": 199,
+  "beat": 35,
+  "voice": "am_onyx",
+  "start": 689.138,
+  "end": 693.894,
+  "text": "Perhaps it was a cloud, lit once by a dead star, and never meant for anyone."
+ },
+ {
+  "n": 200,
+  "beat": 35,
+  "voice": "am_onyx",
+  "start": 694.194,
+  "end": 697.043,
+  "text": "Or perhaps it was meant to be heard."
+ },
+ {
+  "n": 201,
+  "beat": 35,
+  "voice": "am_onyx",
+  "start": 697.343,
+  "end": 700.859,
+  "text": "And it came only once, on a night when the only one listening..."
+ },
+ {
+  "n": 202,
+  "beat": 35,
+  "voice": "am_onyx",
+  "start": 701.509,
+  "end": 702.731,
+  "text": "was a machine."
+ },
+ {
+  "n": 203,
+  "beat": 36,
+  "voice": "am_onyx",
+  "start": 703.681,
+  "end": 707.399,
+  "text": "No telescope watches that place without pause."
+ },
+ {
+  "n": 204,
+  "beat": 36,
+  "voice": "am_onyx",
+  "start": 707.699,
+  "end": 709.674,
+  "text": "We look for a few hours."
+ },
+ {
+  "n": 205,
+  "beat": 36,
+  "voice": "am_onyx",
+  "start": 709.974,
+  "end": 712.068,
+  "text": "We return years later."
+ },
+ {
+  "n": 206,
+  "beat": 36,
+  "voice": "am_onyx",
+  "start": 712.368,
+  "end": 716.071,
+  "text": "If it calls once in a century, we could miss it every time."
+ },
+ {
+  "n": 207,
+  "beat": 36,
+  "voice": "am_onyx",
+  "start": 716.571,
+  "end": 717.841,
+  "text": "And never know."
+ },
+ {
+  "n": 208,
+  "beat": 37,
+  "voice": "am_onyx",
+  "start": 718.791,
+  "end": 722.258,
+  "text": "Tonight, somewhere on Earth, another telescope is listening."
+ },
+ {
+  "n": 209,
+  "beat": 37,
+  "voice": "am_onyx",
+  "start": 722.558,
+  "end": 725.2,
+  "text": "Another machine is recording the sky."
+ },
+ {
+  "n": 210,
+  "beat": 37,
+  "voice": "am_onyx",
+  "start": 726.0,
+  "end": 726.987,
+  "text": "Silence."
+ },
+ {
+  "n": 211,
+  "beat": 37,
+  "voice": "am_onyx",
+  "start": 727.687,
+  "end": 728.306,
+  "text": "One."
+ },
+ {
+  "n": 212,
+  "beat": 37,
+  "voice": "am_onyx",
+  "start": 729.106,
+  "end": 730.092,
+  "text": "Silence."
+ },
+ {
+  "n": 213,
+  "beat": 37,
+  "voice": "am_onyx",
+  "start": 730.792,
+  "end": 731.45,
+  "text": "Two."
+ },
+ {
+  "n": 214,
+  "beat": 37,
+  "voice": "am_onyx",
+  "start": 732.25,
+  "end": 732.869,
+  "text": "One."
+ },
+ {
+  "n": 215,
+  "beat": 37,
+  "voice": "am_onyx",
+  "start": 734.669,
+  "end": 735.371,
+  "text": "Six."
+ }
+]
