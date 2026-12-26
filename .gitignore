@@ -7,3 +7,5 @@ voice/audition
 voice/log.txt
 voice/vo.wav
 __pycache__
+episodes/*/voice/audition
+episodes/*/voice/voice_parts

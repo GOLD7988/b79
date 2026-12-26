@@ -1,281 +1,269 @@
 # السكربت: The 72-Second Signal No One Can Explain
 
-النسخة 1. 1749 كلمة، حوالي 9:52 دقيقة. الملف يتولد من `script.py`.
+النسخة 2، جدية وغامضة بدون أي كوميديا. 1592 كلمة، حوالي 10:38 دقيقة. الملف يتولد من `script.py`.
 
-## 0:00 اللقطة المشوقة
+## 0:00 البداية
 
-In the summer of 1977, in a quiet room in Ohio, a printer wakes up. Nobody is watching. For seventy-two seconds, something out in space gets louder... and louder... and then it's gone. The printer types six characters. And then, nothing. Nothing that night. Nothing that year. Nothing, for almost fifty years.
+August fifteenth, 1977. Ohio. It is night, and a machine is listening to the sky. No one is in the room. For seventy-two seconds, something rises out of the silence. It grows stronger. It peaks. And then it fades, back into the dark. The machine records it, as six characters on a sheet of paper. And it keeps listening. The signal never comes back.
 
-> صيف 1977، غرفة هادية في أوهايو، وطابعة تشتغل لحالها وما أحد يشوفها. لمدة 72 ثانية، شي في الفضاء يعلى صوته ويعلى… ثم يختفي. تطبع ستة رموز، وبعدها صمت لحوالي خمسين سنة.
+> 15 أغسطس 1977، أوهايو. ليل، وآلة تستمع للسما، وما فيه أحد في الغرفة. لمدة 72 ثانية يطلع شي من الصمت، يقوى، يوصل قمته، ثم يتلاشى في الظلام. تسجله الآلة ستة رموز على ورقة وتكمل الاستماع. والإشارة ما ترجع أبداً.
 
-**الشاشة:** غرفة مظلمة، نور القمر، الورق يتحرك لحاله. الكاميرا تقرب على الرموز وهي تنطبع حرف حرف، ثم ثبات تام.
+**الشاشة:** غرفة مظلمة إلا من ضوء الآلة. الورق يتحرك ببطء. الكاميرا تقترب من الرموز وهي تنطبع. بعد الأخير صمت كامل.
 
-People have chased that signal with some of the biggest telescopes on Earth. They've blamed a satellite, a comet, and a dead star. They even wrote back. And somewhere in the middle of all this, somebody built a golf course.
+In almost fifty years, some of the most powerful telescopes on Earth have been turned toward that same patch of sky. They have heard nothing. The telescope that found it no longer exists. And the question it left behind is still open. What was there, for those seventy-two seconds?
 
-> ناس لاحقوا الإشارة بأكبر التلسكوبات. اتهموا قمر صناعي، ومذنّب، ونجم ميت. وحتى ردوا عليها! وفي نص القصة، أحد بنى ملعب قولف.
+> خلال حوالي خمسين سنة توجهت أقوى التلسكوبات لنفس البقعة وما سمعت شي. التلسكوب اللي لقاها ما عاد موجود، والسؤال اللي تركه لسا مفتوح: وش كان هناك في الـ72 ثانية؟
 
-**الشاشة:** ست لقطات خاطفة، كل وحدة ثانية: صحون تلتفت، مذنّب يعرق في غرفة تحقيق، نجم ينفجر، جوال يرسل للسما، جرافة، كرة قولف تطيح جنب التلسكوب.
+**الشاشة:** صحون ضخمة تلتفت بالليل. حقل فاضي في الضباب. الورقة، ودائرة حمراء ترتسم حول الرموز، ثم العنوان.
 
-These are the strangest seventy-two seconds in the history of astronomy. And nobody knows what they were.
+## 0:45 التلسكوب والرجل
 
-> أغرب 72 ثانية في تاريخ الفلك، وما أحد يعرف وش كانت.
+The telescope was called Big Ear. It stood in the open fields of Ohio, larger than three football fields. It had no dome, and no lens. Only two walls of metal, facing each other across a floor of aluminum. Students built it by hand, over seven years. And it was made to hear what no human being can.
 
-**الشاشة:** قلم أحمر يرسم دائرة، وتطلع كلمة Wow! ككتابة على الورقة. هذا هو العنوان.
+> اسم التلسكوب «الأذن الكبيرة». وسط حقول أوهايو المفتوحة، أكبر من ثلاثة ملاعب كرة قدم أمريكية. بدون قبة ولا عدسة، بس جدارين معدن متقابلين بينهم أرضية ألمنيوم. بناه الطلاب بأيديهم في سبع سنين، عشان يسمع اللي ما يقدر يسمعه إنسان.
 
-## 0:37 التلسكوب والمتطوع
+**الشاشة:** فجر وضباب. الكاميرا تطير ببطء بين الجدارين العملاقين. ظلال طلاب يركبون الألواح، والسنين تمر عليهم.
 
-Let's back up. Outside a small town in Ohio, there's a telescope that doesn't look like a telescope. It looks like a parking lot with a fence at each end. It's bigger than three football fields. And it was built by college students, for about a dollar forty an hour. Its name is Big Ear.
+In 1972, its funding was cut. An astronomer named Jerry Ehman lost his position. But the telescope still worked. So the people who remained gave it another task. They would listen for a signal from someone else. It would become the longest search of its kind in history. And Jerry Ehman came back to it, as a volunteer.
 
-> نرجع للبداية. برّا بلدة صغيرة في أوهايو فيه تلسكوب ما يشبه التلسكوبات، كأنه موقف سيارات بسور من كل طرف. أكبر من ثلاثة ملاعب كرة قدم أمريكية، وبناه طلاب جامعة بأجر دولار وأربعين سنت بالساعة. اسمه «الأذن الكبيرة».
+> سنة 1972 انقطع التمويل، وفقد الفلكي جيري إيمان وظيفته. لكن التلسكوب لسا يشتغل، فأعطوه الباقين مهمة ثانية: يستمعون لإشارة من أحد غيرنا. صار أطول بحث من نوعه في التاريخ، ورجع له إيمان متطوع.
 
-**الشاشة:** الكاميرا تطير فوق المزارع وتكشف المبنى. طلاب مرهقين يشيلون صفايح ألمنيوم، وواحد يستلم راتبه ويطالع القروش بحزن.
+**الشاشة:** مكاتب تنطفي أنوارها وحدة وحدة. رجال يمشي في ممر طويل، يوقف، ويرجع. لمبة مكتب وحدة تنور.
 
-In 1972, the government cuts the money. And an astronomer named Jerry Ehman loses his job. So now there's a giant telescope, with no budget, and nothing to lose. The team points it at the one question nobody will pay for. Is anybody out there? And Jerry? He does what any of us would do after getting fired. He comes back to work. For free.
+The work was slow, and silent. Every few days, the printouts arrived. Thousands of numbers, each one a measurement of the sky. And almost all of them said the same thing. Nothing. Nothing. Nothing.
 
-> سنة 1972 الحكومة تقطع التمويل، والفلكي جيري إيمان يفقد وظيفته. صار عندهم تلسكوب عملاق بدون ميزانية، فوجهوه للسؤال اللي ما أحد يدفع له: فيه أحد هناك؟ وجيري سوّى اللي يسويه أي واحد انطرد… رجع يداوم ببلاش.
+> الشغل بطيء وصامت. كل كم يوم توصل الأوراق، آلاف الأرقام، كل رقم قياس للسما. وكلها تقريباً تقول نفس الشي: لا شي. لا شي. لا شي.
 
-**الشاشة:** مقص كبير يقص كيس فلوس. جيري يطلع من الباب بصندوق أغراضه، الباب يتسكر، ثانية صمت، ثم يرجع يدخل بنفس الصندوق وابتسامة.
+**الشاشة:** أوراق تنقلب تحت ضوء خافت. الليل والنهار يتبدلون من الشباك. وجهه هادي ومتعب.
 
-Every few days, a stack of paper lands in front of him. Page after page of numbers. Mostly ones. Some twos. Lots of blanks. It's like reading the phone book, for a town where nobody lives.
+Then, a few days after the fifteenth of August, he reached a page unlike the others. In one narrow column, six characters. He circled them in red. And in the margin, he wrote a single word. Wow.
 
-> كل كم يوم توصله رزمة ورق، صفحات أرقام. أغلبها واحد، وشوي اثنين، وفراغات كثيرة. كأنك تقرأ دليل تلفونات لبلدة ما فيها أحد.
+> ثم بعد 15 أغسطس بكم يوم، وصل لصفحة ما تشبه غيرها. في عمود ضيق، ستة رموز. حوّطها بالأحمر، وكتب في الهامش كلمة وحدة: Wow.
 
-**الشاشة:** الورق يتكوم أعلى من راسه. عيونه نص مسكرة، والقهوة تبرد، والساعة تلف بسرعة.
+**الشاشة:** يده توقف. عيونه تتوسع ببطء. رأس القلم الأحمر من قريب جداً على الورق. الموسيقى تنقطع.
 
-Then, a few days after August fifteenth, he turns a page. And he stops. He grabs a red pen. He circles six characters. And next to them, this calm, careful scientist writes one word. Wow. So... what did he see?
+## 1:59 معنى الرموز
 
-> بعد 15 أغسطس بكم يوم، يقلب صفحة ويوقف. يمسك قلم أحمر ويحوّط ستة رموز، ويكتب جنبها هالعالم الهادي كلمة وحدة: Wow! طيب وش شاف؟
+Six. E. Q. U. J. Five. For decades, people have tried to read it as a message. It is not a message. It is a measurement.
 
-**الشاشة:** يده تتجمد. تكبير على عيونه وهي تتوسع، والورقة تنعكس فيها. ثم القلم من قريب، والكاميرا تغوص داخل الرموز.
+> 6، E، Q، U، J، 5. لعقود حاول الناس يقرونها كرسالة. هي مو رسالة، هي قياس.
 
-## 1:43 وش معنى 6EQUJ5
+**الشاشة:** الرموز تطفو في الظلام، حرف حرف، بإضاءة باردة.
 
-Six, E, Q, U, J, five. It looks like a password. It looks like a secret code. But it isn't a message at all. It's a volume knob.
+Every twelve seconds, the computer weighed the sky against the silence behind it, and printed one character. A blank meant silence. A low number meant almost nothing. And beyond nine, it used letters. The further into the alphabet, the stronger the signal. Almost every mark on those pages was a blank, a one, or a two.
 
-> شكلها كلمة سر، أو شفرة. لكنها مو رسالة أصلاً. هي مؤشر صوت.
+> كل 12 ثانية يقارن الكمبيوتر السما بالصمت اللي وراها ويطبع رمز. الفراغ يعني صمت، والرقم الصغير يعني تقريباً لا شي، وبعد التسعة يستخدم الحروف: كل ما تقدم الحرف زادت القوة. وأغلب الأوراق فراغ أو واحد أو اثنين.
 
-**الشاشة:** جاسوس كرتوني يحاول يفك الشفرة بعدسة، ثم الرموز تلف وتتحول لمفتاح صوت، ووجهه يخيب.
+**الشاشة:** بحر من الأرقام الباهتة يمتد للأفق. الكاميرا تمشي فوقه ببطء، وبعيد عمود واحد يضيء.
 
-Every twelve seconds, the computer wrote down how loud the sky was. Quiet sky? It prints a blank, or a one. A little louder? Two. Three. Four. But the computer only had room for one character. So after nine, it ran out of numbers, and switched to letters. A means ten. B means eleven. And so on.
+Read that way, the column becomes a shape. Six. Fourteen. Twenty-six. Thirty. Nineteen. Five. A slow rise. A peak, thirty times stronger than the background of space. And a slow fall. No one there had ever seen anything so strong.
 
-> كل 12 ثانية يسجل الكمبيوتر قوة صوت السما. هدوء؟ فراغ أو واحد. أعلى شوي؟ اثنين، ثلاثة. لكن المكان يكفي لرمز واحد، فبعد التسعة يبدأ بالحروف: A يعني 10، وB يعني 11.
+> بهالقراءة يصير العمود شكل: 6، 14، 26، 30، 19، 5. صعود بطيء، ثم قمة أقوى من خلفية الفضاء بثلاثين مرة، ثم نزول بطيء. ما أحد منهم شاف شي بهالقوة.
 
-**الشاشة:** كمبيوتر السبعينات له وجه، يسمع بسماعة ويحط مكعبات فوق بعض. عند العشرة يحتار، ثم يطلع حرف A بفخر.
+**الشاشة:** ستة أبراج ضوء تطلع من بحر الأرقام مع كل رقم، والبرج الرابع يوصل للنجوم. ثم تنطفي بالترتيب.
 
-Now read it again. Six. Fourteen. Twenty-six. Thirty. Nineteen. Five. It rises, it peaks, and it fades. At the top, at that letter U, it's thirty times louder than the empty sky behind it. It was the strongest reading they had ever seen.
+And it lasted for seventy-two seconds. That number is the reason this signal is still taken seriously.
 
-> اقرأها مرة ثانية: 6، 14، 26، 30، 19، 5. تطلع وتوصل القمة ثم تنزل. عند حرف U كانت أقوى من هدوء السما بثلاثين مرة، أعلى قراءة شافوها.
+> واستمرت 72 ثانية. هالرقم هو السبب اللي يخلي العلماء ياخذونها بجدية لليوم.
 
-**الشاشة:** الرموز تصير أعمدة 3D ترتفع من الأرض مثل عمارات، وجيري يركض فوقها كأنها درج، ويوقف على القمة وشعره يطير.
+**الشاشة:** عقرب ثواني من قريب جداً. دقاته تصير نبض. الظلام يسكر حوله.
 
-But the loudness isn't the strange part. The strange part is the clock. Seventy-two seconds. Not seventy. Not eighty. Exactly the number you'd get... if it came from the stars.
+## 2:55 بصمة النجوم
 
-> بس الغريب مو قوة الصوت، الغريب هو الوقت: 72 ثانية بالضبط، وهو نفس الرقم اللي بيطلع لو كانت جاية من النجوم.
+Big Ear could not follow the stars. It stayed still, and let the turning Earth carry the sky past it. Any single point in the sky would cross its view in seventy-two seconds. Rising for thirty-six. Falling for thirty-six.
 
-**الشاشة:** ساعة إيقاف عملاقة توقف على 72. الأنوار تطفي حولها وتطلع النجوم.
+> الأذن الكبيرة ما تقدر تلاحق النجوم. تبقى ثابتة وتخلي دوران الأرض يمرر السما قدامها. أي نقطة في السما تعبر مجالها في 72 ثانية: تصعد 36 وتنزل 36.
 
-## 2:37 بصمة النجوم
+**الشاشة:** الأرض من الفضاء تدور ببطء. شعاع رفيع يطلع من أوهايو ويمسح النجوم. نجمة تدخل الشعاع، تسطع، ثم تخفت.
 
-Big Ear can't turn its head. It's bolted to Ohio. So it lets the Earth do the work. The planet spins, and the sky slides by, like the view from a train window. Any one spot stays in view for seventy-two seconds. Louder for thirty-six. Quieter for thirty-six.
+A signal from the ground would not behave that way. Neither would an aircraft. Something fixed among the stars would. And when the recorded curve was laid over the one that theory predicted, they matched, almost perfectly.
 
-> التلسكوب ثابت وما يقدر يلتفت، فيخلي الأرض تشتغل عنه. الأرض تدور والسما تمر قدامه مثل المنظر من شباك القطار. أي نقطة تبقى قدامه 72 ثانية: يعلى صوتها 36 وينزل 36.
+> إشارة من الأرض ما تتصرف كذا، ولا الطيارة. لكن شي ثابت بين النجوم يتصرف كذا. ولما حطوا المنحنى المسجل فوق المنحنى المتوقع، تطابقوا تقريباً.
 
-**الشاشة:** التلسكوب راكب قطار فوق كوكب صغير يدور، والنجوم تمر من الشباك. نجمة وحدة تمر ومؤشر الصوت يطلع وينزل معها.
+**الشاشة:** منحنيين من ضوء يقتربون من بعض في الظلام وينطبقون. نغمتين تصير نغمة وحدة.
 
-A radio in a truck doesn't do that. A plane doesn't do that. The microwave in the break room definitely doesn't do that. But something fixed among the stars does exactly that. And this signal matched it, almost perfectly.
+Then, there was the frequency. The signal appeared in one narrow channel, close to fourteen hundred and twenty megahertz. The natural frequency of hydrogen, the most abundant element in the universe. In 1959, two physicists proposed that if another civilization ever wished to be found, this is where it might call. Because anyone, anywhere, who studies the stars, would know that number.
 
-> راديو الشاحنة ما يسوي كذا، ولا الطيارة، ولا ميكرويف غرفة الاستراحة أكيد. بس شي ثابت بين النجوم يسوي كذا بالضبط، والإشارة طابقته تقريباً.
+> ثم التردد. طلعت في قناة ضيقة وحدة قرب 1420 ميقاهرتز، تردد الهيدروجين، أكثر عنصر في الكون. سنة 1959 اقترح عالمين إن لو حضارة ثانية تبي أحد يلقاها، ممكن تنادي من هنا، لأن أي أحد في أي مكان يدرس النجوم بيعرف هالرقم.
 
-**الشاشة:** ثلاث لقطات سريعة: شاحنة، طيارة، ميكرويف يطلع منه بوريتو والموظف مستغرب. ثم منحنيين ينطبقون على بعض.
+**الشاشة:** ذرة هيدروجين وحدة تنبض. الكاميرا تبتعد: ملايين الذرات، ثم سحابة، ثم المجرة كاملة تنبض بنفس الإيقاع.
 
-And it gets stranger. The signal showed up on just one narrow channel. Right beside the most famous number in astronomy. Fourteen hundred and twenty megahertz. That's the note that hydrogen sings. And hydrogen is the most common stuff in the universe. So back in 1959, two physicists had an idea. If aliens ever wanted to say hello, they'd pick the one station that everybody, everywhere, already knows.
+And on Earth, that frequency is protected. No one is permitted to transmit there. It is kept silent, so that we can listen. But on that night, it was not silent.
 
-> والأغرب إنها طلعت على قناة ضيقة وحدة، جنب أشهر رقم في الفلك: 1420 ميقاهرتز، النغمة اللي يصدرها الهيدروجين، أكثر مادة في الكون. وسنة 1959 قال عالمين: لو الكائنات الفضائية تبي تسلّم، بتختار المحطة اللي يعرفها الكل.
+> وعلى الأرض هالتردد محمي. ما يُسمح لأحد يبث عليه، يبقى صامت عشان نقدر نسمع. لكن هذيك الليلة، ما كان صامت.
 
-**الشاشة:** راديو عملاق مؤشره يتحرك في المجرة. ذرات هيدروجين صغيرة لها وجوه تغني نفس النغمة في كورال. عالمين على سبورة ينظرون لبعض: فكرة!
+**الشاشة:** خريطة الأرض مليانة إشارات تلمع، وفيها خط واحد أسود تماماً. ثم في وسط السواد… ومضة.
 
-And on Earth, that station is off limits. Nobody is allowed to broadcast there. We keep it quiet on purpose, so astronomers can listen. So. The right timing. The right station. If this were a movie, this is where the spaceship lands. But then... they checked the other ear.
+## 4:03 الثلاث دقايق
 
-> وعلى الأرض هالمحطة ممنوعة. ما يحق لأحد يبث عليها عشان الفلكيين يسمعون. يعني التوقيت صح والمحطة صح. لو كان فيلم، هنا تنزل المركبة. لكن… راحوا يشيكون على الأذن الثانية.
+But something was wrong. Big Ear had two receivers, side by side. Every point in the sky passed through the first. And then, about three minutes later, through the second. Anything out there should have been heard twice.
 
-**الشاشة:** حارس مكتبة يسكّت الكل على المحطة. ضوء قوي من السما، الكل يرفع راسه، موسيقى فخمة… ثم تنقطع فجأة مع لقطة بوقين جنب بعض.
+> لكن فيه شي غلط. التلسكوب له مستقبلين جنب بعض. أي نقطة في السما تمر على الأول، ثم بعد حوالي 3 دقايق على الثاني. يعني أي شي هناك لازم ينسمع مرتين.
 
-## 3:45 الأذن الثانية
+**الشاشة:** المستقبلين المعدنيين تحت ضوء القمر، مثل عينين. النجمة تعبر الأول ويضيء. الكاميرا تنتقل للثاني وتنتظر.
 
-Big Ear had two ears. Two metal horns, side by side. So everything in the sky got heard twice. First by one horn. And then, about three minutes later, by the other. Somewhere in that pile of paper, there should be a second Wow.
+Ehman searched for the second signal. It was not there. One receiver had heard it. The other heard nothing. Somewhere in those three minutes, something had either begun... or ended. And the computer had not recorded which of the two had heard it.
 
-> التلسكوب له أذنين، بوقين معدن جنب بعض. فكل شي في السما ينسمع مرتين، والفرق حوالي 3 دقايق. يعني لازم فيه Wow ثانية في كومة الورق.
+> دوّر إيمان على الإشارة الثانية وما لقاها. واحد سمع، والثاني ما سمع شي. في مكان ما من الثلاث دقايق، شي بدأ أو شي انتهى. والكمبيوتر ما سجل أي واحد منهم سمع.
 
-**الشاشة:** البوقين كأنهم توأم لهم عيون. نجمة تمر على الأول فيبتسم، ثم على الثاني فيبتسم. جيري يغوص في كومة الورق وما يطلع منه إلا رجوله.
+**الشاشة:** إصبعه ينزل على العمود الفاضي. فراغ، فراغ، فراغ. المستقبل الثاني يبقى مظلم. صمت حقيقي ثانيتين.
 
-Jerry looks. And he looks again. One ear heard a shout. The other ear heard... nothing. So in those three minutes, something either switched on, or switched off. And here's the painful part. The computer never wrote down which ear it was.
+They returned to the same place in the sky. Again, and again. "We should have seen it again," Ehman said, "when we looked for it fifty times." They never did.
 
-> جيري يدور ويعيد. أذن سمعت صرخة، والثانية ما سمعت شي. يعني خلال 3 دقايق فيه شي اشتغل أو انطفى. والمؤلم إن الكمبيوتر ما سجل أي أذن سمعت.
+> رجعوا لنفس المكان في السما مرة بعد مرة. قال إيمان: «كان لازم نشوفها مرة ثانية لما دورنا عليها خمسين مرة». وما شافوها أبداً.
 
-**الشاشة:** صمت كامل ثانيتين. البوق الثاني يهز راسه بالنفي. جيري يلتفت على الكمبيوتر، والكمبيوتر يطالع السقف ويصفّر.
+**الشاشة:** الفصول تتغير على التلسكوب: ثلج، مطر، حر. الورق يتراكم. وجهه يكبر بهدوء.
 
-So they go back to the same spot in the sky. Again, and again. "We should have seen it again," Jerry said later, "when we looked for it fifty times." They never did.
+Five days after the signal, a rocket left Cape Canaveral. On board was Voyager Two, and a golden record, carrying the sounds of Earth. A message, for anyone who might one day find it. In the same week, humanity sent its voice into the dark. And, perhaps, failed to recognize another.
 
-> رجعوا لنفس المكان مرات. قال جيري بعدين: «كان لازم نشوفها مرة ثانية لما دورنا عليها خمسين مرة». وما شافوها أبداً.
+> بعد خمسة أيام من الإشارة انطلق صاروخ من كيب كانافيرال، وعليه فويجر 2 وقرص ذهبي يحمل أصوات الأرض، رسالة لأي أحد ممكن يلقاها. في نفس الأسبوع أرسلت البشرية صوتها للظلام، ويمكن ما عرفت صوت ثاني.
 
-**الشاشة:** تقويم أوراقه تطير، والعداد من 1 إلى 50، ووجه جيري يتغير من حماس إلى تعب ولحيته تطول.
+**الشاشة:** الصاروخ يشق الليل. القرص الذهبي يلمع ويبتعد. ومن الجهة الثانية موجة خافتة تمر جنبه بصمت.
 
-By the way, that was quite a week. The day after the signal, Elvis died. And five days after it, NASA launched Voyager Two, carrying a golden record. A message, for aliens. So in the very same week, we sent a hello into space. And maybe... we missed one.
+## 5:08 التفسيرات العادية
 
-> وبالمناسبة، كان أسبوع عجيب. ثاني يوم مات إلفيس. وبعد 5 أيام من الإشارة أطلقت ناسا فويجر 2 ومعها قرص ذهبي، رسالة للكائنات الفضائية. يعني بنفس الأسبوع أرسلنا «مرحبا» للفضاء، ويمكن… فاتتنا وحدة.
+So they began with the ordinary. A satellite. But satellites cross the sky quickly, and this source had stayed still among the stars. And nothing should have been transmitting on that frequency.
 
-**الشاشة:** جريدة تلف وتوقف. صاروخ ينطلق. القرص الذهبي يطلع يمين، وموجة إشارة نازلة يسار، يتقاطعون في الفضاء وما يشوفون بعض.
+> فبدأوا بالعادي. قمر صناعي؟ لكن الأقمار تقطع السما بسرعة، وهذا المصدر بقي ثابت بين النجوم، وما المفروض شي يبث على هالتردد.
 
-## 4:42 طابور المشتبه فيهم
+**الشاشة:** قمر صناعي يعبر قدام الكاميرا مثل ظل ثقيل ويطلع من الشعاع قبل ما يكتمل المنحنى. المنحنى ينكسر.
 
-So, who did it? Let's bring in the suspects. Number one. A satellite. They're loud, and there are plenty of them up there. But satellites move. They race across the sky. This thing sat still, like a star. And nobody was supposed to be on that channel. You can go. For now.
+An aircraft. The same objection. No aircraft hangs among the stars for seventy-two seconds.
 
-> طيب مين الفاعل؟ دخّلوا المشتبه فيهم. الأول: قمر صناعي. صوته عالي وعددهم كثير، بس الأقمار تتحرك بسرعة، وهذا كان ثابت مثل نجمة. تقدر تروح… الحين.
+> طيارة؟ نفس الاعتراض. ما فيه طيارة تتعلق بين النجوم 72 ثانية.
 
-**الشاشة:** غرفة تحقيق، ضوء أصفر، جدار مخطط بالأطوال. قمر صناعي بعيون متوترة ماسك لوحة رقم، ما يقدر يوقف مكانه.
+**الشاشة:** أضواء طيارة بعيدة تعبر فوق التلسكوب وتختفي في الغيم.
 
-Number two. An airplane. Same problem. Planes are many things, but they are not patient.
+A reflection. A transmission from Earth, striking a fragment of debris in orbit, and returning. For a time, Ehman considered it himself. But that fragment would have to be almost perfectly still. Not drifting. Not turning. In the end, he came to doubt it.
 
-> الثاني: طيارة. نفس المشكلة. الطيارات فيها صفات كثيرة، بس الصبر مو منها.
+> انعكاس؟ بث من الأرض ضرب قطعة حطام في المدار ورجع. إيمان نفسه فكر فيها فترة. لكن القطعة لازم تكون ثابتة تقريباً، ما تنجرف ولا تدور. وفي النهاية شك فيها.
 
-**الشاشة:** طيارة تطالع ساعتها وتتأفف وتطير من الشباك.
+**الشاشة:** قطعة معدن تدور ببطء في ضوء الشمس، والأرض وراها. الدوران يوقف للحظة مستحيلة.
 
-Number three. Space junk. Maybe a signal from Earth hit a piece of trash, and bounced back down. For a while, Jerry liked this one. Then he worked it out. The junk would have to hang there, perfectly still, not even spinning, like it was posing for a photo. Even Jerry let it go.
+One by one, the ordinary answers fell away. What remained was the explanation no one could prove. Ehman never claimed it. He would not build an answer on a single event. Because something that happens only once cannot be tested. It can only be remembered.
 
-> الثالث: خردة فضائية. يمكن إشارة من الأرض ضربت فيها ورجعت. جيري مال لهالفكرة فترة، ثم حسبها: لازم الخردة تكون ثابتة تماماً وما تدور، كأنها تتصور. حتى جيري تركها.
+> سقطت الإجابات العادية وحدة وحدة، وبقى التفسير اللي ما يقدر أحد يثبته. إيمان ما ادعاه أبداً، وما رضي يبني جواب على حدث واحد. لأن اللي يصير مرة وحدة ما ينختبر، ينذكر بس.
 
-**الشاشة:** قطعة خردة تحاول توقف ثابتة للصورة وتهتز، فلاش كاميرا، تنهار لقطع.
+**الشاشة:** إيمان واقف لحاله وسط الحقل ليلاً، صغير جداً تحت مجرة كاملة. الكاميرا تطلع للأعلى وتتركه.
 
-And number four. No fingerprints. No alibi. And no evidence, either. Have a seat. We'll come back to you.
+## 6:03 الرجل اللي ما وقف
 
-> والرابع… بدون بصمات، ولا عذر، ولا دليل بعد. اجلس، بنرجع لك.
+One man could not let it rest. Robert Gray was a data analyst, not a professional astronomer. He spent decades looking for a signal that had lasted just over a minute. In 1995, and again in 1996, he was given time on the Very Large Array, in New Mexico. Twenty-seven antennas. More than a hundred times as sensitive as Big Ear. He aimed them at the same point in the sky. There was nothing there.
 
-**الشاشة:** الباب ينفتح ببطء ودخان. كائن فضائي صغير يدخل بأدب، يجلس، ورجوله ما توصل الأرض. يطالع الكاميرا ويرمش.
+> رجال واحد ما قدر يتركها. روبرت غراي محلل بيانات، مو فلكي محترف، قضى عقود يدور إشارة مدتها دقيقة وشوي. في 1995 و1996 حصل وقت على 27 هوائي في نيومكسيكو، أدق من الأذن الكبيرة بأكثر من مئة مرة. وجهها لنفس النقطة، وما كان فيه شي.
 
-## 5:30 الصياد والمذنّب
+**الشاشة:** صف من 27 صحن يلتفت مع بعض في صحراء زرقاء. غراي بسماعة، وجهه على ضوء الشاشة. خط مستقيم ما يتحرك.
 
-While the suspects walked free, one man took the case personally. Robert Gray wasn't a professional astronomer. He was a data analyst. And he could not let it go. In the nineties, he got time on the Very Large Array, in New Mexico. Twenty-seven giant dishes. More than a hundred times more sensitive than Big Ear. He pointed them right at the spot. And he heard nothing.
+He kept searching. He died in 2021, without an answer. The following year, two more telescopes watched a star much like our Sun, in the region the signal came from. Again, silence.
 
-> وفي رجال أخذ القضية بشكل شخصي: روبرت غراي. مو فلكي محترف، محلل بيانات، وما قدر يتركها. في التسعينات حصل وقت على 27 صحن عملاق في نيومكسيكو، أدق من الأذن الكبيرة بأكثر من مئة مرة. وجهها للمكان… وما سمع شي.
+> كمّل البحث، وتوفي سنة 2021 بدون جواب. والسنة اللي بعدها راقب تلسكوبين نجمة تشبه شمسنا في نفس الجهة. صمت مرة ثانية.
 
-**الشاشة:** غراي قدام جدار صور وخيوط حمراء. لقطة ضخمة: 27 صحن تلتفت مع بعض وقت الغروب. وجهه وهو يسمع، ثم ينزل السماعة ببطء.
+**الشاشة:** الكرسي فاضي والشاشة لسا شغالة. ثم نجمة صفراء وحيدة، والكاميرا تنتظر معها.
 
-In 2022, two more telescopes tried. They picked a star that looks a lot like our own sun, in the right part of the sky. Nothing.
+In 2017, a researcher announced that the mystery was solved. It had been a comet, unknown at the time, passing through that part of the sky. The claim went around the world. But other astronomers examined it, and disagreed. A comet could not have been so bright, or so brief. And the second receiver should have heard it, too.
 
-> وفي 2022 جربوا تلسكوبين على نجمة تشبه شمسنا في نفس الجهة. ولا شي.
+> في 2017 أعلن باحث إن اللغز انحل: مذنّب ما كان معروف وقتها مر من هناك. انتشر الخبر في العالم، لكن فلكيين ثانين فحصوه واختلفوا معه. المذنّب ما يكون بهالقوة ولا بهالقصر، والمستقبل الثاني كان لازم يسمعه.
 
-**الشاشة:** نجمة صغيرة لطيفة تحت ضوء كشاف قوي، تهز أكتافها: مو أنا.
+**الشاشة:** مذنّب جليدي يعبر ببطء وذيله يملا الشاشة. المنحنيين يحاولون ينطبقون… وما ينطبقون.
 
-But the biggest headline came in 2017. Breaking news. Case closed. An astronomer named Antonio Paris says it was a comet. One that nobody had even discovered yet, back in 1977. The headlines loved it. There was just one small issue. Almost nobody agreed with him. Astronomers said a comet couldn't be that bright, or that quick. And Jerry pointed out that a comet would have been there for the second ear, too. The comet walks.
+One thing might have settled it. To go back to Big Ear, and listen again, with the same instrument. That was no longer possible.
 
-> بس أكبر عنوان كان في 2017. خبر عاجل: القضية انحلت! فلكي اسمه أنطونيو باريس يقول إنه مذنّب ما كان مكتشف سنة 1977. العناوين حبّته، بس فيه مشكلة صغيرة: تقريباً ما أحد وافقه. قالوا المذنّب ما يكون بهالقوة ولا بهالسرعة، وجيري نبّه إن الأذن الثانية كان لازم تسمعه بعد. المذنّب براءة.
+> شي واحد كان ممكن يحسمها: نرجع للأذن الكبيرة ونستمع مرة ثانية بنفس الجهاز. وهذا ما عاد ممكن.
 
-**الشاشة:** نشرة أخبار كرتونية. المذنّب مقبوض عليه وذيله يرش ثلج على الأرض. فلكيين كلهم يرفعون لوحة «لا». يطلع من القسم فرحان ويترك بركة ماء.
+**الشاشة:** نفس لقطة الفجر والضباب من البداية. الضباب ينقشع، والحقل فاضي.
 
-So why not just go back to Big Ear, and listen again? Because by then... Big Ear was gone.
+## 7:18 اللي ضاع
 
-> طيب ليش ما نرجع للأذن الكبيرة ونسمع مرة ثانية؟ لأنها… راحت.
+The land beneath the telescope had been sold. In 1998, Big Ear was taken apart. And the longest search for intelligent life in history ended with it. The ground was cleared, to make room for a golf course.
 
-**الشاشة:** نفس لقطة المزرعة من البداية، نفس الزاوية. بس المكان فاضي.
+> الأرض اللي تحت التلسكوب انباعت. سنة 1998 تفكك، وانتهى معه أطول بحث عن حياة ذكية في التاريخ. وانفضت الأرض لتوسعة ملعب قولف.
 
-## 6:33 ملعب القولف
+**الشاشة:** الجدار المعدني يميل ويطيح ببطء شديد. الغبار يغطي الشمس. ورقة أرقام تطير فوق الحطام.
 
-Here's the thing. The land under the telescope got sold. And the new owners looked at the longest-running search for alien life in history... and they saw a golf course.
+There is nothing there now. No receiver. No walls. Only grass, and the same sky. If the signal returned tonight, to the place where it was first heard, there would be nothing left to hear it.
 
-> الأرض اللي تحت التلسكوب انباعت. والملاك الجدد طالعوا أطول بحث عن حياة خارج الأرض في التاريخ… وشافوا ملعب قولف.
+> ما فيه شي هناك الحين. لا مستقبل ولا جدران، بس عشب ونفس السما. لو رجعت الإشارة الليلة لنفس المكان اللي انسمعت فيه، ما بقى شي يسمعها.
 
-**الشاشة:** رجال ببدلة يحط إطار صورة بيديه حول التلسكوب، وداخل الإطار يتحول المنظر لعشب وعلم وحفرة.
+**الشاشة:** عشب يتحرك بالهوا تحت النجوم. ومضة خافتة جداً تنزل على المكان، وما يصير شي.
 
-In 1998, Big Ear was taken apart, piece by piece. And the golf course next door got a little bigger.
+## 7:49 الجواب
 
-> سنة 1998 انفك التلسكوب قطعة قطعة، وملعب القولف اللي جنبه كبر شوي.
+On the fifteenth of August, 2012, thirty-five years to the day, we tried to answer. From the Arecibo Observatory, in Puerto Rico, thousands of messages, written by ordinary people, were sent out toward the stars.
 
-**الشاشة:** رافعة تشيل أحد البوقين التوأم، والثاني يودعه بنظرة. العشب يفرش مثل سجادة فوق المكان.
+> في 15 أغسطس 2012، بعد 35 سنة باليوم، حاولنا نرد. من مرصد أريسيبو في بورتوريكو، انطلقت آلاف الرسائل كتبها ناس عاديين باتجاه النجوم.
 
-So today, at the exact place where we heard the strangest signal ever recorded, people still stare up at the sky. They're looking for their ball.
+**الشاشة:** الصحن العملاق وسط الغابة بالليل. وجوه ناس يكتبون على ضوء شاشاتهم في مدن مختلفة. شعاع يطلع للسما.
 
-> واليوم، في نفس المكان اللي سمعنا فيه أغرب إشارة، الناس لسا ترفع راسها للسما… تدور على الكرة.
+But according to the observatory's former director, the transmitter overheated soon after it began. No one knows how much of the message was sent. Whatever escaped is still travelling. It will be, long after all of us are gone.
 
-**الشاشة:** لاعب قولف يطالع السما بخشوع والموسيقى حالمة، ثم طق! الكرة على راسه.
+> لكن حسب مدير المرصد السابق، جهاز الإرسال سخن بعد البداية بوقت قصير، وما أحد يعرف كم انرسل من الرسالة. اللي طلع منها لسا يسافر، وبيبقى يسافر بعد ما نروح كلنا.
 
-## 7:00 رد البشر
+**الشاشة:** الشعاع يرتجف وينقطع. الجزء اللي طلع يبتعد عن الأرض، والأرض تصغر لين تصير نقطة.
 
-But we weren't done embarrassing ourselves. August fifteenth, 2012. The signal turns thirty-five. And humanity decides it's finally time to answer. Think about that. One possible hello from the stars. Thirty-five years to plan what to say. And what did we send? Tweets.
+In 2020, after its cables failed, Arecibo collapsed. The telescope that heard the signal is gone. The telescope that tried to answer is gone. Only the question is left.
 
-> وما خلصنا إحراج. 15 أغسطس 2012، عمر الإشارة 35 سنة، والبشرية تقرر ترد. تخيل: «مرحبا» محتملة من النجوم، و35 سنة نجهز الجواب. وش أرسلنا؟ تغريدات.
+> سنة 2020 انقطعت كيابل أريسيبو وانهار. التلسكوب اللي سمع راح، واللي حاول يرد راح، وما بقى إلا السؤال.
 
-**الشاشة:** مجلس علماء مهيب حول طاولة، كلهم يفكرون بعمق. مراهق في الزاوية يرفع جواله. الكل يهز راسه موافق.
+**الشاشة:** كيبل ينقطع في صمت. المنصة تهوي ببطء. ثم التلسكوبين كظلين شفافين جنب بعض ويختفون.
 
-Thousands of them. Plus a few videos from celebrities. They were beamed out from Arecibo, in Puerto Rico, one of the most powerful radio dishes ever built. And then, according to the man who ran it... the transmitter overheated. Nobody knows how many tweets made it out. So right now, flying away from us at the speed of light, there might be half a joke.
+## 8:31 أحدث تفسير
 
-> آلاف التغريدات، ومعها فيديوهات مشاهير. انطلقت من أريسيبو في بورتوريكو، من أقوى الصحون. ثم، حسب كلام مديره وقتها، جهاز الإرسال سخن وتعطل. ما أحد يعرف كم تغريدة وصلت. يعني الحين يمكن فيه نص نكتة طايرة في الفضاء بسرعة الضوء.
+But Arecibo left something behind. Its recordings. A team led by Abel Méndez searched through them, and found something familiar. Narrow signals, close to the frequency of hydrogen. The same kind of signal, about a hundred times weaker. They came from clouds of cold hydrogen, drifting between the stars.
 
-**الشاشة:** الصحن العملاق وسط الغابة يطلق شعاع فقاعات كلام. الجهاز يحمر ويطلع دخان، واحد يهوّي عليه بورقة. آخر فقاعة تطلع مقصوصة.
+> لكن أريسيبو ترك وراه شي: تسجيلاته. فريق يقوده أبيل منديز فتش فيها ولقى شي مألوف: إشارات ضيقة قرب تردد الهيدروجين، من نفس النوع لكن أضعف بحوالي مئة مرة. جاية من سحب هيدروجين باردة بين النجوم.
 
-And Arecibo? In 2020, its cables failed, and it came crashing down. So the telescope that heard the signal is a golf course. And the telescope that answered it is gone. If somebody ever calls back... we've lost both phones.
+**الشاشة:** أرشيف مظلم. شاشة تشتغل. خط مستقيم… ثم نبضة صغيرة. الكاميرا تدخل النبضة وتطلع داخل سحابة زرقاء هائلة.
 
-> وأريسيبو؟ سنة 2020 انقطعت كيابله وطاح. يعني التلسكوب اللي سمع صار ملعب قولف، واللي رد انهدم. لو أحد دق علينا مرة ثانية… ضيعنا الجوالين.
+Their idea is this. Beyond one of those clouds lies a magnetar. The collapsed core of a dead star, with one of the strongest magnetic fields in the universe. Without warning, it releases a burst of energy. The burst reaches the cloud. And for a moment, its atoms no longer behave as separate atoms. They release their light together, as one. A single flash, near the frequency of hydrogen. And then, darkness.
 
-**الشاشة:** الكيابل تنقطع وحدة وحدة، والمنصة تطيح ببطء، غبار. ثم الكائن الفضائي ماسك سماعة تلفون: طوط… طوط… طوط.
+> فكرتهم: ورا وحدة من هالسحب نجم مغناطيسي، نواة منهارة لنجم ميت، بمجال مغناطيسي من الأقوى في الكون. بدون إنذار يطلق دفعة طاقة توصل السحابة، وللحظة ما تتصرف ذراتها كذرات منفصلة، تطلق ضوءها مع بعض كأنها وحدة. ومضة، ثم ظلام.
 
-## 7:50 أحدث نظرية
+**الشاشة:** كرة سودا مشدودة بخطوط مغناطيسية تلتوي. تنكسر. موجة ضوء تعبر الفراغ. السحابة كاملة تضيء دفعة وحدة، ثم سواد.
 
-Which brings us to the newest suspect. And this one is good. A team led by Abel Méndez went digging through Arecibo's old recordings. And they found something. Small signals. Narrow. Right next to that same hydrogen note. They looked a lot like the Wow signal. Just a hundred times weaker. And they were coming from clouds. Huge, freezing clouds of hydrogen, drifting in the dark.
+The study was published in December of 2026. It would explain the frequency. It would explain the strength. And it would explain why the signal has never returned. It may be the best answer anyone has found. But it has not been proven. No one has identified the star, or the cloud. And the authors themselves say that more work is needed.
 
-> نوصل لأحدث مشتبه فيه، وهذا قوي. فريق أبيل منديز نبش في تسجيلات أريسيبو القديمة ولقى إشارات صغيرة وضيقة جنب نغمة الهيدروجين، تشبه Wow بس أضعف منها بمئة مرة. وكانت جاية من سحب هيدروجين عملاقة ومتجمدة في الظلام.
+> انتشرت الدراسة في ديسمبر 2026. ممكن تفسر التردد والقوة، وليش الإشارة ما رجعت. يمكن هي أفضل جواب لقاه أحد، لكنها ما ثبتت. ما أحد حدد النجم ولا السحابة، وأصحابها نفسهم يقولون باقي شغل.
 
-**الشاشة:** أرشيف مظلم بكشاف. شريط قديم يشتغل، ونبضات صغيرة. الكاميرا تطلع من الشريط إلى سحابة زرقاء ضخمة نايمة وتتنفس.
+**الشاشة:** المنحنى القديم والسحابة جنب بعض، يقتربون ويوقفون قبل ما يتلامسون. تبقى بينهم مسافة صغيرة مظلمة.
 
-So here's the idea. Picture one of those clouds, out there, minding its own business. And somewhere behind it, there's a magnetar. The corpse of a giant star, and one of the most violent things in the universe. One day, it throws a tantrum. A blast of energy slams into the cloud. And for one moment, countless atoms do the same thing, at the same time. Like a stadium full of people, who all clap at once. One flash. And the cloud goes dark again.
+## 9:43 النهاية المفتوحة
 
-> الفكرة: سحابة هادية في حالها، ووراها نجم مغناطيسي، جثة نجم عملاق ومن أعنف الأشياء في الكون. يوم من الأيام يعصّب، ودفعة طاقة تضرب السحابة، فتتصرف ذرات لا تُحصى نفس الشي بنفس اللحظة، مثل ملعب كامل يصفق صفقة وحدة. ومضة، ثم ترجع السحابة ظلام.
+So this is what we know. On one night in 1977, something was there. It was strong. It was narrow. It crossed the sky the way a star would, on a frequency that should have been silent. And it has not been heard since.
 
-**الشاشة:** النجم المغناطيسي شخصية صغيرة معصبة ترتجف وتحمر وتنفجر. الموجة توصل، ملايين الذرات تفتح عيونها، وقفة… صفقة وحدة، والشاشة تبيض.
+> هذا اللي نعرفه: في ليلة من 1977، كان فيه شي هناك. قوي، وضيق، وعبر السما مثل ما تعبر النجمة، على تردد كان لازم يكون صامت. وما انسمع بعدها.
 
-It fits. The right note. One time only. No aliens needed. The study was published in December, 2026, and headlines said the mystery might finally be solved. But read the fine print. The signals they found were still a hundred times too weak. Nobody knows which star, or which cloud. And the team itself says there's more work to do. It's a great suspect. It's just not a confession.
+**الشاشة:** الورقة الأصلية تحت ضوء واحد، والكاميرا تدور حولها ببطء شديد.
 
-> منطقية: نفس النغمة، مرة وحدة، وبدون كائنات فضائية. انتشرت الدراسة في ديسمبر 2026 وقالت العناوين إن اللغز يمكن انحل. بس اقرأ الخط الصغير: الإشارات أضعف بمئة مرة، وما أحد يعرف أي نجم ولا أي سحابة، والفريق نفسه يقول باقي شغل. مشتبه فيه ممتاز، بس ما اعترف.
+Perhaps it was a cloud, lit once by a dead star, and never meant for anyone. Or perhaps it was meant to be heard. And it came only once, on a night when the only one listening... was a machine.
 
-**الشاشة:** السحابة في غرفة التحقيق تملا الغرفة كلها ضباب. المحقق يقدم لها ورقة الاعتراف، السحابة تطالع القلم… وما عندها يدين.
+> يمكن كانت سحابة أضاءها نجم ميت مرة وحدة، وما كانت موجهة لأحد. أو يمكن كان المقصود إنها تنسمع، وجت مرة وحدة، في ليلة ما كان يستمع فيها إلا آلة.
 
-## 9:03 النهاية المفتوحة
+**الشاشة:** السحابة تنطفي. ثم أفق كوكب بعيد، وضوء صغير ثابت عليه. ما نشوف مين هناك. الضوء ينطفي.
 
-So let's put it all back on the table. It was real. It was loud. It drifted by like a star, on the one station nobody is allowed to use. And in almost fifty years, it has never come back.
+No telescope watches that place without pause. We look for a few hours. We return years later. If it calls once in a century, we could miss it every time. And never know.
 
-> نرجّع كل شي على الطاولة. كانت حقيقية، وقوية، ومرت مثل نجمة، على المحطة الممنوعة. وفي حوالي خمسين سنة ما رجعت أبداً.
+> ما فيه تلسكوب يراقب هالمكان بدون توقف. ننظر كم ساعة ونرجع بعد سنين. لو كانت تنادي مرة كل قرن، ممكن تفوتنا كل مرة وما ندري.
 
-**الشاشة:** طاولة عليها كل أدلة الفيديو، والضوء يطفي عن المشتبه فيهم واحد واحد. تبقى الورقة لحالها.
+**الشاشة:** السما تدور بسرعة فوق صحن يلتفت بعيد. وراه ومضة تطلع وتنطفي بصمت.
 
-Maybe it was a cloud, lighting up once, for no one. Just the universe, clearing its throat. Or maybe somebody, very far away, said something once. And waited. And heard nothing back. Because the only one listening... was a printer.
+Tonight, somewhere on Earth, another telescope is listening. Another machine is recording the sky. Silence. One. Silence. Two. One... Six.
 
-> يمكن كانت سحابة ولعت مرة وما شافها أحد. مجرد الكون يتنحنح. أو يمكن أحد بعيد جداً قال شي مرة، وانتظر، وما سمع رد… لأن الوحيد اللي كان يسمع هو طابعة.
+> الليلة، في مكان ما على الأرض، تلسكوب ثاني يستمع، وآلة ثانية تسجل السما. صمت. واحد. صمت. اثنين. واحد… ستة.
 
-**الشاشة:** الشاشة نصين: سحابة تطفي بهدوء، والكائن الفضائي جالس لحاله على كوكب صغير جنب جهاز إرسال، ينتظر. ملامحه حزينة.
-
-And here's what keeps people up at night. Nobody listens to that spot all the time. We check for a few hours. We come back years later. If it calls once a century, we could miss it. Every. Single. Time.
-
-> واللي يطيّر النوم: ما أحد يسمع هالمكان طول الوقت. نشيك كم ساعة ونرجع بعد سنين. لو كانت تنادي مرة كل مئة سنة، ممكن تفوتنا كل مرة.
-
-**الشاشة:** تايم لابس: السما تدور، صحن يلتفت بعيد، وراه ومضة صغيرة تطلع وتختفي وما أحد يشوفها.
-
-And tonight, somewhere on Earth, another telescope is looking up. Another computer is writing down numbers. Blank. One. Blank. Two. One. Six...
-
-> والليلة، في مكان ما على الأرض، تلسكوب ثاني يطالع السما، وكمبيوتر ثاني يكتب أرقام. فراغ. واحد. فراغ. اثنين. واحد. ستة…
-
-**الشاشة:** نفس الغرفة من أول لقطة بس حديثة. الأرقام تطلع بهدوء. مع «ستة» الكاميرا تقرب فجأة… قطع على أسود، وصوت طابعة تكتب حرف واحد.
+**الشاشة:** غرفة مظلمة تشبه أول لقطة، وما فيها أحد. الأرقام تطلع ببطء. مع «ستة» قطع على أسود، وصوت حرف واحد ينطبع.
 
 ## المصادر
 
 - 15 أغسطس 1977، تلسكوب Big Ear، 72 ثانية، 6EQUJ5، أقوى من الخلفية 30 مرة: [Wikipedia](https://en.wikipedia.org/wiki/Wow!_signal)
 - إيمان فقد وظيفته بعد قطع التمويل سنة 1972 ورجع متطوع: [National Geographic](https://www.nationalgeographic.com/science/article/wow-radio-signal-aliens-mystery)
-- أكبر من 3 ملاعب، وبناه الطلاب بأجر 1.40 دولار بالساعة: [Big Ear](https://www.bigear.org/endroad.htm)
+- أكبر من 3 ملاعب، وبناه الطلاب بين 1956 و1963: [Big Ear](https://www.bigear.org/endroad.htm)
 - الإشارة في بوق واحد، والفرق حوالي 3 دقايق: [Arecibo Wow! I](https://arxiv.org/pdf/2408.08513)
 - كلام إيمان: «دورنا عليها خمسين مرة»، ونظرية الخردة ثم تراجعه عنها: [Wikipedia](https://en.wikipedia.org/wiki/Wow!_signal)
-- روبرت غراي وبحث الـ VLA في 1995 و1996: [Planetary Society](https://www.planetary.org/articles/3346)
+- روبرت غراي (1948 إلى 2021) وبحث الـ VLA في 1995 و1996: [Planetary Society](https://www.planetary.org/articles/3346)
 - بحث 2022 على نجمة تشبه الشمس بدون نتيجة: [Astronomy](https://www.astronomy.com/science/sun-like-star-ruled-out-as-source-of-mysterious-wow-signal/)
 - نظرية المذنّب 2017 والاعتراض عليها: [Astronomy Now](https://astronomynow.com/2017/06/11/comet-claim-for-mysterious-wow-signal-sparks-controversy/)
 - بيع الأرض وهدم التلسكوب سنة 1998 وتوسعة ملعب القولف: [Ohio State Radio Observatory](https://en.wikipedia.org/wiki/Ohio_State_University_Radio_Observatory)
-- رد 2012 بالتغريدات من أريسيبو: [NPR](https://www.npr.org/sections/thetwo-way/2012/08/15/158827877/will-e-t-hear-us-reply-to-wow-signal-gets-beamed-into-space-today)
+- رد 15 أغسطس 2012 من أريسيبو، وتعطل جهاز الإرسال حسب المدير السابق روبرت كير: [NPR](https://www.npr.org/sections/thetwo-way/2012/08/15/158827877/will-e-t-hear-us-reply-to-wow-signal-gets-beamed-into-space-today)
 - انهيار أريسيبو في 1 ديسمبر 2020: [NPR](https://www.npr.org/2020/12/01/940767001/arecibo-observatory-telescope-collapses-ending-an-era-of-world-class-research)
 - نظرية سحابة الهيدروجين، منشورة في ديسمبر 2026: [Astrophysical Journal](https://iopscience.iop.org/article/10.3847/1538-4357/ae8d24)
 - المحطة 1420 محمية من البث: [National Academies](https://sites.nationalacademies.org/cs/groups/bpasite/documents/webpage/bpa_048821.pdf)
