@@ -15,6 +15,6 @@ def make(src, out):
     for a, n in ((1.0, 76), (7.5, 81), (14.0, 79), (D - 3.4, 76)): place(bed, pan(vibes(m2f(n), .4, R, 3.2), .3), a, .14)
     c, w = D * .52, 4.2; g = np.exp(-((t - c) / w) ** 2); bed += pan(np.sin(TAU * 740 * t + 2.2 * np.sin(TAU * .31 * t)) * g * .012, -.2)  # the signal
     bed += .5 * convolve_st(bed, ir)[:, :N]; bed *= dbg(-31 - integrated(bed)); e = np.clip(t / 1.5, 0, 1) * np.clip((D - t) / 2.2, 0, 1)
-    y = (vo + bed) * e; y *= dbg(-15 - integrated(y)); p = np.abs(y).max(); y = y if p < .8 else np.tanh(y / p * 1.2) / np.tanh(1.2) * .8; write_wav(out, y, 16); print(out, round(D, 1), round(integrated(y), 1))
+    y = (vo + bed) * e; y *= dbg(-18.5 - integrated(y)); assert np.abs(y).max() < .98; write_wav(out, y, 16); print(out, round(D, 1), round(integrated(y), 1))
 os.makedirs("samples", exist_ok=True)
 for k, f in (("A-deep-american", "am_onyx"), ("B-calm-british", "bm_george"), ("C-blend", "am_onyx-0.55_bm_george-0.45")): make(f"audition/{f}.wav", f"samples/{k}.wav")
