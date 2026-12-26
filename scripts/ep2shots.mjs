@@ -1,0 +1,4 @@
+// writes episodes/02-wow/shots.json: [tag, start, end] in narration seconds
+import { build } from "esbuild"; import { createRequire } from "node:module"; import fs from "node:fs";
+const pw = createRequire("/")("playwright"), js = (await build({ entryPoints: ["src/ep2/main.ts"], bundle: true, write: false, format: "iife", minify: true })).outputFiles[0].text, b = await pw.chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), p = await b.newPage();
+await p.setContent("<body></body>"); await p.addScriptTag({ content: js }); await p.evaluate(() => window.boot(64, 36)); const S = await p.evaluate(() => window.SHOTS); fs.writeFileSync("episodes/02-wow/shots.json", JSON.stringify(S)); let bad = 0; S.forEach((s, i) => { if (i && Math.abs(s[1] - S[i - 1][2]) > 1e-6) { bad++; console.log("gap", S[i - 1], s); } }); console.log(S.length, "shots", S[S.length - 1], "gaps", bad); await b.close();

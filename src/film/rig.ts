@@ -20,7 +20,7 @@ export const pill = (a: P2, b: P2, ra: number, rb: number, n = 14): P2[] => {
 };
 export const bez = (a: THREE.Vector3, k: THREE.Vector3, b: THREE.Vector3, n = 12) => new THREE.QuadraticBezierCurve3(a, k.clone().multiplyScalar(2).sub(a.clone().add(b).multiplyScalar(0.5)), b).getPoints(n);
 
-export type HeadLook = { skin: string; hat: string; hatKind: "helmet" | "cap" | "pilot" | "beanie" | "none"; hair: string; seed: number; moustache?: string; long?: boolean; bun?: boolean; glasses?: boolean; headset?: boolean; beard?: string; bald?: boolean; neat?: boolean };
+export type HeadLook = { skin: string; hat: string; hatKind: "helmet" | "cap" | "pilot" | "beanie" | "none"; hair: string; seed: number; moustache?: string; long?: boolean; bun?: boolean; glasses?: boolean; headset?: boolean; noMic?: boolean; beard?: string; bald?: boolean; neat?: boolean };
 /** features sit on the head sphere and slide round it as the head turns */
 export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THREE.Vector3; u: THREE.Vector3 }, cam: { r: THREE.Vector3; u: THREE.Vector3; back: THREE.Vector3 },
   L: HeadLook, F: Face, hatOn: boolean, light: number, wind: number) => {
@@ -59,7 +59,7 @@ export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THR
   if (L.bun) { const q = loc(-0.25 * fx, 1.16); p.ell(q[0], q[1], R * 0.36, R * 0.33, L.hair, ow * 0.9); }
   if ((hat === "helmet" || hat === "cap") && front < -0.1) visor(mul(L.hat, [0.75, 0.75, 0.8]));
   p.shadedFill(hp, L.skin, mul(L.skin, [0.8, 0.74, 0.84]), light, R, 0.4);
-  const backHair = () => p.clip(hp, () => { const side = (b: number) => 1.34 + 0.62 * clamp(-b / 0.62) ** 1.6, row = (k: number) => Array.from({ length: 13 }, (_, j) => { void k; const b = -0.62 + j * 0.15, s = side(b); return at(lerp(s, 2 * Math.PI - s, Math.min(k, 1)), b); }); for (let i = 0; i < 30; i++) { const e0 = row(i / 30), e1 = row((i + 1.1) / 30); for (let j = 0; j < 12; j++) { const q = [e0[j], e1[j], e1[Math.min(12, j + 1)], e0[Math.min(12, j + 1)]]; if (q.every((v) => v.z > -0.12)) { const pts = q.map((v) => [v.x, v.y] as P2); p.poly(pts, L.hair, 0); p.stroke([...pts, pts[0]], 0.9 * u, L.hair); } } } });
+  const backHair = () => p.clip(hp, () => { const b0 = L.long ? -1.4 : -0.82, side = (b: number) => (L.long ? 1.3 : 1.34 + 0.62 * clamp(-b / 0.62) ** 1.6), row = (k: number) => Array.from({ length: 13 }, (_, j) => { void k; const b = b0 + (j * (1.18 - b0)) / 12, s = side(b); return at(lerp(s, 2 * Math.PI - s, Math.min(k, 1)), b); }); for (let i = 0; i < 30; i++) { const e0 = row(i / 30), e1 = row((i + 1.1) / 30); for (let j = 0; j < 12; j++) { const q = [e0[j], e1[j], e1[Math.min(12, j + 1)], e0[Math.min(12, j + 1)]]; if (q.every((v) => v.z > -0.12)) { const pts = q.map((v) => [v.x, v.y] as P2); p.poly(pts, L.hair, 0); p.stroke([...pts, pts[0]], 0.9 * u, L.hair); } } } });
   if (!L.bald) backHair();
   const eyeAt: { q: ReturnType<typeof at>; s: number; kx: number }[] = [];
   p.clip(hp, () => {
@@ -98,9 +98,9 @@ export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THR
     }
     if (L.moustache) for (const s of [-1, 1]) { const a = at(s * 0.04, -0.2), b = at(s * 0.3, -0.18), d = at(s * 0.52, -0.27 + 0.1 * clamp(F.curve, -1, 1)); if (a.z > 0) { p.stroke([[a.x, a.y], [b.x, b.y]], 12.5 * u); p.stroke([[b.x, b.y], [d.x, d.y]], 9 * u); p.stroke([[a.x, a.y], [b.x, b.y]], 8 * u, L.moustache); p.stroke([[b.x, b.y], [d.x, d.y]], 4.6 * u, L.moustache); } }
   });
-  p.inkRing(hp, ow, thick);
+  p.inkRing(hp, ow, thick); if (L.long) { const cy = hp.reduce((q, v) => q + v[1], 0) / hp.length, seg: P2[] = [], n = hp.length; let i0 = hp.findIndex((v, i) => v[1] < cy + 0.5 * R && hp[(i + n - 1) % n][1] >= cy + 0.5 * R); if (i0 < 0) i0 = 0; for (let i = 0; i < n; i++) { const v = hp[(i0 + i) % n]; if (v[1] < cy + 0.5 * R) seg.push(v); else break; } p.stroke(seg, ow * 1.5, L.hair); }
   // hats and hair
-  if (hat === "none" && !L.bald) { const pts = dome(0.58, 1.05, L.hair, 1); if (pts.length) p.inkRing(pts, ow * 0.95, thick); if (L.neat) backHair(); }
+  if (hat === "none" && !L.bald) { const pts = dome(0.58, 1.05, L.hair, 1); if (pts.length) { p.inkRing(pts, ow * 0.95, thick); if (L.long) p.stroke(pts.slice(1, 26), ow * 1.7, L.hair); } if (L.neat) backHair(); }
   if (hat === "helmet" || hat === "cap" || hat === "beanie") {
     const pts = dome(hat === "helmet" ? 0.56 : hat === "beanie" ? 0.6 : 0.62, hat === "beanie" ? 1.08 : 1.09, L.hat, 0);
     if (pts.length) {
@@ -119,7 +119,7 @@ export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THR
     const bd = at(0, 0.98, 1.2); if (front > 0.15) { p.ell(bd.x, bd.y, 10 * u * bd.kx, 10 * u, "#ff5a3c", 3 * u); p.ell(bd.x, bd.y, 4 * u * bd.kx, 4 * u, "#fff3d6", 0); }
     if (front >= -0.1) visor("#1b1830", 0.56, 1.36, 0.76);
   }
-  if (L.headset) { const s: P2[] = []; for (let i = 0; i <= 20; i++) { const q = at(Math.PI / 2, lerp(0, Math.PI, i / 20), 1.12); s.push([q.x, q.y]); } p.stroke(s, 9 * u); p.stroke(s, 4 * u, "#c9cfe0"); for (const k of [-1, 1]) { const q = at(k * 1.5, -0.02, 1.02); if (q.z > -0.35) p.ell(q.x, q.y, 11 * u * clamp(1 - Math.abs(q.z) * 0.1 + 0.05, 0.5, 1), 15 * u, "#ff5a3c", 4 * u); } const a = at(1.45, -0.2, 1.02), b = at(0.75, -0.62, 1.14); if (a.z > -0.1) { p.stroke([[a.x, a.y], [b.x, b.y]], 4 * u); p.dot(b.x, b.y, 5 * u); } }
+  if (L.headset) { const s: P2[] = []; for (let i = 0; i <= 20; i++) { const q = at(Math.PI / 2, lerp(0, Math.PI, i / 20), 1.12); s.push([q.x, q.y]); } p.stroke(s, 9 * u); p.stroke(s, 4 * u, "#c9cfe0"); for (const k of [-1, 1]) { const q = at(k * 1.5, -0.02, 1.02); if (q.z > -0.35) p.ell(q.x, q.y, 11 * u * clamp(1 - Math.abs(q.z) * 0.1 + 0.05, 0.5, 1), 15 * u, "#ff5a3c", 4 * u); } const a = at(1.45, -0.2, 1.02), b = at(0.75, -0.62, 1.14); if (!L.noMic && a.z > -0.1) { p.stroke([[a.x, a.y], [b.x, b.y]], 4 * u); p.dot(b.x, b.y, 5 * u); } }
   // brows last, over any hat, so every emotion reads
   for (const s of [-1, 1]) {
     const asy = (F.asym ?? 0) * s, b = at(s * 0.34, 0.37 + F.brow * 0.07 + clamp(F.eye) * 0.05 + asy * 0.09); if (b.z < 0.05) continue;

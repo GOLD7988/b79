@@ -1,0 +1,4 @@
+// thumbnail: node scripts/ep2thumb.mjs out.png  (1280x720, drawn from the film's own set and cast)
+import { build } from "esbuild"; import { createRequire } from "node:module"; import fs from "node:fs";
+const pw = createRequire("/")("playwright"), js = (await build({ entryPoints: ["src/ep2/thumb.ts"], bundle: true, write: false, format: "iife", minify: true })).outputFiles[0].text, b = await pw.chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), p = await b.newPage(); p.on("pageerror", (e) => console.log(e.message.slice(0, 400)));
+await p.setContent("<body></body>"); await p.addScriptTag({ content: js }); const u = await p.evaluate(() => window.thumb()); fs.writeFileSync(process.argv[2], Buffer.from(u.split(",")[1], "base64")); await b.close();

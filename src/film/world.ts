@@ -42,7 +42,7 @@ const pineTex = () => ctex("pine", 256, 256, (g, r) => { const q = g.createLinea
 /** surface of revolution whose outside really faces out (three needs the profile to climb in y) */
 export const lathe = (pts: number[][], n: number, a0 = 0, a1 = Math.PI * 2) => { const v = pts.map(([r, y]) => new THREE.Vector2(r, y)); if (v[0].y > v[v.length - 1].y) v.reverse(); return new THREE.LatheGeometry(v, n, a0, a1); };
 /** flat-sided slab from an outline (x, y), thickness along +z; ExtrudeGeometry leaves these outlines without lids */
-const prism = (pts: number[][], d: number) => {
+export const prism = (pts: number[][], d: number) => {
   const v = pts.map(([x, y]) => new THREE.Vector2(x, y)); if (THREE.ShapeUtils.isClockWise(v)) v.reverse();
   const o: number[] = [], P = (i: number, z: number) => o.push(v[i].x, v[i].y, z), n = v.length;
   for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(v, [])) { P(a, d); P(b, d); P(c, d); P(a, 0); P(c, 0); P(b, 0); }
