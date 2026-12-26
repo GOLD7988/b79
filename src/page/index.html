@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>استوديو الهبوط الصامت</title>
+<meta name="claude:search" content="Arabic short-film studio page. Plays a ten second vertical cartoon scene live in 3D: two kids on bikes and a silent airliner landing on a racetrack. The viewer plays, scrubs, and renders the scene to an MP4 video on their own device in 1080p or 2K at 60 frames per second.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd8a3,#221c36);--ink:light-dark(#241726,#fff1dc);--road:light-dark(#77748a,#3a3454);--go:#e8432f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:auto minmax(0,24rem);gap:clamp(20px,4vw,56px);justify-content:center;align-items:center;min-height:100vh;padding:20px clamp(16px,4vw,48px)}
+canvas,#result{display:block;height:min(calc(100vh - 40px),1100px);aspect-ratio:9/16;background:#2f6fd0;border:5px solid #241726;border-radius:26px}
+h1{font:400 clamp(38px,5.4vw,54px)/1.05 Lalezar,"Readex Pro",sans-serif;margin:0 0 10px}
+p{margin:0 0 14px}
+#bar{width:100%;height:44px;accent-color:var(--go);direction:ltr}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+button{font:600 17px/1 "Readex Pro",system-ui,sans-serif;min-height:52px;padding:0 24px;border-radius:16px;border:3px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+#play,#s1080{background:var(--go);color:#fff;border-color:#241726}
+button:disabled{opacity:.45}button:focus-visible,input:focus-visible{outline:4px solid #35a7a0;outline-offset:3px}
+.track{height:16px;background:repeating-linear-gradient(90deg,transparent 0 22px,#fff4dc 22px 44px) center/100% 4px no-repeat,var(--road);border-radius:8px;overflow:hidden;direction:ltr}
+#prog{height:100%;width:0;background:var(--go)}
+#msg{min-height:3.4em;margin-top:10px}#fps{font-weight:600}
+#result{height:auto;width:min(100%,260px);margin:0 0 12px}[hidden]{display:none!important}
+@media(max-aspect-ratio:1/1){main{grid-template-columns:minmax(0,34rem);min-height:0}canvas{height:auto;width:min(100%,36vh);margin:auto}}
+</style></head><body>
+<main><canvas id="view" width="720" height="1280" role="img" aria-label="ولدين على دراجات في مدرج والطيارة تهبط وراهم"></canvas>
+<section><h1>استوديو الهبوط الصامت</h1>
+<p>اللقطة ترسمها بطاقة الرسوم في جهازك الحين، مو فيديو مسجّل. سرعتها: <span id="fps">شغّلها وتظهر هنا</span>.</p>
+<input id="bar" type="range" min="0" max="10" step="0.01" value="5.35" aria-label="الوقت" disabled>
+<div class="row"><button id="play" disabled>تشغيل</button></div>
+<p>إذا عجبتك، خلّ جهازك يرندرها فيديو كامل بـ60 فريم مع الصوت:</p>
+<div class="row"><button id="s1080" disabled>رندر 1080p</button><button id="s1440" disabled>رندر 2K</button></div>
+<div class="track"><div id="prog"></div></div>
+<p id="msg" role="status">أجهّز المشهد…</p>
+<video id="result" controls playsinline hidden></video><button id="again" hidden>احفظ الملف</button>
+</section></main>
+<script src="film.js"></script></body></html>
