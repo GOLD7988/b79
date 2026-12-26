@@ -37,6 +37,7 @@ CHAPTERS
 SOURCES
 Wow! signal, overview: https://en.wikipedia.org/wiki/Wow!_signal
 Jerry Ehman and Big Ear: https://www.nationalgeographic.com/science/article/wow-radio-signal-aliens-mystery
+Jerry Ehman's quotes (1994 interview, Cleveland Plain Dealer): https://bigear.org/wow.htm
 Big Ear history: https://www.bigear.org/endroad.htm
 Two receivers and timing (Arecibo Wow! I): https://arxiv.org/pdf/2408.08513
 Robert Gray: https://www.planetary.org/articles/3346
@@ -48,7 +49,7 @@ The hydrogen cloud hypothesis: https://iopscience.iop.org/article/10.3847/1538-4
 Protected radio band: https://sites.nationalacademies.org/cs/groups/bpasite/documents/webpage/bpa_048821.pdf
 Voyager 2 launch: https://www.jpl.nasa.gov/news/45-years-ago-voyager-2-begins-its-epic-journey-to-the-outer-planets-and-beyond/
 
-The characters are drawn stand-ins, not portraits. The scenes are illustrations of real events. The narration uses a synthetic voice.
+The characters are drawn stand-ins, not portraits. The scenes are illustrations of real events. The narration uses synthetic voices. Jerry Ehman's lines are his own documented words, read by a synthetic voice that is not his.
 
 #WowSignal #Space #Mystery
 ```

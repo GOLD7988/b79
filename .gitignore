@@ -14,3 +14,4 @@ episodes/*/voice/log.txt
 episodes/*/audio/mix.wav
 episodes/*/out/
 episodes/*/voice/compare/
+episodes/*/voice/vo_directed.wav

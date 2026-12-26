@@ -120,7 +120,7 @@ if __name__ == "__main__":
     # the six values as six tones, heard whenever the shape is drawn
     for i, (q, h) in enumerate(zip([181.25, 182.25, 183.45, 184.95, 186.05, 187.25], [6, 14, 26, 30, 19, 5])): M(felt(m2f(MOTIF[i]), .75, 5, i), q, .8); M(felt(m2f(MOTIF[i] - 24), .7, 5, i + 9), q, .6); F(whoosh(.9, 180, 500 + h * 40), q, .10)
     # ------------------------------------------------------------ hits, risers
-    for v, g in ((-1.0, .5), (18.4, .9), (53.35, .5), (76.7, .45), (120.8, .4), (136.0, 1.0), (139.15, .4), (190.15, .95), (200.2, .4), (227.8, .4), (243.4, .5), (283.05, 1.1), (286.7, .4), (313.1, .4), (338.9, .5), (360.45, .4), (403.45, .45), (424.25, .4), (454.6, .4), (471.45, .35), (495.9, .5), (506.7, .35), (539.0, .45), (586.45, .4), (621.9, 1.3), (635.4, 1.4), (642.4, .4), (670.9, .5), (689.0, .4), (690.95, .7), (703.65, .4), (718.7, .45), (734.68, .35), (735.42, 1.15)): F(boom(), v, .42 * g)
+    for v, g in ((-1.0, .5), (18.4, .9), (53.35, .5), (76.7, .45), (120.8, .4), (136.78, .85), (139.15, .4), (190.15, .95), (200.2, .4), (227.8, .4), (243.4, .5), (283.05, 1.1), (286.7, .4), (313.1, .4), (338.9, .5), (360.45, .4), (403.45, .45), (424.25, .4), (454.6, .4), (471.45, .35), (495.9, .5), (506.7, .35), (539.0, .45), (586.45, .4), (621.9, 1.3), (635.4, 1.4), (642.4, .4), (670.9, .5), (689.0, .4), (690.95, .7), (703.65, .4), (718.7, .45), (734.68, .35), (735.42, 1.15)): F(boom(), v, .42 * g)
     for a, b, g in ((14.6, 18.35, .5), (131.9, 135.95, .45), (187.6, 190.1, .4), (281.4, 283.0, .5), (239.9, 243.2, .3), (618.6, 621.9, .55), (631.6, 635.35, .75), (572.0, 572.6, .2), (732.4, 734.66, .5)): F(riser(b - a), a, .30 * g)
     # ------------------------------------------------------------ printer rows: start, period, count, level
     def row(v, g=1.):
@@ -184,7 +184,7 @@ if __name__ == "__main__":
         z = beds_[k]; d = b - a + .5; n = ns(d); off = int(R.integers(0, z.shape[1])); y = np.take(z, np.arange(off, off + n), axis=1, mode="wrap"); f = np.minimum(1, np.minimum(np.arange(n), np.arange(n)[::-1]) / ns(.45)); place(beds, y * f, max(0, a - .25 + LEAD), .02 * LV[k])
     q = np.arange(N) / SR - LEAD; hush = np.interp(q, [-1.2, 1.2, 280.8, 281.6, 282.9, 283.05, 638.9, 640.6, 641.8, 642.6, 736.95, 737.02], [0, 1, 1, .15, .15, 1, 1, .1, .1, 1, 1, 0]); beds *= hush; mus *= np.interp(q, [280.8, 281.6, 282.95, 283.05, 638.9, 640.4, 642.0, 642.6], [1, .1, .1, 1, 1, .12, .12, 1])
     # ------------------------------------------------------------ voice, ducking, master
-    vo, sr = read_wav(f"{EP}/voice/vo.wav"); vo = signal.resample_poly(vo[0], SR, sr); y = np.zeros(N); i0 = ns(LEAD); m = min(len(vo), N - i0); y[i0:i0 + m] = vo[:m]; vo = y
+    vo, sr = read_wav(f"{EP}/voice/{os.environ.get('VO', 'vo_directed.wav')}"); vo = signal.resample_poly(vo[0], SR, sr); y = np.zeros(N); i0 = ns(LEAD); m = min(len(vo), N - i0); y[i0:i0 + m] = vo[:m]; vo = y
     vo = peq(peq(hp(vo, 68), 160, 1.6, .8), 3400, 2.2, .9); vo = vo * dbg(-16.0 - integrated(st(vo))); ir0 = make_ir(.7, 9); vo2 = st(vo) + .035 * convolve_st(vo, ir0)[:, :N]
     env = np.sqrt(np.convolve(vo ** 2, np.ones(ns(.05)) / ns(.05), "same")); key = np.clip(env / .03, 0, 1); a1 = np.exp(-1 / (.35 * SR / 64)); k64 = key[::64]; sm = np.zeros_like(k64); acc = 0.
     for i, v in enumerate(k64): acc = max(v, a1 * acc + (1 - a1) * v); sm[i] = acc
@@ -193,6 +193,12 @@ if __name__ == "__main__":
     print("levels raw", [round(integrated(x), 1) for x in (mus, fx, beds)])
     mus *= dbg(-25.0 - integrated(mus)); fx *= dbg(-25.5 - integrated(fx)); beds *= dbg(-38.0 - integrated(beds))
     mus *= dbg(-4.5) ** duck; fx *= dbg(-3.5) ** duck
+    # speech guard: wherever music + effects come within 9 dB of a line, step them back for that line only
+    guard = np.zeros(N // 480 + 2); rms = lambda v: 20 * np.log10(np.sqrt((v ** 2).mean()) + 1e-9); J = f"{EP}/voice/vo_directed.json"
+    for _, who, a, b, *_r in (json.load(open(J)) if os.path.exists(J) else []):
+        i, j = ns(a + LEAD), ns(min(b, DUR - LEAD - .1) + LEAD - .05); cut = 9 - (rms(vo[i:j]) - rms((mus + fx)[:, i:j].mean(0)))
+        if cut > 0: q = slice(int((a + LEAD - .12) * 100), int((b + LEAD) * 100)); guard[q] = np.minimum(guard[q], -min(cut, 9.5))
+    guard = np.convolve(np.pad(guard, 12, "edge"), np.hanning(25) / np.hanning(25).sum(), "valid")[:len(guard)]; g_ = dbg(1) ** np.interp(np.arange(N), np.arange(len(guard)) * 480, guard); mus *= g_; fx *= g_; print("guarded seconds", round(float((guard < -1).sum() / 100), 1))
     mix = vo2 + mus + fx + beds; mix *= np.clip((DUR - np.arange(N) / SR) / .8, 0, 1); mix = np.tanh(mix * 1.1) / 1.1; mix *= dbg(-14.3 - integrated(mix)); lim = dbg(-2.6); pk = np.abs(mix).max()
     if pk > lim:
         from scipy.ndimage import minimum_filter1d, uniform_filter1d

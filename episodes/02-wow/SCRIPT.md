@@ -1,6 +1,6 @@
 # السكربت: The 72-Second Signal No One Can Explain
 
-النسخة 2، جدية وغامضة بدون أي كوميديا. 1592 كلمة، حوالي 10:38 دقيقة. الملف يتولد من `script.py`.
+النسخة 2، جدية وغامضة بدون أي كوميديا. 1593 كلمة، حوالي 10:39 دقيقة. الملف يتولد من `script.py`.
 
 ## 0:00 البداية
 
@@ -140,9 +140,9 @@ A reflection. A transmission from Earth, striking a fragment of debris in orbit,
 
 **الشاشة:** قطعة معدن تدور ببطء في ضوء الشمس، والأرض وراها. الدوران يوقف للحظة مستحيلة.
 
-One by one, the ordinary answers fell away. What remained was the explanation no one could prove. Ehman never claimed it. He would not build an answer on a single event. Because something that happens only once cannot be tested. It can only be remembered.
+One by one, the ordinary answers fell away. What remained was the explanation no one could prove. Ehman never claimed it. “I can speculate, too, but there's nothing to back it up.” Because something that happens only once cannot be tested. It can only be remembered.
 
-> سقطت الإجابات العادية وحدة وحدة، وبقى التفسير اللي ما يقدر أحد يثبته. إيمان ما ادعاه أبداً، وما رضي يبني جواب على حدث واحد. لأن اللي يصير مرة وحدة ما ينختبر، ينذكر بس.
+> سقطت الإجابات العادية وحدة وحدة، وبقى التفسير اللي ما يقدر أحد يثبته. إيمان ما ادعاه أبداً، وبصوته يقول: «أقدر أخمّن أنا بعد، بس ما عندي شي يثبته». لأن اللي يصير مرة وحدة ما ينختبر، ينذكر بس.
 
 **الشاشة:** إيمان واقف لحاله وسط الحقل ليلاً، صغير جداً تحت مجرة كاملة. الكاميرا تطلع للأعلى وتتركه.
 
