@@ -13,3 +13,4 @@ episodes/*/voice/vo.wav
 episodes/*/voice/log.txt
 episodes/*/audio/mix.wav
 episodes/*/out/
+episodes/*/voice/compare/
