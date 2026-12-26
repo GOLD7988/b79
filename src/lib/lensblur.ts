@@ -13,6 +13,8 @@
 import { Effect, EffectAttribute, BlendFunction } from "postprocessing";
 import { Uniform } from "three";
 
+/** Vogel directions times sqrt(i + 0.5), as a constant table: the loops below need no trigonometry per tap */
+const table = (name: string, n: number, rot: number) => `const vec2 ${name}[${n}] = vec2[${n}](${Array.from({ length: n }, (_, i) => { const a = i * 2.39996323 + rot, q = Math.sqrt(i + 0.5); return `vec2(${(Math.cos(a) * q).toFixed(6)},${(Math.sin(a) * q).toFixed(6)})`; }).join(",")});\n`;
 const frag = /* glsl */ `
 uniform float focus;      // focus distance along the view axis (m)
 uniform float cInf;       // blur-disc radius (px at 1080x1920) of things at infinity; 0 = off
@@ -37,10 +39,10 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   if (R > 0.5) {
     // at least one tap per covered pixel; small discs do not need the full pattern
     int n = int(clamp(ceil(R * R * 1.2) + 8.0, 10.0, float(TAPS)));
+    float kr = R * inversesqrt(float(n));
     for (int i = 0; i < n; i++) {
-      float rr = sqrt((float(i) + 0.5) / float(n)) * R;
-      float a = float(i) * GOLDEN + ROT;
-      vec2 suv = uv + vec2(cos(a), sin(a)) * rr * texelSize;
+      float rr = sqrt(float(i) + 0.5) * kr;
+      vec2 suv = uv + DISC[i] * kr * texelSize;
       float ds = distAt(suv);
       float rs = abs(cocAt(ds, s)) * SPREAD;
       if (ds > d0) rs = min(rs, R);            // background never bleeds over a nearer pixel
@@ -52,11 +54,11 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
 #if NEAR_TAPS > 0
   float M = maxCoC * s;
   vec3 fg = vec3(0.0); float fw = 0.0, cov = 0.0;
-  for (int i = 0; i < NEAR_TAPS; i++) {
-    float rr = sqrt((float(i) + 0.5) / float(NEAR_TAPS)) * M;
+  float kn = M * inversesqrt(float(NEAR_TAPS));
+  for (int i = int(max(0.0, floor(R * R / (kn * kn) - 0.5))); i < NEAR_TAPS; i++) {
+    float rr = sqrt(float(i) + 0.5) * kn;
     if (rr <= R) continue;                      // already covered by the disc gather
-    float a = float(i) * GOLDEN + 1.0;
-    vec2 suv = uv + vec2(cos(a), sin(a)) * rr * texelSize;
+    vec2 suv = uv + NEARD[i] * kn * texelSize;
     float ds = distAt(suv);
     if (ds >= d0 * 0.97) continue;              // only things in front of us
     float rs = abs(cocAt(ds, s));
@@ -75,7 +77,7 @@ const MAIN: Stage = { taps: 64, spread: 0.958, nearTaps: 32, rot: 0 };
 
 export class LensBlurEffect extends Effect {
   constructor({ maxCoC = 24, nearScale = 1.2, stage = MAIN }: { maxCoC?: number; nearScale?: number; stage?: Stage } = {}) {
-    super("LensBlurEffect", frag, {
+    super("LensBlurEffect", table("DISC", stage.taps, stage.rot) + (stage.nearTaps ? table("NEARD", stage.nearTaps, 1.0) : "") + frag, {
       blendFunction: BlendFunction.NORMAL,
       attributes: EffectAttribute.DEPTH | EffectAttribute.CONVOLUTION,
       defines: new Map<string, string>([
