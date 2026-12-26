@@ -1,3 +1,9 @@
 node_modules
 out
 dist
+audio/out
+voice/voice_parts
+voice/audition
+voice/log.txt
+voice/vo.wav
+__pycache__

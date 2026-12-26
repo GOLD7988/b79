@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "frames": "node scripts/frames.mjs out/frames 1080 1920 60:0:1",
-    "sound": "python3 scripts/sfx.py out/landing.wav",
+    "sound": "python3 scripts/voice_cut.py && python3 audio/film_mix.py",
     "page": "node scripts/page.mjs"
   },
   "dependencies": {

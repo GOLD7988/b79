@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>استوديو الهبوط الصامت</title>
-<meta name="claude:search" content="Arabic short-film studio page. Plays a ten second vertical cartoon scene live in 3D: two kids on bikes and a silent airliner landing on a racetrack. The viewer plays, scrubs, and renders the scene to an MP4 video on their own device in 1080p or 2K at 60 frames per second.">
+<meta name="claude:search" content="Arabic short-film studio page. Plays a seventy second vertical cartoon film live in 3D, with English narration: an airliner runs out of fuel and lands without engines on a racetrack. The viewer plays, scrubs, and renders the film to an MP4 video on their own device in 1080p or 2K at 60 frames per second.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
 <style>
@@ -23,12 +23,12 @@ button:disabled{opacity:.45}button:focus-visible,input:focus-visible{outline:4px
 #result{height:auto;width:min(100%,260px);margin:0 0 12px}[hidden]{display:none!important}
 @media(max-aspect-ratio:1/1){main{grid-template-columns:minmax(0,34rem);min-height:0}canvas{height:auto;width:min(100%,36vh);margin:auto}}
 </style></head><body>
-<main><canvas id="view" width="720" height="1280" role="img" aria-label="ولدين على دراجات في مدرج والطيارة تهبط وراهم"></canvas>
+<main><canvas id="view" width="720" height="1280" role="img" aria-label="مشهد من فيلم الطيارة اللي خلص وقودها"></canvas>
 <section><h1>استوديو الهبوط الصامت</h1>
-<p>اللقطة ترسمها بطاقة الرسوم في جهازك الحين، مو فيديو مسجّل. سرعتها: <span id="fps">شغّلها وتظهر هنا</span>.</p>
-<input id="bar" type="range" min="0" max="10" step="0.01" value="5.35" aria-label="الوقت" disabled>
+<p>الفيلم كامل، 70 ثانية، ترسمه بطاقة الرسوم في جهازك الحين، مو فيديو مسجّل. سرعتها: <span id="fps">شغّلها وتظهر هنا</span>.</p>
+<input id="bar" type="range" min="0" max="70.05" step="0.01" value="37.95" aria-label="الوقت" disabled>
 <div class="row"><button id="play" disabled>تشغيل</button></div>
-<p>إذا عجبتك، خلّ جهازك يرندرها فيديو كامل بـ60 فريم مع الصوت:</p>
+<p>تبي ملف الفيديو؟ خلّ جهازك يرندره بـ60 فريم مع الصوت:</p>
 <div class="row"><button id="s1080" disabled>رندر 1080p</button><button id="s1440" disabled>رندر 2K</button></div>
 <div class="track"><div id="prog"></div></div>
 <p id="msg" role="status">أجهّز المشهد…</p>

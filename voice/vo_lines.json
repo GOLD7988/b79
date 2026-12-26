@@ -1,0 +1,210 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 0.0,
+  "end": 4.718,
+  "text": "A passenger jet ran out of fuel, almost eight miles up, because of a math mistake."
+ },
+ {
+  "n": 1,
+  "beat": 1,
+  "voice": "am_michael",
+  "start": 5.668,
+  "end": 10.685,
+  "text": "It's nineteen eighty-three, and sixty-nine people are flying over Canada when an alarm goes off."
+ },
+ {
+  "n": 2,
+  "beat": 1,
+  "voice": "am_michael",
+  "start": 10.985,
+  "end": 11.67,
+  "text": "Then another."
+ },
+ {
+  "n": 3,
+  "beat": 1,
+  "voice": "am_michael",
+  "start": 11.97,
+  "end": 15.353,
+  "text": "Then both engines go quiet, and most of the screens go black."
+ },
+ {
+  "n": 4,
+  "beat": 2,
+  "voice": "am_michael",
+  "start": 16.303,
+  "end": 16.726,
+  "text": "How?"
+ },
+ {
+  "n": 5,
+  "beat": 2,
+  "voice": "am_michael",
+  "start": 17.026,
+  "end": 19.046,
+  "text": "The plane measures its fuel in kilograms."
+ },
+ {
+  "n": 6,
+  "beat": 2,
+  "voice": "am_michael",
+  "start": 19.346,
+  "end": 21.101,
+  "text": "But everyone did the math in pounds."
+ },
+ {
+  "n": 7,
+  "beat": 2,
+  "voice": "am_michael",
+  "start": 21.401,
+  "end": 23.794,
+  "text": "So they took off with about half of what they needed."
+ },
+ {
+  "n": 8,
+  "beat": 3,
+  "voice": "am_michael",
+  "start": 24.744,
+  "end": 26.421,
+  "text": "The nearest big airport is too far."
+ },
+ {
+  "n": 9,
+  "beat": 3,
+  "voice": "am_michael",
+  "start": 26.721,
+  "end": 30.363,
+  "text": "But the copilot remembers an old air force base, where he used to serve."
+ },
+ {
+  "n": 10,
+  "beat": 4,
+  "voice": "am_michael",
+  "start": 31.313,
+  "end": 32.182,
+  "text": "What he doesn't know?"
+ },
+ {
+  "n": 11,
+  "beat": 4,
+  "voice": "am_michael",
+  "start": 32.482,
+  "end": 34.124,
+  "text": "That runway is now a race track."
+ },
+ {
+  "n": 12,
+  "beat": 4,
+  "voice": "am_michael",
+  "start": 34.424,
+  "end": 35.697,
+  "text": "And today, is race day."
+ },
+ {
+  "n": 13,
+  "beat": 5,
+  "voice": "am_michael",
+  "start": 36.647,
+  "end": 39.194,
+  "text": "With no engines, the jet comes in almost silent."
+ },
+ {
+  "n": 14,
+  "beat": 5,
+  "voice": "am_michael",
+  "start": 39.494,
+  "end": 42.211,
+  "text": "And right in its path, two kids are riding their bikes."
+ },
+ {
+  "n": 15,
+  "beat": 6,
+  "voice": "am_michael",
+  "start": 43.161,
+  "end": 46.638,
+  "text": "Even worse, the plane is way too high, and there's no second try."
+ },
+ {
+  "n": 16,
+  "beat": 7,
+  "voice": "am_michael",
+  "start": 47.588,
+  "end": 48.83,
+  "text": "But the captain has a hobby."
+ },
+ {
+  "n": 17,
+  "beat": 7,
+  "voice": "am_michael",
+  "start": 49.13,
+  "end": 50.793,
+  "text": "On weekends, he flies gliders."
+ },
+ {
+  "n": 18,
+  "beat": 7,
+  "voice": "am_michael",
+  "start": 51.093,
+  "end": 52.224,
+  "text": "Planes with no engine."
+ },
+ {
+  "n": 19,
+  "beat": 8,
+  "voice": "am_michael",
+  "start": 53.174,
+  "end": 55.782,
+  "text": "So he does something you almost never see in an airliner."
+ },
+ {
+  "n": 20,
+  "beat": 8,
+  "voice": "am_michael",
+  "start": 56.082,
+  "end": 59.051,
+  "text": "He tips it sideways, and turns the whole plane into a brake."
+ },
+ {
+  "n": 21,
+  "beat": 9,
+  "voice": "am_michael",
+  "start": 60.001,
+  "end": 65.55,
+  "text": "At the last second, he levels out, slams onto the runway, two tires blow, the nose hits the ground..."
+ },
+ {
+  "n": 22,
+  "beat": 10,
+  "voice": "am_michael",
+  "start": 66.5,
+  "end": 67.232,
+  "text": "And it stops."
+ },
+ {
+  "n": 23,
+  "beat": 11,
+  "voice": "am_michael",
+  "start": 68.182,
+  "end": 69.843,
+  "text": "All sixty-nine people survive."
+ },
+ {
+  "n": 24,
+  "beat": 11,
+  "voice": "am_michael",
+  "start": 70.143,
+  "end": 71.009,
+  "text": "So do the kids."
+ },
+ {
+  "n": 25,
+  "beat": 12,
+  "voice": "am_michael",
+  "start": 71.959,
+  "end": 76.145,
+  "text": "Sixty-nine lives, almost lost to a math problem, and saved by a hobby."
+ }
+]

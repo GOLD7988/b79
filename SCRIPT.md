@@ -1,33 +1,35 @@
 # الفيديو 1: الطيارة اللي خلص وقودها في السما
 
 **العنوان:** طيارة خلص وقودها… ونزلت على حلبة سباق!
-**المدة المتوقعة:** حوالي 60 ثانية
+**المدة:** 70 ثانية
 
-## السكربت (النسخة 1)
+## السكربت (النسخة 2، تعليق إنجليزي)
 
-طيارة فيها 69 شخص خلص وقودها وهي فوق السحاب، والسبب غلطة حساب!
+A passenger jet ran out of fuel, almost eight miles up, because of a math mistake.
 
-سنة 1983، طيارة شبه جديدة تقطع سما كندا. فجأة إنذار… ثم إنذار ثاني… ثم سكت كل شي. المحركين طفوا، وأغلب الشاشات صارت سودا.
+It's nineteen eighty-three, and sixty-nine people are flying over Canada when an alarm goes off. Then another. Then both engines go quiet, and most of the screens go black.
 
-كيف؟ الطيارة تحسب وقودها بالكيلو، وهم حسبوه برقم الباوند. يعني طارت بنص الوقود تقريباً!
+How? The plane measures its fuel in kilograms. But everyone did the math in pounds. So they took off with about half of what they needed.
 
-المطار بعيد وما راح يوصلون. بس مساعد الطيار تذكّر قاعدة عسكرية قديمة خدم فيها.
+The nearest big airport is too far. But the copilot remembers an old air force base, where he used to serve.
 
-اللي ما يعرفه؟ إن مدرجها صار حلبة سباق… واليوم فيه سباق، وعوايل، وخيام!
+What he doesn't know? That runway is now a race track. And today, is race day.
 
-الطيارة نازلة عليهم بدون محركات، يعني تقريباً بدون صوت. وقدامها ولدين على سياكل!
+With no engines, the jet comes in almost silent. And right in its path, two kids are riding their bikes.
 
-والمشكلة الأكبر: الطيارة عالية زيادة، وما فيه فرصة ثانية.
+Even worse, the plane is way too high, and there's no second try.
 
-لكن الكابتن هوايته الطيران الشراعي، طيران بدون محرك أصلاً! فسوّى حركة نادراً تنشاف بطيارة ركاب: ميّلها على جنبها، والهوا صار هو الفرامل.
+But the captain has a hobby. On weekends, he flies gliders. Planes with no engine.
 
-عدّلها في آخر لحظة… ضرب المدرج… انفجر كفرين… والمقدمة تزحف على الأرض والشرار يطير…
+So he does something you almost never see in an airliner. He tips it sideways, and turns the whole plane into a brake.
 
-ووقفت.
+At the last second, he levels out, slams onto the runway, two tires blow, the nose hits the ground...
 
-الـ69 كلهم عاشوا، والولدين بخير.
+And it stops.
 
-طيارة كاملة أنقذتها هواية… بعد ما طيّحتها مسألة حساب.
+All sixty-nine people survive. So do the kids.
+
+Sixty-nine lives, almost lost to a math problem, and saved by a hobby.
 
 ## الحقائق والمصادر
 
@@ -43,7 +45,7 @@
 - https://admiralcloudberg.medium.com/a-mathematical-miracle-the-story-of-air-canada-flight-143-or-the-gimli-glider-9e99545d9b3d
 - https://www.aopa.org/news-and-media/all-news/2000/july/pilot/the-gimli-glider
 
-الحقائق مأخوذة من نتائج البحث، والصفحات نفسها ما انفتحت من هنا. تُراجع قبل النشر: الشرار وإطفاء الشاشات.
+الحقائق مأخوذة من نتائج البحث، والصفحات نفسها ما انفتحت من هنا. انطفاء أغلب الشاشات مؤكد من البحث. الشرار، ورجال الشواء، والكرتات القريبة، وعامل الوقود: إضافات رسومية وليست حقائق مذكورة في التعليق.
 
 ## الستايل (النسخة 2)
 

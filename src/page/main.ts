@@ -1,7 +1,7 @@
 // Live player + on-device export: the viewer's own GPU renders every frame, WebCodecs encodes it.
 import { ALL_FORMATS, BufferSource, BufferTarget, CanvasSource, EncodedAudioPacketSource, EncodedPacketSink, getFirstEncodableVideoCodec, Input, Mp4OutputFormat, Output } from "mediabunny";
 import { DUR, Film } from "../film/film";
-import sound from "../../public/landing.m4a";
+import sound from "../../public/film.m4a";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = $<HTMLCanvasElement>("view"), play = $<HTMLButtonElement>("play"), bar = $<HTMLInputElement>("bar"), msg = $("msg"), prog = $("prog"), out = $<HTMLVideoElement>("result"), again = $<HTMLButtonElement>("again");
@@ -47,7 +47,7 @@ const render = async (w: number, h: number) => {
       film.render(i / FPS); await v.add(i / FPS, 1 / FPS);
       if (i % 4 === 0) { const left = ((performance.now() - began) / (i + 1)) * (N - i - 1) / 1000; prog.style.width = `${(i / N) * 100}%`; say(`أرندر الفريم ${i + 1} من ${N}، باقي تقريباً ${Math.ceil(left)} ثانية. خلّ الصفحة مفتوحة.`); await new Promise((r) => setTimeout(r)); }
     }
-    await o.finalize(); file = new Blob([target.buffer!], { type: "video/mp4" }); name = `landing-${w}x${h}-60fps.mp4`;
+    await o.finalize(); file = new Blob([target.buffer!], { type: "video/mp4" }); name = `silent-landing-${w}x${h}-60fps.mp4`;
     prog.style.width = "100%"; out.src = URL.createObjectURL(file); out.hidden = again.hidden = false;
     say(`جاهز: ${(file.size / 1e6).toFixed(0)} ميقا، أخذ ${Math.round((performance.now() - began) / 1000)} ثانية على جهازك.`); void save();
   } catch (e: any) { say(e?.message ?? "صار خطأ في التصدير."); prog.style.width = "0"; }
@@ -55,6 +55,6 @@ const render = async (w: number, h: number) => {
 };
 saveBtns[0].onclick = () => render(1080, 1920); saveBtns[1].onclick = () => render(1440, 2560);
 setTimeout(() => {
-  try { film = new Film(canvas, ...PREV); t = 5.35; film.render(t); bar.value = String(t); say("اضغط تشغيل وشوف الحركة."); saveBtns.forEach((b) => (b.disabled = false)); play.disabled = bar.disabled = false; canvas.dataset.ready = "1"; requestAnimationFrame(loop); }
+  try { film = new Film(canvas, ...PREV); t = 37.95; film.render(t); bar.value = String(t); say("اضغط تشغيل وشوف الفيلم كامل."); saveBtns.forEach((b) => (b.disabled = false)); play.disabled = bar.disabled = false; canvas.dataset.ready = "1"; requestAnimationFrame(loop); }
   catch (e: any) { say(`ما اشتغل العرض ثلاثي الأبعاد على هذا الجهاز: ${e?.message ?? e}`); }
 }, 60);
