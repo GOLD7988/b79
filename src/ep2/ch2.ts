@@ -5,7 +5,7 @@ export const CODE = [6, 14, 26, 30, 19, 5], H = CODE.map((x) => x * 0.42), bell 
 export const horn = (s: number, k: number, c = [2.2, 1.35, 0.55]) => ({ p: V(s * 1.35, 2.3, -41.0), c: c.map((x) => x * k), r: 2.6 });
 export const earFull = (e: Ep) => { const s = e.set("ear"); s.panels.forEach((p: THREE.Object3D) => (p.visible = true)); return s; };
 /** facing south from behind the reflector: the two receiving beams rise over the field */
-export const southSky = (e: Ep, o: { k1?: number; k2?: number; band?: number; rot?: number } = {}) => { nightOut(e, { lamp: false, dir: [0.5, 0.5, -0.4], at: [0, 10, -60], size: 80, band: o.band ?? 1.2 }); e.sky({ band: o.band ?? 1.2, dir: [-0.55, 0.42, 0.72], hor: "#2a4675", rot: o.rot }); earFull(e); const b = e.set("beams"); b.B[1].k(o.k1 ?? 0.6); b.B[0].k(o.k2 ?? 0.6); return b; };
+export const southSky = (e: Ep, o: { k1?: number; k2?: number; band?: number; rot?: number } = {}) => { nightOut(e, { lamp: false, dir: [0.5, 0.5, -0.4], at: [0, 10, -60], size: 80, band: o.band ?? 1.2 }); e.sky({ stars: 1.7, band: o.band ?? 2.3, dir: [-0.12, 0.45, 0.88], hor: "#2a4675", rot: o.rot }); earFull(e); const b = e.set("beams"); b.B[1].k(o.k1 ?? 0.6); b.B[0].k(o.k2 ?? 0.6); return b; };
 export const spec = (v: number, i: number, amp = 1) => 0.1 + amp * (0.18 + 0.75 * hash(i * 3)) * (0.55 + 0.45 * hash(Math.floor(v * 9) * 31 + i * 7));
 export const ch2 = (e: Ep) => {
   const atDesk = (f: any, o: any = {}) => { const v = e.v; e.act("ehman", "ehman", P({ root: V(0.05, 0, -0.24), by: 0.08, sit: 1, hip: 0.5, lean: 0.14 + 0.008 * Math.sin(v * 1.6), noLegs: true, armsFront: true, hl: [-0.3, 0.83, 0.62], hr: [0.1, 0.83, 0.72], yaw: 0.12, pitch: -0.1, tilt: 0.03, face: f, t: v, ...o }), { off: 0.1, vis: 0.2 }); };
