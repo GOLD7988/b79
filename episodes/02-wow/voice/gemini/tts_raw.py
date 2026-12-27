@@ -1,5 +1,5 @@
 import json, base64, sys, urllib.request, urllib.error, os, time
-ID = json.load(open(os.path.dirname(os.path.abspath(__file__)) + "/gv/ids.json"))
+ID = json.load(open(os.path.dirname(os.path.abspath(__file__)) + "/ids.json"))
 def raw(parts, voice, model="gemini-3.8-flash-tts", timeout=75):
     b = {"model": model, "store": False, "input": [{"type": "user_input", "content": [{"type": "text", "text": x, "annotations": [{"type": "speech_metadata", "style": s}]} for s, x in parts]}], "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": ID.get(voice, voice)}]}}
     q = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", json.dumps(b).encode(), {"Content-Type": "application/json", "x-goog-api-key": "placeholder"})

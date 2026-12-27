@@ -17,3 +17,7 @@ episodes/*/voice/compare/
 episodes/*/voice/vo_directed.wav
 episodes/*/voice/vo_sample.wav
 episodes/*/audio/*.wav
+episodes/*/voice/vo_final.wav
+episodes/*/voice/gemini/takes/*.wav
+episodes/*/voice/gemini/queue.log
+__pycache__/
