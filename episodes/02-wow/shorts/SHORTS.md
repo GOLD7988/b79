@@ -1,6 +1,7 @@
 # Shorts, episode 2 (1080×1920, cut from the v3 film)
 
-Post one every day or two. In "Related video" pick the full film: *The Wow! Signal: What Did We Hear for 72 Seconds?*
+Post one every day or two. "Related video" needs advanced features (identity check or channel history). Once it is there, pick the full film: *The Wow! Signal: What Did We Hear for 72 Seconds?*
+Until then pin this comment: `Full story on my channel: The Wow! Signal: What Did We Hear for 72 Seconds?`
 Altered or synthetic content / AI use: **Yes** (a synthetic voice reads the narration). Not made for kids.
 
 | # | File | Length | Title |
