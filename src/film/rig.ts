@@ -58,6 +58,13 @@ export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THR
   if (L.long) { const pts = smooth([loc(-1.1, 0.35), loc(-0.7, 0.98), loc(0, 1.12), loc(0.7, 0.98), loc(1.1, 0.35), loc(1.2, -0.45), loc(0.95, -1.18), loc(0, -1.05), loc(-0.95, -1.18), loc(-1.2, -0.45)]); p.shadedFill(pts, L.hair, hairSh, light, R * 1.2, 0.35); p.inkRing(pts, ow, thick); }
   if (L.bun) { const q = loc(-0.25 * fx, 1.16); p.ell(q[0], q[1], R * 0.36, R * 0.33, L.hair, ow * 0.9); }
   if ((hat === "helmet" || hat === "cap") && front < -0.1) visor(mul(L.hat, [0.75, 0.75, 0.8]));
+  /** headphones: whatever lies beyond the head's outline plane is drawn before the head, so the band goes round it instead of across the face */
+  const phones = (far: boolean) => {
+    const run: P2[][] = [[]]; for (let i = 0; i <= 40; i++) { const q = at(Math.PI / 2, lerp(-0.05, Math.PI + 0.05, i / 40), 1.12); if (far ? q.z < 0.03 : q.z >= 0) run[run.length - 1].push([q.x, q.y]); else if (run[run.length - 1].length) run.push([]); }
+    for (const w of [[9, INK], [4, "#59658a"]] as [number, string][]) for (const r of run) if (r.length > 1) p.stroke(r, w[0] * u, w[1]);
+    for (const k of [-1, 1]) { const q = at(k * 1.5, -0.02, 1.02); if (far !== q.z < -0.03) continue; p.ell(q.x, q.y, 11 * u * clamp(1 - Math.abs(q.z) * 0.1 + 0.05, 0.5, 1), 15 * u, "#ff5a3c", 4 * u); }
+  };
+  if (L.headset) phones(true);
   p.shadedFill(hp, L.skin, mul(L.skin, [0.8, 0.74, 0.84]), light, R, 0.4);
   const backHair = () => p.clip(hp, () => { const b0 = L.long ? -1.4 : -0.82, side = (b: number) => (L.long ? 1.3 : 1.34 + 0.62 * clamp(-b / 0.62) ** 1.6), row = (k: number) => Array.from({ length: 13 }, (_, j) => { void k; const b = b0 + (j * (1.18 - b0)) / 12, s = side(b); return at(lerp(s, 2 * Math.PI - s, Math.min(k, 1)), b); }); for (let i = 0; i < 30; i++) { const e0 = row(i / 30), e1 = row((i + 1.1) / 30); for (let j = 0; j < 12; j++) { const q = [e0[j], e1[j], e1[Math.min(12, j + 1)], e0[Math.min(12, j + 1)]]; if (q.every((v) => v.z > -0.12)) { const pts = q.map((v) => [v.x, v.y] as P2); p.poly(pts, L.hair, 0); p.stroke([...pts, pts[0]], 0.9 * u, L.hair); } } } });
   if (!L.bald) backHair();
@@ -119,7 +126,7 @@ export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THR
     const bd = at(0, 0.98, 1.2); if (front > 0.15) { p.ell(bd.x, bd.y, 10 * u * bd.kx, 10 * u, "#ff5a3c", 3 * u); p.ell(bd.x, bd.y, 4 * u * bd.kx, 4 * u, "#fff3d6", 0); }
     if (front >= -0.1) visor("#1b1830", 0.56, 1.36, 0.76);
   }
-  if (L.headset) { const s: P2[] = []; for (let i = 0; i <= 20; i++) { const q = at(Math.PI / 2, lerp(0, Math.PI, i / 20), 1.12); s.push([q.x, q.y]); } p.stroke(s, 9 * u); p.stroke(s, 4 * u, "#c9cfe0"); for (const k of [-1, 1]) { const q = at(k * 1.5, -0.02, 1.02); if (q.z > -0.35) p.ell(q.x, q.y, 11 * u * clamp(1 - Math.abs(q.z) * 0.1 + 0.05, 0.5, 1), 15 * u, "#ff5a3c", 4 * u); } const a = at(1.45, -0.2, 1.02), b = at(0.75, -0.62, 1.14); if (!L.noMic && a.z > -0.1) { p.stroke([[a.x, a.y], [b.x, b.y]], 4 * u); p.dot(b.x, b.y, 5 * u); } }
+  if (L.headset) { phones(false); const a = at(1.45, -0.2, 1.02), b = at(0.75, -0.62, 1.14); if (!L.noMic && a.z > -0.1) { p.stroke([[a.x, a.y], [b.x, b.y]], 4 * u); p.dot(b.x, b.y, 5 * u); } }
   // brows last, over any hat, so every emotion reads
   for (const s of [-1, 1]) {
     const asy = (F.asym ?? 0) * s, b = at(s * 0.34, 0.37 + F.brow * 0.07 + clamp(F.eye) * 0.05 + asy * 0.09); if (b.z < 0.05) continue;
