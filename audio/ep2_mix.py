@@ -156,9 +156,9 @@ if __name__ == "__main__":
     d = 4.4; t = tt(d); F((lp(signal.sawtooth(TAU * 31 * t + .6 * np.sin(TAU * 1.3 * t)), 260) + lp(nz(d, 2), 200) * .7) * np.minimum(1, np.minimum(t, d - t) / .4), 510.3, .20)
     for v in (512.5, 513.8): F(boom(1.2, 95, 45), v, .3); F(bp(nz(.7, v), 700, 5000) * E(.7, .002, .13), v, .12); F(modal(1.2, [(310, .4, .25), (522, .3, .2), (930, .2, .12)]), v, .12)
     # Arecibo: carrier hum, alarm, cut-off
-    d = 558.0 - 541.2; t = tt(d); F(sum(a * np.sin(TAU * f * t) for f, a in ((55, .5), (110, .35), (165, .2), (220, .12))) * np.minimum(1, t / 2.4) * (1 + .15 * np.sin(TAU * 3 * t)), 541.2, .11); clunk(558.0, 1.3, 90); F(boom(2.5, 90, 28), 558.0, .35)
+    d = 558.0 - 547.0; t = tt(d); F(sum(a * np.sin(TAU * f * t) for f, a in ((55, .5), (110, .35), (165, .2), (220, .12))) * np.minimum(1, t / 2.4) * (1 + .15 * np.sin(TAU * 3 * t)), 547.0, .11); clunk(558.0, 1.3, 90); F(boom(2.5, 90, 28), 558.0, .35)
     [F(fades(np.sin(TAU * 620 * tt(.28)) + .3 * np.sin(TAU * 1240 * tt(.28)), .01, .05), 555.3 + k * .62, .035) for k in range(4)]; F(whoosh(2.4, 900, 4500), 555.2, .05)
-    [F(modal(.03, [(2300, .3, .004)]), v, .05, R.uniform(-.7, .7)) for v in np.sort(R.uniform(544.6, 549.4, 46))]
+    [F(modal(.03, [(2300, .3, .004)]), v, .05, R.uniform(-.7, .7)) for v in np.sort(R.uniform(539.8, 544.2, 40))]
     d = 9.5; F(bp(nz(d, 12), 1500, 6500) * np.minimum(1, np.minimum(tt(d), d - tt(d)) / 1.5) * (.6 + .4 * np.sin(TAU * .7 * tt(d))), 560.3, .025)
     # collapse
     for v, g in ((572.6, 1.0), (573.3, .8), (573.7, .8)): F(modal(1.1, [(240, .5, .2), (610, .4, .12), (1370, .3, .06)], glide=.3, glide_tau=.05), v, .35 * g); F(bp(nz(.12, v), 900, 7000) * E(.12, .0005, .02), v, .35 * g)
