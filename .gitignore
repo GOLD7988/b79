@@ -15,3 +15,5 @@ episodes/*/audio/mix.wav
 episodes/*/out/
 episodes/*/voice/compare/
 episodes/*/voice/vo_directed.wav
+episodes/*/voice/vo_sample.wav
+episodes/*/audio/*.wav
