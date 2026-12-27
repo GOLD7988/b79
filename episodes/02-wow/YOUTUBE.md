@@ -1,10 +1,10 @@
 # يوتيوب: العنوان والوصف
 
 ## العنوان والثمنيل
-1. (المقترح) This Signal Lasted 72 Seconds. It Never Came Back.
-   الثمنيل: thumbnail-1-who-sent-this.jpg
-2. The 72-Second Signal No One Can Explain
+1. (المقترح) The Wow! Signal: What Did We Hear for 72 Seconds?
    الثمنيل: thumbnail-2-never-came-back.jpg
+2. (بديل) This Signal Lasted 72 Seconds. It Never Came Back.
+   الثمنيل: thumbnail-1-who-sent-this.jpg
 
 ## الوصف (انسخه كامل)
 
