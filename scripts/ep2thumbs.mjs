@@ -1,4 +1,4 @@
-// thumbnails: node scripts/ep2thumbs.mjs <outDir> <fontDir> <name...>  (1920x1080, drawn from the film's own sets and cast; fonts: @fontsource/anton, @fontsource/courier-prime)
+// thumbnails: node scripts/ep2thumbs.mjs <outDir> <fontDir> <name...>  (3840x2160, drawn from the film's own sets and cast; fonts: @fontsource/anton, @fontsource/courier-prime)
 import { build } from "esbuild"; import { createRequire } from "node:module"; import fs from "node:fs";
 const [dir, fonts, ...names] = process.argv.slice(2), pw = createRequire("/")("playwright"), js = (await build({ entryPoints: ["src/ep2/thumbs.ts"], bundle: true, write: false, format: "iife", minify: true })).outputFiles[0].text, b64 = (f) => fs.readFileSync(`${fonts}/${f}`).toString("base64"); fs.mkdirSync(dir, { recursive: true });
 const css = `@font-face{font-family:Anton;src:url(data:font/woff2;base64,${b64("anton-latin-400-normal.woff2")})}@font-face{font-family:CourierP;font-weight:700;src:url(data:font/woff2;base64,${b64("courier-prime-latin-700-normal.woff2")})}`;
