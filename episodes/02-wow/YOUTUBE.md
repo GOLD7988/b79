@@ -13,6 +13,8 @@ On August 15, 1977, a telescope in Ohio recorded a radio signal thirty times str
 
 This is the story of the Wow! signal: how it was found, why it was taken seriously, everything that failed to explain it, and the newest idea about what it might have been.
 
+Doomflio tells true stories with open endings. Subscribe for the next one.
+
 CHAPTERS
 0:00 Something in the silence
 0:54 Big Ear
@@ -50,8 +52,10 @@ Voyager 2 launch: https://www.jpl.nasa.gov/news/45-years-ago-voyager-2-begins-it
 
 The characters are drawn stand-ins, not portraits. The scenes are illustrations of real events. The narration uses synthetic voices. Jerry Ehman's lines are his own documented words, read by a synthetic voice that is not his.
 
-#WowSignal #Space #Mystery
+© 2026 Doomflio. All rights reserved. Do not re-upload or reuse this video without permission.
+
+#Doomflio #WowSignal #Mystery
 ```
 
 ## كلمات مفتاحية
-wow signal, 6EQUJ5, big ear telescope, jerry ehman, seti, space mystery, 1977 signal, hydrogen line, 1420 mhz, arecibo, robert gray, magnetar, alien signal, animated documentary
+doomflio, wow signal, 6EQUJ5, big ear telescope, jerry ehman, seti, space mystery, 1977 signal, hydrogen line, 1420 mhz, arecibo, robert gray, magnetar, alien signal, animated documentary
