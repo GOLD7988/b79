@@ -1,1 +1,2 @@
 episodes/*/video/*.mp4 filter=lfs diff=lfs merge=lfs -text
+episodes/*/shorts/video/*.mp4 filter=lfs diff=lfs merge=lfs -text
