@@ -1,11 +1,10 @@
 # يوتيوب: العنوان والوصف
 
-## العنوان
-The 72-Second Signal No One Can Explain
-
-عناوين بديلة:
-- In 1977, Something Called From Space. Then Silence.
-- 6EQUJ5: The Signal That Never Came Back
+## العنوان والثمنيل
+1. (المقترح) This Signal Lasted 72 Seconds. It Never Came Back.
+   الثمنيل: thumbnail-1-who-sent-this.jpg
+2. The 72-Second Signal No One Can Explain
+   الثمنيل: thumbnail-2-never-came-back.jpg
 
 ## الوصف (انسخه كامل)
 
