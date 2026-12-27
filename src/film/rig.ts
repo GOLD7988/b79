@@ -75,7 +75,7 @@ export const drawHead = (p: Pen, c: P2, R: number, B: { f: THREE.Vector3; s: THR
       const kx = clamp(q.kx, 0.3, 1), hap = Math.max(F.happy ?? 0, s > 0 ? (F.wink ?? 0) : 0), open = clamp((1 - F.lid) * (1 - hap * 1.7)), w = F.eye; eyeAt.push({ q, s, kx });
       if (hap > 0.55) { p.arc(q.x, q.y + 4 * u, 9.5 * u * kx, 9 * u * hap, 205, 335, 4.6 * u); continue; }
       if (open < 0.16) { p.stroke([[q.x - 10 * u * kx, q.y], [q.x + 10 * u * kx, q.y]], 4.4 * u); continue; }
-      if (w > 0.05) p.ell(q.x, q.y, 14.5 * u * Math.min(w, 1.12) * kx, 16 * u * Math.min(w, 1.12) * open, "#ffffff", 3 * u);
+      if (w > 0.05) p.ell(q.x, q.y, 14.5 * u * Math.min(w, 1.12) * kx, 16 * u * Math.min(w, 1.12) * open, "#ffffff", L.glasses ? 0 : 3 * u); // inside glasses the lens is the outline: a second ring reads as a cartoon shock
       p.ell(q.x + F.px * lerp(3, 6, clamp(w)) * u * kx, q.y - F.py * lerp(3, 6, clamp(w)) * u, lerp(5.2, 4.2, clamp(w)) * u * kx, lerp(8.4, 5.2, clamp(w)) * u * open, INK, 0);
       if (F.lid > 0.12 && w < 0.3) p.stroke([[q.x - 9 * u * kx, q.y - 8.4 * u * open], [q.x + 9 * u * kx, q.y - 8.4 * u * open]], 4 * u);
     }
