@@ -21,30 +21,74 @@ def spans(f, lines):
     for i in range(len(lines)): k = [M[j] for j, (_, q) in enumerate(tgt) if q == i and j in M]; out.append((W[min(k)][1], W[max(k)][2]) if k else None)
     return out, bad
 NUM = re.compile(r"^(it peaks|six\.|fourteen|twenty-six|thirty|nineteen\.|five\.|it was not silent|darkness|one\.|two\.|silence|a single flash|without warning)", re.I)
+def silences(x, db=32):
+    r = level(x); r = np.convolve(r, np.ones(3) / 3, "same"); s = r < np.percentile(r, 95) - db; o = []; i = 0
+    while i < len(s):
+        j = i
+        while j < len(s) and s[j]: j += 1
+        if j - i >= 4: o.append((i * .01, j * .01))
+        i = max(j, i + 1)
+    return o
+def bounds(G, sp):
+    """one shared cut between neighbouring lines, always inside a real silence and never the same silence twice (best path over all lines)"""
+    best = {-1: (0., [])}
+    for p, q in zip(sp, sp[1:]):
+        m, M = min(p[1], q[0]), max(p[1], q[0]); new = {}
+        for k, g in enumerate(G):
+            if g[1] < m - .6 or g[0] > M + .5: continue
+            far = max(0, m - g[1], g[0] - M); v = min(g[1] - g[0], .7) - 1.2 * far; prev = [(b[0], key) for key, b in best.items() if key < k]
+            if prev: w, key = max(prev); new[k] = (w + v, best[key][1] + [(g[0] + g[1]) / 2])
+        if not new: raise SystemExit(f"no silence near {m:.2f}")
+        best = new
+    return max(best.values())[1]
+LEV = [(9, 1.0), (.5, 1.0), (.36, 1.0), (.28, 1.02), (.24, 1.04), (.2, 1.06), (.18, 1.08), (.16, 1.10), (.15, 1.13)]  # longest silence kept inside a line, tempo
+_C = {}
+def shape(key, x, lv):
+    """one line at a tightness level: long silences inside it are shortened first, the tempo changes last and stays the same for a whole paragraph"""
+    if (key, lv) not in _C:
+        cap, k = LEV[lv]; r = level(x); s = r < r.max() - 30; o = []; p = i = 0; w = ns(.02)
+        while i < len(s):
+            j = i
+            while j < len(s) and s[j]: j += 1
+            if i > 5 and j < len(s) - 5 and (j - i) * .01 > cap + .03: m = (i + j) * .005; u, v = ns(m - cap / 2), ns(m + cap / 2); a = x[p:u].copy(); a[-w:] *= np.linspace(1, 0, w); o.append(a); x = x.copy(); x[v:v + w] *= np.linspace(0, 1, w); p = v
+            i = max(j, i + 1)
+        _C[key, lv] = tempo(np.concatenate(o + [x[p:]]), k)
+    return _C[key, lv]
+def pava(y, w):
+    B = []
+    for v, q in zip(y, w):
+        B.append([v, q, 1])
+        while len(B) > 1 and B[-2][0] > B[-1][0]: a, b = B[-2:]; B[-2:] = [[(a[0] * a[1] + b[0] * b[1]) / (a[1] + b[1]), a[1] + b[1], a[2] + b[2]]]
+    return np.concatenate([[b[0]] * b[2] for b in B]), [b[2] for b in B]
 def main():
-    out = np.zeros(ns(L[-1]["end"] + 3)); info = []; notes = []; cur = -9.
-    LV = {}; K = []
+    out = np.zeros(ns(L[-1]["end"] + 4)); info = []; notes = []; K = []; pk = json.load(open(T + "pick.json")) if os.path.exists(T + "pick.json") else {}
     for k, P in C.items():
-        if not os.path.exists(f"{T}{k}.wav"): notes.append(f"take {k} missing"); continue
-        pick = json.load(open(T + "pick.json")).get(k, k) if os.path.exists(T + "pick.json") else k; f = f"{T}{pick}.wav"; x = load(f); x *= dbg(-16 - integrated(st(x)))
-        beats = {b for b, *_ in P}; idx = [i for i, l in enumerate(L) if l["beat"] in beats and not skip(i)]; txt = [spoken(i) for i in idx]; S, bad = spans(f, txt); notes += [f"{k}: {b}" for b in bad]
-        for n, (i, s) in enumerate(zip(idx, S)):
-            if not s: notes.append(f"{k}: line {i} not found: {txt[n]}"); continue
-            nx = next((q for q in S[n + 1:] if q), None); y = cut(x, s[0], min(s[1], nx[0]) if nx else s[1] + .1); K.append((i, y, momentary_max(st(np.r_[np.zeros(ns(.2)), y, np.zeros(ns(.2))]))))
-    K += [(i, None, 0) for i in EHI]; K.sort(key=lambda z: z[0]); med = np.median([v for _, y, v in K if y is not None])
-    for n, (i, y, v) in enumerate(K):
-        s0 = L[i]["start"]; nxt = next((L[q]["start"] for q, *_ in K[n + 1:]), L[-1]["end"] + 1.5)
-        if y is None: cur = eh(out, i, info); continue
-        exact = bool(NUM.match(L[i]["text"])); t = s0 if exact else max(s0, cur + .16); nex = n + 1 < len(K) and (K[n + 1][1] is None or NUM.match(L[K[n + 1][0]]["text"])); slot = nxt + (0 if nex else .30) - t - .16; y, how = fit(y, slot)
-        y = y * dbg(np.clip(v, med - 6, med + 3) - v); y = fades(y, .006, .04); a = ns(t); m = min(len(y), len(out) - a); out[a:a + m] += y[:m]; cur = t + len(y) / SR; info.append([i, "N", round(t, 2), round(cur, 2), how, L[i]["text"]])
-        if len(how) > 2 or t - s0 > .32: notes.append(f"tight {t:.1f} (+{t - s0:.2f}) {how} {L[i]['text'][:40]}")
-    write_wav(V + "vo_final.wav", out, 16); json.dump(info, open(V + "vo_directed.json", "w")); print(len(info), "lines placed"); print("\n".join(notes))
+        f = f"{T}{pk.get(k, k)}.wav"
+        if not os.path.exists(f): notes.append(f"take {k} missing"); continue
+        x = load(f); x *= dbg(-16 - integrated(st(x))); beats = {b for b, *_ in P}; idx = [i for i, l in enumerate(L) if l["beat"] in beats and not skip(i)]; S, bad = spans(f, [spoken(i) for i in idx]); notes += [f"{k}: {b}" for b in bad]
+        ok = [(i, s) for i, s in zip(idx, S) if s]; notes += [f"{k}: line {i} not found: {L[i]['text']}" for i, s in zip(idx, S) if not s]; G = silences(x); pts = [max(0, ok[0][1][0] - .3)] + bounds(G, [q for _, q in ok]) + [len(x) / SR]
+        for (i, _), a, b in zip(ok, pts, pts[1:]): K.append((i, trim(x[ns(a):ns(b)])))
+    E = [(i, None) for i in EHI if any(abs(i - q) < 9 for q, _ in K)]; K = sorted(K + E, key=lambda z: z[0]); lv = {L[i]["beat"]: 0 for i, _ in K}; ex = [y is None or bool(NUM.match(L[i]["text"])) for i, y in K]
+    s0 = np.array([L[i]["start"] for i, _ in K]); wt = np.array([400. if e else 1. for e in ex]); W = np.array([.08 if e else .5 for e in ex])
+    for _ in range(80):
+        ln = np.array([eh_len(i) if y is None else len(shape(i, y, lv[L[i]["beat"]])) / SR for i, y in K]); gap = np.array([.13 if L[i]["beat"] == L[min(i + 1, len(L) - 1)]["beat"] else .3 for i, _ in K]); c = np.r_[0, np.cumsum(ln + gap)[:-1]]; q, B = pava(s0 - c, wt); t = q + c; bad = set(); p = 0
+        for n in B: bad |= {L[K[m][0]]["beat"] for m in range(p, p + n)} if (np.abs(t - s0)[p:p + n] > W[p:p + n]).any() else set(); p += n
+        up = [b for b in bad if lv[b] < len(LEV) - 1]
+        if not up: break
+        for b in up: lv[b] += 1
+    mm = [0 if y is None else momentary_max(st(np.r_[np.zeros(ns(.2)), y, np.zeros(ns(.2))])) for _, y in K]; med = np.median([v for v in mm if v])
+    for (i, y), a0, v in zip(K, t, mm):
+        if y is None: eh(out, i, info); continue
+        y = shape(i, y, lv[L[i]["beat"]]); y = fades(y * dbg(np.clip(v, med - 6, med + 3) - v), .006, .04); a = ns(max(0, a0)); m = min(len(y), len(out) - a); out[a:a + m] += y[:m]; info.append([i, "N", round(float(a0), 2), round(float(a0) + len(y) / SR, 2), lv[L[i]["beat"]], L[i]["text"]])
+        if abs(a0 - L[i]["start"]) > .5: notes.append(f"off {a0 - L[i]['start']:+.2f}s at {L[i]['start']:.1f}: {L[i]['text'][:44]}")
+    write_wav(V + "vo_final.wav", out, 16); json.dump(sorted(info, key=lambda z: z[2]), open(V + "vo_directed.json", "w")); d = [abs(x[2] - L[x[0]]["start"]) for x in info if x[1] == "N"]; print(len(info), "lines placed | moved: median %.2f s, max %.2f s" % (np.median(d), max(d)), "| tightness per paragraph", lv); print("\n".join(notes))
 # lines that Ehman speaks, or that the narrator no longer says
 FT = {i for i, l in enumerate(L) if l["text"].startswith('"We should')}; WOW = {i for i, l in enumerate(L) if l["text"] == "Wow."}; LET = [i for i, l in enumerate(L) if l["beat"] == 6][:6]; SPEC = {i for i, l in enumerate(L) if l["text"].startswith("He would not build")}
 EHI = sorted(FT | WOW | set(LET) | SPEC); skip = lambda i: i in EHI
 spoken = lambda i: L[i]["text"].replace("mega hertz", "megahertz").replace("Ahbel Mendez", "Abel Mendez")
 room = make_ir(.42, 21, pre=.006, hf=2.2, early=[(.011, .5, 0), (.019, .35, 0)])[0]
 def put(out, e, t, lv, info, i, tx): e = np.r_[e, np.zeros(ns(.35))]; e = e + .13 * signal.fftconvolve(e, room)[:len(e)]; e *= dbg(lv - momentary_max(st(np.r_[np.zeros(ns(.3)), e, np.zeros(ns(.3))]))); a = ns(t); out[a:a + len(e)] += e; info.append([i, "E", round(t, 2), round(t + len(e) / SR - .3, 2), [], tx]); return t + len(e) / SR - .35
+def eh_len(i): return {True: L[i]["end"] - L[i]["start"]}[True] if i in LET else (.75 if i in WOW else 2.9 if i in SPEC else 5.3)
 def eh(out, i, info):
     s = L[i]["start"]
     if i in WOW: return put(out, trim(load("t1-E1-wow.wav")), s + .03, -15, info, i, "Wow.")
@@ -52,7 +96,6 @@ def eh(out, i, info):
     if i in FT: q = load("t1-E1-q.wav"); put(out, fit(cut(q, .28, 2.0), 1.95)[0], 331.35, -17, info, i, "We should have seen it again,"); return put(out, fit(cut(q, 2.1, 4.75), 2.05)[0], 334.5, -17, info, i, "when we looked for it fifty times.")
     f = T + "letters.wav"
     if not os.path.exists(f): return s
-    sp, _ = spans(f, ["Six.", "E.", "Q.", "U.", "J.", "Five."]); n = LET.index(i); x = load(f)
-    if sp[n] is None: print("letter missing", n); return s
-    nx = next((q for q in sp[n + 1:] if q), None); return put(out, fit(cut(x, sp[n][0], min(sp[n][1], nx[0]) if nx else sp[n][1] + .1), .85)[0], s, -18.5, info, i, L[i]["text"])
+    n = LET.index(i); x = trim(load(f)); g = sorted(sorted(silences(x), key=lambda g: g[0] - g[1])[:5]); p = [0] + [(a + b) / 2 for a, b in g] + [len(x) / SR]
+    return put(out, fit(trim(x[ns(p[n]):ns(p[n + 1])]), .85)[0], s, -18.5, info, i, L[i]["text"])
 if __name__ == "__main__": main()
