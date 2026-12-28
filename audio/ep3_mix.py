@@ -156,8 +156,8 @@ if __name__ == "__main__":
         while x < b - .05: q = (x - a) / (b - a); M(ost(m2f(ns_[k % len(ns_)])), x, (v0 + (v1 - v0) * q) * (1.3 if k % len(ns_) == 0 else 1), .3 * np.sin(k * 1.7)); x += per; k += 1
 
     # ------------------------------------------------------------ chapter hits, risers
-    for v, g in ((-1.1, .6), (25.8, 1.2), (30.4, .4), (65.0, .5), (95.9, .8), (123.3, .5), (139.5, .5), (161.4, .6), (178.0, .4), (193.5, .5), (225.0, .5), (261.9, .6), (285.1, .7), (315.9, 1.1), (346.0, .5), (358.9, .4), (402.5, .5), (423.4, .35), (454.5, .5), (476.1, .4), (487.7, .35), (506.8, .5), (521.0, .4), (533.55, 1.3), (535.0, .4)): F(boom(), v, .42 * g)
-    for a, b, g in ((22.4, 25.7, .5), (93.4, 95.8, .25), (136.6, 139.4, .45), (283.0, 285.1, .3), (312.8, 315.9, .5), (343.4, 346, .4), (377.4, 380.2, .6), (451.8, 454.4, .35), (530.6, 533.5, .5)): F(riser(b - a), a, .30 * g)
+    for v, g in ((-1.1, .6), (25.8, 1.2), (30.4, .4), (65.0, .5), (95.9, .8), (123.3, .5), (139.5, .5), (161.4, .6), (178.0, .4), (193.5, .5), (225.0, .5), (261.9, .6), (285.1, .7), (315.9, 1.1), (346.0, .5), (358.9, .4), (402.5, .5), (423.4, .35), (454.5, .5), (476.1, .4), (487.7, .35), (506.8, .36), (521.0, .4), (533.55, .85), (535.0, .4)): F(boom(), v, .42 * g)
+    for a, b, g in ((22.4, 25.7, .5), (93.4, 95.8, .25), (136.6, 139.4, .45), (283.0, 285.1, .3), (312.8, 315.9, .5), (343.4, 346, .4), (377.4, 380.2, .6), (451.8, 454.4, .35), (530.6, 533.5, .2)): F(riser(b - a), a, .30 * g)
     # ------------------------------------------------------------ 1: the platform goes under
     for a, d, f, g, p, s in ((-1.1, 3.6, 74, .5, .2, 1), (2.2, 3.4, 92, .45, -.2, 2), (4.6, 4.2, 66, .6, .1, 3), (8.4, 3.2, 104, .45, .3, 4), (10.6, 4.4, 58, .6, -.1, 5), (14.4, 3.6, 82, .5, .15, 6)): F(groan(d, f, s), a, .62 * g, p)
     cr = E_("n01") + .35 + 2.3; F(splash(4.6, 1.8, 7), cr, .62); F(clang(150, 2.4, .5, 3), cr + .05, .3); F(crackle(3, 40, 500, 4000, 4), cr + .2, .12)
@@ -225,7 +225,7 @@ if __name__ == "__main__":
     print("fx", round(time.time() - T0))
 
     # ------------------------------------------------------------ beds follow the pictures
-    BED = dict(open="roar .55", drop="lake .5", above="mine .7", night="night .7", gauge="rig .75", lean="rig .8", fall="falls 1.1", drums="flood .7", nine="flood .7", alarm="flood .55", deep="flood .7", truck="flood .8", up="mine .7", hole="roar 1.2", shore="roar .8", circle="whirl 1.5", empty="wind .7", blow="shaft 1.1", canal="canal .7", wheel="engine .9", back="canal .7", room="desk .5", report="desk .5", two="desk .45", reel="proj .7", today="lake .55", chimney="dusk .55", which="salt .6", both="dusk .6", end="under .8")
+    BED = dict(open="roar .55", drop="lake .5", above="mine .7", night="night .7", gauge="rig .75", lean="rig .8", fall="falls 1.1", drums="flood .7", nine="flood .7", alarm="flood .55", deep="flood .7", truck="flood .8", up="mine .7", hole="roar 1.2", shore="roar .8", circle="whirl 1.5", empty="wind .7", blow="shaft 1.1", canal="canal .7", wheel="engine .9", back="canal .7", room="desk .5", report="desk .5", two="desk .45", reel="proj .38", today="lake .55", chimney="dusk .55", which="salt .6", both="dusk .6", end="under .8")
     ONE = dict(open7="whirl .8", open8="under .9", drop2="under .7", drop3="mine .7", night3="rig .8", night4="under .7", night5="rig .75", night6="rig .75", night7="rig .7", night8="rig .7", night9="rig .7", drums1="mine .7", drums2="mine .7", drums3="mine .7", up3="lake .5", up4="lake .45", shore1="roar .5", shore8="dusk .5", shore9="dusk .45", empty1="whirl .5", empty2="wind .35", room7="under .7", room10="under .7", reel1="whirl .5", reel2="whirl .4", today3="under .7", both2="mine .7", both1="lake .5", blow4="roar .8")
     for q in ("fall1", "fall2", "fall3"): ONE[q] = None
     segs = []; fc = 0
