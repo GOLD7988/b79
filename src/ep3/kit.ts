@@ -35,7 +35,9 @@ export const captions = (g: CanvasRenderingContext2D, w: number, h: number, v: n
   g.restore(); } };
 // ---------------------------------------------------------------- crowds: more people from the cards that were just drawn
 const pool: THREE.Mesh[] = []; let used = 0;
-export const crowdReset = () => { VEIL.k = 0; for (const m of pool) m.visible = false; used = 0; };
+/** things made by a shot itself: put away before every frame, so no frame depends on the one before */
+export const RESET: (() => void)[] = [];
+export const crowdReset = () => { VEIL.k = 0; for (const f of RESET) f(); for (const m of pool) m.visible = false; used = 0; };
 /** a copy of actor id's drawing standing d metres further; only for people small in the frame */
 export const clone = (e: Ep, id: string, d: THREE.Vector3, o: { flip?: boolean; dim?: number } = {}) => { e.late.push(() => { const a = e.acts[id]; if (!a) return; let m = pool[used]; if (!m) { m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), a.mat); m.layers.set(NOINK); pool.push(m); e.st.scene.add(m); } used++; const k = o.dim ?? 1, u: any = m.userData; let q = u.mat as THREE.MeshBasicMaterial; if (!q) { q = u.mat = a.mat.clone(); m.material = q; } q.map = a.mat.map; q.color.copy(a.mat.color).multiplyScalar(k); q.needsUpdate = false; m.visible = true; m.position.copy(a.mesh.position).add(d); m.quaternion.copy(a.mesh.quaternion); m.scale.copy(a.mesh.scale); if (o.flip) m.scale.x *= -1; q.side = THREE.DoubleSide; }); };
 /** camera helper: ease between two views over the shot */
@@ -51,7 +53,7 @@ export const fly = (e: Ep, v: number, K: [number, Cam][], shake = 0) => { const 
 export const cu = (x: number, y: number, z: number, by: number, ang: number, dist: number, fov = 34, dh = 0, side = 0, K = 1, ly = 1.56): Cam => { const a = by + ang, s = Math.sin(a), c = Math.cos(a); return [x + s * dist, y + (1.62 + dh) * K, z + c * dist, x + c * side, y + ly * K, z - s * side, fov]; };
 import { tone } from "./water";
 type Hour = "dawn" | "night" | "blue" | "dusk" | "today" | "black";
-const HOURS: Record<Hour, [string, string, string, string, string, number]> = { dawn: ["#23425f", "#c99a8c", "#5d7c93", "#ffe2bd", "#c79e95", 0.5], night: ["#0b1a33", "#27426e", "#36568a", "#ffd9a0", "#22365f", 0.55], blue: ["#152c4c", "#6a78a4", "#4c6896", "#ffe2bd", "#5f6d98", 0.5], dusk: ["#2a2450", "#d2805f", "#7a5a7c", "#ffdcae", "#a8697a", 0.5], today: ["#2f5a66", "#c2cbc4", "#6f97a0", "#fff6e2", "#b9c2bd", 0.55], black: ["#04070f", "#16233f", "#1d3052", "#9fb6d8", "#131f3a", 0.72] };
+const HOURS: Record<Hour, [string, string, string, string, string, number]> = { dawn: ["#23425f", "#c99a8c", "#5d7c93", "#ffe2bd", "#c79e95", 0.5], night: ["#0b1a33", "#27426e", "#36568a", "#ffd9a0", "#22365f", 0.55], blue: ["#152c4c", "#6a78a4", "#4c6896", "#ffe2bd", "#5f6d98", 0.5], dusk: ["#2a2450", "#d2805f", "#7a5a7c", "#ffdcae", "#a8697a", 0.5], today: ["#2a5561", "#8db0b6", "#6f97a0", "#fff6e2", "#b9c2bd", 0.55], black: ["#04070f", "#16233f", "#1d3052", "#9fb6d8", "#131f3a", 0.72] };
 /** the lake at some hour, with its water, its mist */
 export const lakeAt = (e: Ep, v: number, h: Hour, mist = 1) => { const s = e.set("lake"), H = HOURS[h], M: Record<Hour, string> = { dawn: "#f1c7ab", night: "#4a6a9c", blue: "#9fb0d0", dusk: "#e79a78", today: "#e6e2d6", black: "#2c4064" }; tone(s.W, ...H); s.W.uniforms.t.value = v; for (let i = 0; i < 7; i++) e.fog(-190 + i * 62 + v * 0.3 % 40, 5 + (i % 2) * 3, -262 + (i % 3) * 16, 150, 20, 0.5 * mist, M[h]); for (let i = 0; i < 4; i++) e.fog(-70 + i * 52 - v * 0.2 % 30, 2.2, -146 + i * 8, 90, 7, 0.4 * mist, M[h]); return s; };
 /** the hour before sunrise */
