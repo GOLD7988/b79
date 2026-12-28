@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut the Shorts of episode 2 out of the finished film: python3 scripts/shorts.py <film.mp4> <words.json> <Anton.ttf> <outDir> [clip numbers] [--stills]
+"""Cut the Shorts of episode 2 out of the finished film: python3 scripts/shorts.py <film.mp4> <words.json> <Anton.ttf> <outDir> [clip numbers] [--stills] [--music=<music only.wav>]
 Every shot has its own crop. A square crop keeps the film's own pixels (no enlarging); wide shots are zoomed out until everything fits."""
 import json, os, subprocess, sys
 import cv2, numpy as np
@@ -16,6 +16,8 @@ CLIPS = {
     5: ("dead-star", 610.4, 663.1, ["DID A *DEAD STAR* CAUSE", "THE WOW! SIGNAL?"], dict(idea5=(.5, .82), idea6=(.5, .76), idea7=(.5, .76), proof2=(.52, 0), proof3=(.49, .66), proof5=(.5, .76))),
 }
 SKIP = {"6EQUJ5."}                                      # already written large in the picture
+
+FULL = "episodes/02-wow/thumbnail-2-never-came-back.jpg"; END = 84      # the last 2.8 s: the full film's own thumbnail and where to find it
 
 
 def text(lines, font, size, maxw):
@@ -62,16 +64,25 @@ def feather(h, k=46):
     m = np.ones(h, np.float32); r = np.linspace(0, 1, k) ** 1.4; m[:k] = r; m[-k:] = r[::-1]; return m[:, None, None]
 
 
+def endcard(font):
+    """frames of the closing card: thumbnail of the full film and the channel's name"""
+    th = Image.open(FULL).convert("RGB"); a = np.array(th)[..., ::-1]; bg = cv2.GaussianBlur(cv2.resize(a[:, 1200:2416], (136, 240), interpolation=cv2.INTER_AREA), (0, 0), 8); bg = (cv2.resize(bg, (W, H), interpolation=cv2.INTER_CUBIC) * .38).astype(np.uint8)
+    w, h = 984, 554; m = Image.new("L", (w * 2, h * 2)); ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), 56, fill=255); m = np.array(m.resize((w, h), Image.LANCZOS))[..., None] / 255; pic = np.array(th.resize((w, h), Image.LANCZOS))[..., ::-1]
+    x, y = (W - w) // 2, 640; img = bg.copy(); r = img[y:y + h, x:x + w]; r[:] = (r * (1 - m) + pic * m).astype(np.uint8)
+    put(img, text([title("THIS IS ONLY"), title("*PART OF THE STORY*")], font, 118, 980), 440); put(img, text([title("WATCH THE FULL VIDEO"), title("ON MY CHANNEL")], font, 84, 940), 1330); put(img, text([[("DOOMFLIO", (255, 200, 87))]], font, 118, 900), 1490)
+    return img
+
+
 def main():
     args = [x for x in sys.argv[1:] if not x.startswith("--")]; film, wordf, font, out = args[:4]; stills = "--stills" in sys.argv; os.makedirs(out, exist_ok=True)
     words = json.load(open(wordf)); shots = json.load(open("episodes/02-wow/shots.json"))
     for c in [int(x) for x in args[4:]] or CLIPS:
-        name, a, b, tl, crop = CLIPS[c]; A, Z = round(a * FPS), round(b * FPS); head = text([title(l) for l in tl], font, 90, 960); caps = captions(words, a, b, font); masks = {}
+        name, a, b, tl, crop = CLIPS[c]; A, Z = round(a * FPS), round(b * FPS); head = text([title(l) for l in tl], font, 90, 960); tag2 = text([[("FULL", (255, 200, 87)), ("VIDEO", (255, 200, 87)), ("ON", WHITE), ("MY", WHITE), ("CHANNEL", WHITE)]], font, 46, 900); music = next((x[8:] for x in sys.argv if x.startswith("--music=")), None); caps = captions(words, a, b, font); masks = {}
         if "--captions" in sys.argv: print(c, *[f"{q[0]:.2f}-{q[1]:.2f} {q[3]}" for q in caps], sep=" | "); continue
         cut = [(q[0], q[1], q[2]) for q in shots]; dst = f"{out}/short-{c}-{name}.mp4"
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{A / FPS - .001:.4f}", "-i", film, "-frames:v", str(Z - A), "-vf", "scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=bgr24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
-        enc = None if stills else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{A / FPS:.4f}", "-t", f"{(Z - A) / FPS:.4f}", "-i", film, "-map", "0:v", "-map", "1:a", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-            "-af", f"afade=in:d=0.04,afade=out:st={(Z - A) / FPS - .25:.3f}:d=0.25", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-g", "60", "-threads", "2", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", dst], stdin=subprocess.PIPE)
+        enc = None if stills else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{A / FPS:.4f}", "-t", f"{(Z - A) / FPS:.4f}", "-i", film, "-ss", f"{Z / FPS - .4:.4f}", "-t", f"{END / FPS + .4:.4f}", "-i", music or film, "-map", "0:v", "-map", "[a]", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+            "-filter_complex", f"[1:a]afade=in:d=0.04,afade=out:st={(Z - A) / FPS - .25:.3f}:d=0.25,apad=whole_dur={(Z - A + END) / FPS:.4f}[x];[2:a]volume={2.0 if music else 0},afade=in:d=0.4,afade=out:st={END / FPS - .9:.3f}:d=1.3,adelay={round(((Z - A) / FPS - .4) * 1000)}:all=1[y];[x][y]amix=inputs=2:normalize=0:duration=first[a]", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-g", "60", "-threads", "2", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", dst], stdin=subprocess.PIPE)
         for i in range(A, Z):
             raw = dec.stdout.read(1920 * 1080 * 3)
             if len(raw) < 1920 * 1080 * 3: raise SystemExit(f"clip {c}: film ended at frame {i}")
@@ -81,12 +92,17 @@ def main():
             pic = f[:, x:x + w]; h = SQ if w == 1080 else round(1080 * 1080 / w / 2) * 2; pic = pic if w == 1080 else cv2.resize(pic, (1080, h), interpolation=cv2.INTER_AREA)
             m = min(max(x + w // 2 - 304, 0), 1920 - 608); bg = cv2.GaussianBlur(cv2.resize(f[:, m:m + 608], (136, 240), interpolation=cv2.INTER_AREA), (0, 0), 7); img = cv2.resize(bg, (W, H), interpolation=cv2.INTER_CUBIC); img = (img * .5).astype(np.uint8)
             y = TOP + (SQ - h) // 2; k = masks.setdefault(h, feather(h)); r = img[y:y + h]; r[:] = (r * (1 - k) + pic * k + .5).astype(np.uint8)
-            put(img, head, 238); cap = next((q for q in caps if q[0] <= i / FPS < q[1]), None)
+            put(img, head, 212); put(img, tag2, 336); cap = next((q for q in caps if q[0] <= i / FPS < q[1]), None)
             if cap: put(img, cap[2], 1490)
             if stills: cv2.imwrite(f"{out}/{c}_{i:06d}_{tag}.jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 90])
             else: enc.stdin.write(img.tobytes())
+        last = img.astype(np.float32); card = endcard(font).astype(np.float32)
+        for i in range(END):                            # quick dissolve, then a slow push so the card never stands still
+            z = 1 + .035 * i / END; M = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 960 * (1 - z)]]); c2 = cv2.warpAffine(card, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).clip(0, 255); q = min(1, (i + 1) / 7); out_f = (last * (1 - q) + c2 * q).astype(np.uint8)
+            if not stills: enc.stdin.write(out_f.tobytes())
+            elif i == 50: cv2.imwrite(f"{out}/{c}_end.jpg", out_f)
         dec.stdout.close(); dec.wait()
-        if enc: enc.stdin.close(); assert enc.wait() == 0; print(dst, Z - A, "frames", round(os.path.getsize(dst) / 1e6, 1), "MB")
+        if enc: enc.stdin.close(); assert enc.wait() == 0; print(dst, Z - A + END, "frames", round(os.path.getsize(dst) / 1e6, 1), "MB")
 
 
 main()
