@@ -23,5 +23,6 @@ export class Stage {
   }
   look(p: number[], l: number[], fov: number, roll = 0) { const c = this.cam; c.position.set(p[0], p[1], p[2]); c.up.set(0, 1, 0); c.lookAt(l[0], l[1], l[2]); c.rotateZ((roll * Math.PI) / 180); c.fov = fov; c.updateProjectionMatrix(); c.updateMatrixWorld(); syncLamps(c); }
   focus(p: number[], blur: number) { const d = new THREE.Vector3(); this.cam.getWorldDirection(d); this.lens.focus = Math.max(0.2, new THREE.Vector3(p[0], p[1], p[2]).sub(this.cam.position).dot(d)); this.lens.cInf = blur; }
-  render() { for (const p of this.composer.passes) { const m = (p as any).fullscreenMaterial; if (p instanceof EffectPass && m?.copyCameraSettings) m.copyCameraSettings(this.cam); } this.composer.render(1 / 30); }
+  /** something to draw before the frame itself */ pre: (() => void) | null = null;
+  render() { this.pre?.(); for (const p of this.composer.passes) { const m = (p as any).fullscreenMaterial; if (p instanceof EffectPass && m?.copyCameraSettings) m.copyCameraSettings(this.cam); } this.composer.render(1 / 30); }
 }
