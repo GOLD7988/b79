@@ -7,6 +7,12 @@ export const calm = (o: { near: string; far: string; line: string; glint: string
   fragmentShader: `uniform vec3 a,b,l,g,fc; uniform float t,op,f0,f1; varying vec3 w; ${NOISE}
     void main(){ vec3 e=cameraPosition-w; float d=length(e), gr=abs(e.y)/d; float s=clamp(d*.012,.35,6.); vec2 p=w.xz/s; float n=ns(vec2(p.x*.32,p.y*1.5)+vec2(t*.12,t*.05))*.6+ns(vec2(p.x*.7+9.,p.y*3.1)-vec2(t*.1,0.))*.4;
       float f=pow(1.-gr,3.5); vec3 c=mix(a,b,smoothstep(.15,.95,f+(n-.5)*.22)); float k=smoothstep(.655,.675,n), q=smoothstep(.735,.75,n)*smoothstep(.3,.9,f); c=mix(c,l,k*.55); c=mix(c,g,q*.8); float o=mix(op,.97,max(k*.7,q)); float m=smoothstep(f0,f1,d); gl_FragColor=vec4(mix(c,fc,m),mix(o,1.,m)); }` });
+const cc = new Map<string, THREE.Vector3>(), cq = (h: string) => { let c = cc.get(h); if (!c) { c = col(h); cc.set(h, c); } return c; };
+/** other time of day for a calm sheet */
+export const tone = (m: THREE.ShaderMaterial, near: string, far: string, line: string, glint: string, fog: string, op = 0.5) => { const u = m.uniforms; u.a.value.copy(cq(near)); u.b.value.copy(cq(far)); u.l.value.copy(cq(line)); u.g.value.copy(cq(glint)); u.fc.value.copy(cq(fog)); u.op.value = op; };
+/** falling water: three flat tones that run down the sheet; uv.y = 1 at the lip */
+export const flowMat = (a: string, b: string, c: string) => new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: { t: { value: 0 }, a: { value: col(a) }, b: { value: col(b) }, c: { value: col(c) }, k: { value: 1 } }, vertexShader: "varying vec2 q; void main(){ q=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: `uniform float t,k; uniform vec3 a,b,c; varying vec2 q; ${NOISE}
+    void main(){ float y=1.-q.y, v=pow(y,.62)*5.-t*2.4; float n=ns(vec2(q.x*26.,v*1.3))*.55+ns(vec2(q.x*61.+4.,v*2.7))*.45; vec3 o=mix(a,b,smoothstep(.40,.43,n)); o=mix(o,c,smoothstep(.56,.59,n+y*.1)); float e=min(q.x,1.-q.x)*14.+ns(vec2(q.x*30.,v*2.))*1.4-.8; float al=smoothstep(0.,.25,e)*k; gl_FragColor=vec4(o,al*.97); }` });
 /** height of the sucked-in surface at distance r from the eye */
 export const dip = (r: number, D = 74, a = 21) => -D / (1 + (r / a) ** 2) ** 0.82;
 export const slope = (r: number) => Math.atan((dip(r + 0.5) - dip(r - 0.5)) / 1);

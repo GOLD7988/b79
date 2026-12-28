@@ -7,7 +7,7 @@ export const GRADE_NIGHT: GradeParams = { ky: [0, 0.085, 0.235, 0.52, 0.79, 0.93
 export class Stage {
   renderer: THREE.WebGLRenderer; scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(35, 16 / 9, 0.08, 2000); composer: EffectComposer; ink: InkPass; lens: LensBlur; key = new THREE.DirectionalLight(0xffffff, 1);
   constructor(public canvas: HTMLCanvasElement, w: number, h: number) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, stencil: false, powerPreference: "high-performance", preserveDrawingBuffer: true }); this.renderer.setPixelRatio(1); this.renderer.setSize(w, h, false); this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap; this.renderer.toneMapping = THREE.NoToneMapping; this.cam.aspect = w / h;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, stencil: false, powerPreference: "high-performance", preserveDrawingBuffer: true }); this.renderer.setPixelRatio(1); this.renderer.setSize(w, h, false); this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap; this.renderer.toneMapping = THREE.NoToneMapping; this.renderer.localClippingEnabled = true; this.cam.aspect = w / h;
     const k = this.key; k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.bias = -0.00012; k.shadow.normalBias = 0.018; this.scene.add(k, k.target);
     // line widths are specified per 1920 px of height; a landscape frame is 1080 high, so ask for wider lines
     this.ink = new InkPass(this.scene, this.cam, { color: "#07060f", widthNear: 5.6, widthFar: 3.6, farOpacity: 0.9 }); this.lens = new LensBlur({ maxCoC: 26, nearScale: 1.15 });

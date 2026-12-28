@@ -18,7 +18,7 @@ def begins(c):
     ws, k, st, dg = words(c), 0, [], lambda q: re.search(r"\d", ws[q][0])
     for i in ORD[c]:
         t = TX[i].split(); a = n(t[0]); j = k
-        while j < len(ws) and not ((n(ws[j][0]) == a or (re.match(r"1,?300", ws[j][0]) and a == "thirteen")) and (len(t) < 2 or j + 1 >= len(ws) or n(ws[j + 1][0])[:3] == n(t[1])[:3] or dg(j + 1) or dg(j))): j += 1
+        while j < len(ws) and not ((n(ws[j][0]) == a or (re.match(r"1,?300", ws[j][0]) and a == "thirteen")) and (len(t) < 2 or j + 1 >= len(ws) or n(ws[j + 1][0])[:3] == n(t[1])[:3] or (dg(j + 1) and re.match(r"(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twel|thir|fif|twen)", t[1].lower())) or dg(j))): j += 1
         assert j < len(ws), (c, i, t[:3], ws[k:k + 4]); st.append(j); k = j + 1
     return st
 def pieces(c):
