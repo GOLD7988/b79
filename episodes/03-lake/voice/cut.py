@@ -2,16 +2,17 @@
 import json, re, subprocess, sys, numpy as np, os
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + "/.."); import script
 SR = 48000; W = json.load(open(H + "/words.json")); F = script.flat()
-def load(f): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{H}/raw/{f}.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).copy()
+def load(f): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{H}/raw/{f}.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).copy()[: int(1.9 * SR) if f == "cageman" else None]
 n = lambda s: re.sub(r"[^a-z]", "", s.lower())
-CH = {"c1": range(1, 4), "c2": range(4, 9), "c3": [9, 10, 12, 13, 14, 15, 16], "c4": [17, 18, 19, 20, 22, 23, 24], "c5": range(25, 32), "c6": range(32, 35), "c7": range(35, 42), "c8": range(42, 46), "n11": [11], "n21": [21], "n46": [46]}
+CH = {"c1": range(1, 4), "c2": range(4, 9), "c3": [9, 10, 12, 13, 14, 15, 16], "c4": [17, 18, 19, 20, 22, 23, 24], "c5": range(25, 32), "c6": range(32, 35), "c7": range(35, 42), "c8": range(42, 46), "n11": [11], "n21": [21], "n46": [46]}; EXTRA = {"d6d": "cageman2"}
 SRC = {f"n{i:02d}": c for c, r in CH.items() for i in r}; ORD = {}
-for i, who, _, _ in F: ORD.setdefault(SRC.get(i, who), []).append(i)
+for i, who, _, _ in F: ORD.setdefault(EXTRA.get(i) or SRC.get(i, who), []).append(i)
 TX = {i: t for i, _, _, t in F}; WHO = {i: w for i, w, _, _ in F}
 GAP = dict(n01=.55, n02=.7, n03=5.2, n04=.7, n05=.9, n06=1.1, n07=.9, n08=1.0, d1a=.45, d1b=.7, d1c=.9, d1d=2.2, n09=.6, n10=.6, d2a=.35, d2b=.4, d2c=1.0, n11=1.0, n12=1.0, d3a=.55, d3b=.7, d3c=1.3, n13=.35, d4a=.9, n14=.9, n15=1.3, n16=1.6,
   n17=1.1, n18=.7, n19=1.1, n20=.6, d5a=.5, d5b=.9, d5c=.6, d5d=1.5, n21=1.7, n22=.6, d6a=.35, d6b=.45, d6c=.45, d6d=.8, d6e=1.6, n23=1.4, n24=2.2, n25=.9, n26=.7, n27=.6, d7a=1.5, n28=1.4, n29=3.2, n30=1.1, n31=2.8,
   n32=1.0, d8a=.3, d8b=.45, d8c=1.5, n33=2.6, n34=2.2, n35=.8, d9a=.4, d9b=.35, d9c=.4, d9d=.6, d9e=.7, d9f=1.4, n36=.8, n37=.8, n38=.7, n39=.9, n40=.9, n41=1.6, n42=.8, n43=2.2, n44=.9, n45=1.3, n46=0)
-def env(x, w=480): p = np.convolve(x * x, np.ones(w) / w, "same"); return 10 * np.log10(p + 1e-12)
+def env(x, w=480):
+    c = np.concatenate([[0], np.cumsum(x.astype(np.float64) ** 2)]); i = np.arange(len(x)); p = (c[np.minimum(len(x), i + w // 2)] - c[np.maximum(0, i - w // 2)]) / w; return 10 * np.log10(p + 1e-12)
 def words(c): return [w for w in W[c] if n(w[0]) or re.search(r"\d", w[0])]
 def begins(c):
     ws, k, st, dg = words(c), 0, [], lambda q: re.search(r"\d", ws[q][0])
@@ -66,5 +67,8 @@ if __name__ == "__main__":
         if who:
             sec, dm, g = RM[i[:2]]; h = room(sec, dm, 5); m = len(y) + len(h) - 1; nf = 1 << (m - 1).bit_length(); wet = np.stack([np.fft.irfft(np.fft.rfft(y, nf) * np.fft.rfft(h[:, c], nf), nf)[:m] for c in (0, 1)], 1) * g; b = min(T, a + m); out[a:b] += wet[: b - a]
     pk = np.abs(out).max(); print("length", round(T / SR, 2), "peak", round(20 * np.log10(pk), 1)); out *= min(1, .89 / pk)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s16le", f"{H}/vo.wav"], input=out.astype(np.float32).tobytes()); json.dump(L, open(H + "/lines.json", "w"), separators=(",", ":"), ensure_ascii=False)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s16le", f"{H}/vo.wav"], input=out.astype(np.float32).tobytes()); M = {}
+    for a, y, who, i in buf:
+        if who: e = np.sqrt(np.maximum(1e-9, np.array([np.mean(y[k:k + 1600] ** 2) for k in range(0, len(y), 1600)]))); e = np.clip(e / np.percentile(e, 92), 0, 1.15); M[i] = [round(float(v), 2) for v in e]
+    json.dump(M, open(H + "/mouth.json", "w"), separators=(",", ":")); json.dump(L, open(H + "/lines.json", "w"), separators=(",", ":"), ensure_ascii=False)
     print(" ".join(f"{k}:{v[0]:.1f}-{v[1]:.1f}" for k, v in L.items()))
