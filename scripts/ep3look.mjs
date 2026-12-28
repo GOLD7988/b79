@@ -1,0 +1,5 @@
+// first-look stills of episode 3: node scripts/ep3look.mjs <outDir> <w> <h> <samples> <lake|slice|mine|eye ...>
+import { build } from "esbuild"; import { createRequire } from "node:module"; import fs from "node:fs";
+const [dir, w, h, k, ...names] = process.argv.slice(2), pw = createRequire("/")("playwright"); fs.mkdirSync(dir, { recursive: true });
+const js = (await build({ entryPoints: ["src/ep3/look.ts"], bundle: true, write: false, format: "iife", minify: true })).outputFiles[0].text, b = await pw.chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+await Promise.all(names.map(async (n) => { const p = await b.newPage(); p.on("console", (m) => m.type() === "error" && console.log(n, m.text().slice(0, 700))); p.on("pageerror", (e) => console.log(n, "ERR", e.message.slice(0, 500))); await p.setContent("<body></body>"); await p.addScriptTag({ content: js }); const t = Date.now(), u = await p.evaluate(([n, w, h, k]) => window.still(n, w, h, k), [n, +w, +h, +k]); fs.writeFileSync(`${dir}/${n}.jpg`, Buffer.from(u.split(",")[1], "base64")); console.log(n, Date.now() - t, "ms"); })); await b.close();
