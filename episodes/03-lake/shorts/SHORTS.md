@@ -6,11 +6,11 @@ Altered or synthetic content / AI use: **Yes** (synthetic voices). Not made for 
 
 | # | File | Length | Title |
 |---|---|---|---|
-| 1 | short-1-ten-feet-deep.mp4 | 0:29 | This Lake Was Only 10 Feet Deep #LakePeigneur |
-| 2 | short-2-the-lights.mp4 | 0:39 | In This Mine, the Alarm Was the Lights #LakePeigneur |
-| 3 | short-3-the-tree.mp4 | 0:38 | They Tied Their Boat to a Tree. Then They Ran. #LakePeigneur |
-| 4 | short-4-backwards.mp4 | 0:34 | This Canal Started Flowing Backwards #LakePeigneur |
-| 5 | short-5-no-answer.mp4 | 1:01 | Did the Drill Do It? The Report Could Not Say #LakePeigneur |
+| 1 | short-1-ten-feet-deep-v2.mp4 | 0:29 | This Lake Was Only 10 Feet Deep #LakePeigneur |
+| 2 | short-2-the-lights-v2.mp4 | 0:39 | In This Mine, the Alarm Was the Lights #LakePeigneur |
+| 3 | short-3-the-tree-v2.mp4 | 0:38 | They Tied Their Boat to a Tree. Then They Ran. #LakePeigneur |
+| 4 | short-4-backwards-v2.mp4 | 0:34 | This Canal Started Flowing Backwards #LakePeigneur |
+| 5 | short-5-no-answer-v2.mp4 | 1:01 | Did the Drill Do It? The Report Could Not Say #LakePeigneur |
 
 Description for all five:
 
