@@ -22,9 +22,9 @@ if EP == "03-lake":
     CLIPS = {
         1: ("ten-feet-deep", 0.9, 26.8, ["THIS LAKE WAS ONLY", "*10 FEET DEEP*"], dict(open1=(.65, .68), open2=(.6, .76), open3=(.45, .72), open4=(.55, 0), open5=(.6, .76), open6=(.45, 0))),
         2: ("the-lights", 226.2, 262.6, ["THE ALARM WAS NOT A SOUND.", "IT WAS *THE LIGHTS.*"], dict(alarm1=(.55, 0), alarm2=(.5, .76), alarm3=(.56, .62), alarm5=(.55, .82), alarm6=(.53, .82), deep1=(.42, .8), deep2=(.5, .66), deep3=(.52, 0), deep4=(.5, .76), deep5=(.55, .72), deep6=(.6, 0), deep7=(.55, .72), deep8=(.5, .7), deep9=(.5, .72))),
-        3: ("the-tree", 295.6, 330.4, ["THEY TIED THEIR BOAT", "TO A TREE. *THEN THEY RAN.*"], dict(shore1=(.47, .66), shore2=(.38, .72), shore3=(.56, .66), shore4=(.47, .72), shore5=(.6, 0), shore7=(.47, .66), shore9=(.42, .8), circle2=(.5, .7), circle3=(.5, .66), circle4=(.5, .7))),
+        3: ("the-tree", 295.6, 330.4, ["THEY TIED THEIR BOAT", "TO A TREE. *THEN THEY RAN.*"], dict(shore1=(.47, .66), shore2=(.38, .72), shore3=(.56, .66), shore4=(.44, .82), shore5=(.6, 0), shore7=(.47, .66), shore9=(.42, .8), circle2=(.5, .7), circle3=(.5, .66), circle4=(.5, .7))),
         4: ("backwards", 360.1, 390.9, ["THIS CANAL STARTED", "FLOWING *BACKWARDS*"], dict(canal1=(.4, .76), canal2=(.58, 0), wheel1=(.5, .7), wheel3=(.55, 0), fall1=(.5, .66), fall2=(.5, .7))),
-        5: ("no-answer", 403.9, 462.0, ["DID THE DRILL DO IT?", "THE REPORT *COULD NOT SAY*"], dict(room1=(.47, .66), room4=(.4, 0), room5=(.57, 0), room6=(.42, 0), room7=(.55, .82), room8=(.5, .86), room9=(.6, 0), report1=(.5, .7), report2=(.5, .72), report3=(.38, .76), report4=(.45, .66), report5=(.42, .66), report6=(.48, .64), report7=(.42, 0), report8=(.46, .84))),
+        5: ("no-answer", 403.9, 462.0, ["DID THE DRILL DO IT?", "THE REPORT *COULD NOT SAY*"], dict(room1=(.47, .66), room3=(.5, .66), room4=(.4, 0), room5=(.57, 0), room6=(.42, 0), room7=(.55, .82), room8=(.5, .86), room9=(.6, 0), report1=(.5, .7), report2=(.5, .72), report3=(.38, .76), report4=(.45, .66), report5=(.42, .66), report6=(.48, .64), report7=(.42, 0), report8=(.46, .84))),
     }
     SKIP = set()
 FULL = {"02-wow": "episodes/02-wow/thumbnail-2-never-came-back.jpg", "03-lake": "episodes/03-lake/thumbnail-1-fisherman.jpg"}[EP]; END = 84      # the last 2.8 s: the full film's own thumbnail and where to find it
