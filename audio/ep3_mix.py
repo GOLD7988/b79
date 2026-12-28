@@ -170,7 +170,7 @@ if __name__ == "__main__":
     F(clang(180, 2.6, .8, 21), W("n10", "stopped") - .12, .36); F(groan(2.4, 120, 22, 26), W("n10", "stuck") - .2, .26, .2); F(groan(1.6, 150, 23, 30), 119.4, .22, .2); F(clunk(110), 121.1, .3, -.3)
     F(groan(5.2, 88, 24, 14, .05), 127.2, .30); F(groan(5, 112, 25, 20, -.05), 132.4, .34); [F(modal(.05, [(2600, .5, .006), (4100, .3, .004)]), v, .12) for v in np.cumsum(np.linspace(.34, .10, 46)) + 126.4]
     F(crackle(3, 30, 700, 4500, 26) * np.linspace(.2, 1, ns(3)), 135.2, .3); F(clang(95, 2.2, 1, 27), 138.4, .4)
-    for k, v in enumerate((W("n12", "popping"), W("n12", "popping") + .55, W("n12", "popping") + .85, 144.6, 145.4, 146.1, 147.75)): F(thud(62 + 7 * (k % 3), .7) + crackle(.7, 30, 900, 5000, 28 + k) * .3, v, .5 if k < 6 else .7, .25 * (-1) ** k)
+    for k, v in enumerate((W("n12", "popping"), W("n12", "popping") + .55, W("n12", "popping") + .85, 144.6, 145.4, 146.1, 147.75)): F(thud(54 + 6 * (k % 3), 1.1) + boom(1.1, 110, 44) * .5 + lp(crackle(1.1, 14, 200, 1500, 28 + k) * E(1.1, .004, .16), 1600) * .35, v, .55 if k < 6 else .75, .25 * (-1) ** k)
     F(groan(4.4, 70, 31, 13), 143.2, .5); F(groan(3.4, 62, 33, 11), 149.6, .28); F(groan(4.2, 84, 32, 16), 153.6, .4); [F(modal(.35, [(1500, .3, .09), (2310, .2, .05)]), 154 + k * .31, .05, R.uniform(-.5, .5)) for k in range(9)]
     [F(thud(110, .25), 158.4 + k * .27 + R.uniform(-.03, .03), .20, R.uniform(-.5, .5)) for k in range(12)]
     for v in (W("n14", "cut"), W("n14", "barges")): F(thud(150, .6) + clang(520, .6, .3, 34), v + .05, .5)
@@ -244,7 +244,7 @@ if __name__ == "__main__":
 
     # ------------------------------------------------------------ voice, ducking, master
     vo, sr = read_wav(f"{EP}/voice/vo.wav"); vo = st(vo) if vo.shape[0] == 1 else vo; vo = vo if sr == SR else signal.resample_poly(vo, SR, sr, axis=1); y = np.zeros((2, N)); i0 = ns(LEAD); m = min(vo.shape[1], N - i0); y[:, i0:i0 + m] = vo[:, :m]; vo = y
-    vo = peq(peq(hp(vo, 66), 170, 1.2, .8), 3400, 1.8, .9); vo = vo * dbg(-16.0 - integrated(vo)); mono = vo.mean(0)
+    vo[:, ns(S("d4a") + LEAD - .05):ns(E_("d4a") + LEAD + .1)] *= dbg(-1.8); vo = peq(peq(hp(vo, 66), 170, 1.2, .8), 3400, 1.8, .9); vo = vo * dbg(-16.0 - integrated(vo)); mono = vo.mean(0)
     env = np.sqrt(np.convolve(mono ** 2, np.ones(ns(.05)) / ns(.05), "same")); key = np.clip(env / .03, 0, 1); a1 = np.exp(-1 / (.35 * SR / 64)); k64 = key[::64]; sm = np.zeros_like(k64); acc = 0.
     for i, v in enumerate(k64): acc = max(v, a1 * acc + (1 - a1) * v); sm[i] = acc
     duck = np.interp(np.arange(N), np.arange(len(sm)) * 64, sm)

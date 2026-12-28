@@ -60,7 +60,7 @@ if __name__ == "__main__":
     T = int((t + .2) * SR); out = np.zeros((T, 2), np.float32); rng = np.random.default_rng(3)
     def room(sec, damp, seed):  # simple decaying noise tail
         r = np.random.default_rng(seed); m = int(sec * SR); h = r.normal(size=(m, 2)) * np.exp(-np.arange(m) / (sec * SR / 6.5))[:, None]; k = int(damp); h = np.stack([np.convolve(h[:, c], np.ones(k) / k, "same") for c in (0, 1)], 1); h[: int(.012 * SR)] = 0; return h / np.sqrt((h ** 2).sum(0))
-    RM = {"d1": (2.2, 9, .22), "d5": (2.4, 9, .26), "d6": (1.7, 8, .2), "d9": (.5, 6, .1), "d8": (.25, 5, .1), "d2": (.18, 8, .05), "d3": (.18, 8, .05), "d4": (.5, 10, .08), "d7": (.3, 9, .05)}; PAN = {"visitor": -.25, "oldminer": .22, "driller": -.25, "hand": .25, "youngminer": -.25, "cageman": .28, "captain": -.2, "deckhand": .3, "inv1": -.25, "inv2": .25}
+    RM = {"d1": (1.5, 14, .13), "d5": (1.7, 14, .16), "d6": (1.3, 13, .13), "d9": (.5, 6, .1), "d8": (.25, 5, .1), "d2": (.18, 8, .05), "d3": (.18, 8, .05), "d4": (.5, 10, .08), "d7": (.3, 9, .05)}; PAN = {"visitor": -.25, "oldminer": .22, "driller": -.25, "hand": .25, "youngminer": -.25, "cageman": .28, "captain": -.2, "deckhand": .3, "inv1": -.25, "inv2": .25}
     for a, y, who, i in buf:
         p = PAN.get(who, 0); s = np.stack([y * np.cos((p + 1) * np.pi / 4), y * np.sin((p + 1) * np.pi / 4)], 1) * 2 ** .5
         out[a:a + len(y)] += s[: T - a]

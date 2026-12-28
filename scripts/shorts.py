@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut the Shorts of episode 2 out of the finished film: python3 scripts/shorts.py <film.mp4> <words.json> <Anton.ttf> <outDir> [clip numbers] [--stills] [--music=<music only.wav>]
+"""Cut the Shorts of an episode out of the finished film (EP=02-wow by default, EP=03-lake for the lake): python3 scripts/shorts.py <film.mp4> <words.json> <Anton.ttf> <outDir> [clip numbers] [--stills] [--music=<music only.wav>]
 Every shot has its own crop. A square crop keeps the film's own pixels (no enlarging); wide shots are zoomed out until everything fits."""
 import json, os, subprocess, sys
 import cv2, numpy as np
@@ -17,7 +17,17 @@ CLIPS = {
 }
 SKIP = {"6EQUJ5."}                                      # already written large in the picture
 
-FULL = "episodes/02-wow/thumbnail-2-never-came-back.jpg"; END = 84      # the last 2.8 s: the full film's own thumbnail and where to find it
+EP = os.environ.get("EP", "02-wow"); VER = "-v2" if EP == "02-wow" else ""
+if EP == "03-lake":
+    CLIPS = {
+        1: ("ten-feet-deep", 0.9, 27.0, ["THIS LAKE WAS ONLY", "*10 FEET DEEP*"], dict()),
+        2: ("the-lights", 226.2, 262.6, ["THE ALARM WAS NOT A SOUND.", "IT WAS *THE LIGHTS.*"], dict()),
+        3: ("the-tree", 295.6, 330.4, ["THEY TIED THEIR BOAT", "TO A TREE. *THEN THEY RAN.*"], dict()),
+        4: ("backwards", 360.1, 391.2, ["THIS CANAL STARTED", "FLOWING *BACKWARDS*"], dict()),
+        5: ("no-answer", 403.9, 462.0, ["DID THE DRILL DO IT?", "THE REPORT *COULD NOT SAY*"], dict()),
+    }
+    SKIP = set()
+FULL = {"02-wow": "episodes/02-wow/thumbnail-2-never-came-back.jpg", "03-lake": "episodes/03-lake/thumbnail-1-fisherman.jpg"}[EP]; END = 84      # the last 2.8 s: the full film's own thumbnail and where to find it
 
 
 def text(lines, font, size, maxw):
@@ -75,11 +85,11 @@ def endcard(font):
 
 def main():
     args = [x for x in sys.argv[1:] if not x.startswith("--")]; film, wordf, font, out = args[:4]; stills = "--stills" in sys.argv; os.makedirs(out, exist_ok=True)
-    words = json.load(open(wordf)); shots = json.load(open("episodes/02-wow/shots.json"))
+    words = json.load(open(wordf)); words = [w for v in words.values() for w in v[3]] if isinstance(words, dict) else words; shots = json.load(open(f"episodes/{EP}/shots.json"))
     for c in [int(x) for x in args[4:]] or CLIPS:
         name, a, b, tl, crop = CLIPS[c]; A, Z = round(a * FPS), round(b * FPS); head = text([title(l) for l in tl], font, 90, 960); tag2 = text([[("FULL", (255, 200, 87)), ("VIDEO", (255, 200, 87)), ("ON", WHITE), ("MY", WHITE), ("CHANNEL", WHITE)]], font, 46, 900); music = next((x[8:] for x in sys.argv if x.startswith("--music=")), None); caps = captions(words, a, b, font); masks = {}
         if "--captions" in sys.argv: print(c, *[f"{q[0]:.2f}-{q[1]:.2f} {q[3]}" for q in caps], sep=" | "); continue
-        cut = [(q[0], q[1], q[2]) for q in shots]; dst = f"{out}/short-{c}-{name}-v2.mp4"
+        cut = [(q[0], q[1], q[2]) for q in shots]; dst = f"{out}/short-{c}-{name}{VER}.mp4"
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{A / FPS - .001:.4f}", "-i", film, "-frames:v", str(Z - A), "-vf", "scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=bgr24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
         enc = None if stills else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{A / FPS:.4f}", "-t", f"{(Z - A) / FPS:.4f}", "-i", film, "-ss", f"{Z / FPS - .4:.4f}", "-t", f"{END / FPS + .4:.4f}", "-i", music or film, "-map", "0:v", "-map", "[a]", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
             "-filter_complex", f"[1:a]afade=in:d=0.04,afade=out:st={(Z - A) / FPS - .25:.3f}:d=0.25,apad=whole_dur={(Z - A + END) / FPS:.4f}[x];[2:a]volume={2.0 if music else 0},afade=in:d=0.4,afade=out:st={END / FPS - .9:.3f}:d=1.3,adelay={round(((Z - A) / FPS - .4) * 1000)}:all=1[y];[x][y]amix=inputs=2:normalize=0:duration=first[a]", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-g", "60", "-threads", "2", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", dst], stdin=subprocess.PIPE)
