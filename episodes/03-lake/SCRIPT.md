@@ -1,11 +1,11 @@
 # سكربت الفيديو 3: البحيرة اللي انبلعت
 
-**الحالة:** نسخة 1، معتمدة. 45 سطر، 1133 كلمة، 6,146 حرف (مع توجيهات المشاعر 6,940). المدة المتوقعة حوالي 9 دقايق. الصوت: Declan Sage. الملف يتولد من `script.py`.
+**الحالة:** معتمد، ومضاف له 9 حوارات. 46 سطر للمعلق و30 جملة للشخصيات، 1224 كلمة. صوت المعلق: Declan Sage. الملف يتولد من `script.py`.
 
-**القاعدة:** جدي وغامض، بدون ضحك. الكلام المنسوب لشخص حقيقي موثق حرفياً، وما فيه إلا اقتباس واحد (الصياد).
+**القاعدة:** جدي وغامض، بدون ضحك. حوارات الشخصيات اللي بدون أسماء تمثيل، ومكتوب على الشاشة Dialogue dramatized. الشخص الحقيقي ما ينقال على لسانه إلا كلامه الموثق (الصياد).
 
 
-## 0:00 البداية
+## البداية
 
 **1.** November twentieth, 1980. Louisiana. On a lake less than eleven feet deep, two men are watching a drilling rig fall over.
 
@@ -29,7 +29,7 @@
 **الشاشة:** حلقة وحدة تكبر على سطح الموية. ظلام. العنوان.
 
 
-## 0:26 النزول (اللقطة المميزة)
+## النزول (اللقطة المميزة)
 
 **4.** To understand what happened here, you have to go down.
 
@@ -66,8 +66,21 @@
 **الإحساس:** إنساني وثابت  
 **الشاشة:** نهاية اللقطة: العمال يمشون لشغلهم. الكاميرا توقف على وجه واحد منهم.
 
+### 🎭 حوار 1
 
-## 1:26 الحفر يعلق
+- **الزائرة:** What's right above us?  
+  وش اللي فوقنا بالضبط؟
+- **العامل الكبير:** Thirteen hundred feet of salt and clay.  
+  ألف وثلاثمية قدم من الملح والطين.
+- **الزائرة:** And above that?  
+  وفوقه؟
+- **العامل الكبير:** The lake.  
+  البحيرة.
+
+**الشاشة:** داخل القاعة البيضاء. الزائرة ترفع راسها للسقف، والعامل الكبير يناظر فوق معها. أول حوار، وتحته سطر صغير: Dialogue dramatized
+
+
+## الحفر يعلق
 
 **9.** Above their heads, on the lake, Texaco was drilling for oil. And something was already wrong.
 
@@ -83,6 +96,17 @@
 **الإحساس:** التوتر يزيد  
 **الشاشة:** الأنبوب يرتج ويوقف. الطاقم حول أرضية الحفر، وجوه متعرقة تحت اللمبات.
 
+### 🎭 حوار 2
+
+- **الحفّار:** Anything?  
+  فيه شي؟
+- **عامل شاب:** Nothing. She won't turn.  
+  ولا شي. ما يلف.
+- **الحفّار:** Give her more.  
+  زيدوه.
+
+**الشاشة:** أرضية الحفر قبل الفجر. الحفّار على الذراع، والشاب ماسك الأنبوب بيدينه.
+
 **11.** It did not. Instead, the gauge began to climb. The pipe weighed seventy-eight thousand pounds. The needle went past that, and kept going. As if something, down there, was pulling back.
 
 > ما فك. وبدل كذا بدا العداد يطلع. وزن الأنبوب 78 ألف رطل، والإبرة عدته وكملت. كأن شي تحت يسحب.
@@ -97,21 +121,46 @@
 **الإحساس:** همس  
 **الشاشة:** كوب قهوة ينزلق على الطاولة لحاله. صمت، ثم طقة.
 
-**13.** They tried to have it leveled. The lean grew worse. So the foreman gave the order. Everyone off. They cut the barges loose, and a tugboat dragged them clear.
+### 🎭 حوار 3
 
-> حاولوا يعدلونه، والميلان زاد. فأمر المشرف: الكل ينزل. قطعوا حبال المراكب، وسحبتهم القاطرة بعيد.
+- **عامل شاب:** You hear that?  
+  تسمع؟
+- **الحفّار:** That's not the rig.  
+  هذا مو البرج.
+- **عامل شاب:** Then what is it?  
+  أجل وش هو؟
+
+**الشاشة:** وجوه الاثنين من قريب، والمنصة مايلة وراهم. طقة من تحت توقف كلامهم.
+
+**13.** They tried to have it leveled. The lean grew worse. So the foreman gave the order.
+
+> حاولوا يعدلونه، والميلان زاد. فعطى المشرف الأمر.
 
 **الإحساس:** حازم ومستعجل  
-**الشاشة:** رجال يركضون على المنصة المايلة. فاس يقطع حبل. القاطرة تسحب.
+**الشاشة:** المنصة تميل أكثر. المشرف يلتفت لطاقمه.
 
-**14.** At seven twenty-five, the derrick went over. The men who saw it knew exactly how deep that water was. And they watched the whole platform disappear.
+### 🎭 حوار 4
+
+- **المشرف:** Everybody off! Leave it! Leave it, go!  
+  الكل ينزل! خلوه! خلوه وامشوا!
+
+**الشاشة:** المشرف يصرخ بوجهه للكاميرا، والرجال يركضون وراه على الأرضية المايلة.
+
+**14.** They cut the barges loose, and a tugboat dragged them clear.
+
+> قطعوا حبال المراكب، وسحبتها القاطرة بعيد.
+
+**الإحساس:** مستعجل ثم يهدا  
+**الشاشة:** فاس يقطع حبل. القاطرة تسحب والبرج مايل وراها.
+
+**15.** At seven twenty-five, the derrick went over. The men who saw it knew exactly how deep that water was. And they watched the whole platform disappear.
 
 > الساعة 7:25 طاح البرج. اللي شافوه يعرفون عمق الموية بالضبط. وشافوا المنصة كاملة تختفي.
 
 **الإحساس:** مصدوم وبارد  
 **الشاشة:** نرجع لمشهد البداية من جهة الرجالين: وجوههم هالمرة.
 
-**15.** Thirteen hundred feet below them, the shift had just begun.
+**16.** Thirteen hundred feet below them, the shift had just begun.
 
 > وتحتهم بـ1300 قدم، الدوام توه بادي.
 
@@ -119,58 +168,86 @@
 **الشاشة:** الكاميرا تنزل بسرعة من الفقاعات للمنجم. لمبة ترمش مرة وحدة.
 
 
-## 2:42 تحت الأرض
+## تحت الأرض
 
-**16.** Ten past eight. An electrician named Junius Gaddison was checking supplies on the thirteen-hundred-foot level, when he heard it. A banging, far down the tunnel.
+**17.** Ten past eight. An electrician named Junius Gaddison was checking supplies on the thirteen-hundred-foot level, when he heard it. A banging, far down the tunnel.
 
 > الساعة 8:10. الكهربائي جونيوس غاديسون يفحص المواد على مستوى 1300 قدم، ويسمع ضرب بعيد في النفق.
 
 **الإحساس:** قريب وهادي  
 **الشاشة:** نفق طويل، رجال لحاله بين لمبتين. صدى معدن.
 
-**17.** Fuel drums were coming toward him, knocking against each other. They were moving, because the floor was moving. A river of brown water, in a place that must never be wet.
+**18.** Fuel drums were coming toward him, knocking against each other. They were moving, because the floor was moving. A river of brown water, in a place that must never be wet.
 
 > براميل وقود جاية لمه وتضرب في بعض. تتحرك لأن الأرض تتحرك: نهر موية بنية، في مكان ممنوع يتبلل.
 
 **الإحساس:** من الاستغراب للخوف  
 **الشاشة:** البراميل تطلع من الظلام طافية. الموية توصل جزمته. وجهه.
 
-**18.** Because salt does not hold water back. It dissolves.
+**19.** Because salt does not hold water back. It dissolves.
 
 > لأن الملح ما يوقف الموية. الملح يذوب.
 
 **الإحساس:** ثقيل  
 **الشاشة:** قاعدة عمود ملح ضخم تذوب ببطء من تحت.
 
-**19.** He and eight others waited at the station for the cage to come down. The water was already around their ankles.
+**20.** He and eight others waited at the station for the cage to come down. The water was already around their ankles.
 
 > هو وثمانية غيره انتظروا القفص ينزل لهم في المحطة، والموية واصلة لكعوبهم من قبل.
 
 **الإحساس:** جمل قصيرة، توتر  
 **الشاشة:** رجال متزاحمين قدام باب القفص، والموية تطلع حول جزمهم. كلهم يناظرون فوق.
 
-**20.** In that mine, the alarm was light. The lights went out. And came back. Out. And back. Out. And back. Three times. It meant only one thing. Leave.
+### 🎭 حوار 5
+
+- **عامل المنجم الشاب:** Where's it coming from?  
+  من وين جاية؟
+- **العامل الكبير:** Up.  
+  من فوق.
+- **عامل المنجم الشاب:** What's up there?  
+  وش اللي فوق؟
+- **العامل الكبير:** You know what's up there.  
+  أنت تدري وش اللي فوق.
+
+**الشاشة:** عند باب القفص. الشاب يناظر الموية، والعامل الكبير يناظر السقف. نفس سؤال الزائرة، والجواب هالمرة مخيف.
+
+**21.** In that mine, the alarm was light. The lights went out. And came back. Out. And back. Out. And back. Three times. It meant only one thing. Leave.
 
 > في ذاك المنجم الإنذار كان النور. انطفت الأنوار ورجعت. انطفت ورجعت. انطفت ورجعت. ثلاث مرات، ومعناها شي واحد: اطلعوا.
 
 **الإحساس:** إيقاع مضبوط، وقفات  
 **الشاشة:** لقطة مميزة: الشاشة تظلم كاملة 3 مرات مع الكلام. كل مرة ترجع والموية أعلى.
 
-**21.** The deepest crew was at fifteen hundred feet. They headed for the elevator. But the water had reached that station first. So they kept climbing, to the thousand-foot level, and waited their turn.
+**22.** The deepest crew was at fifteen hundred feet. They headed for the elevator. But the water had reached that station first. So they kept climbing, to the thousand-foot level, and waited their turn.
 
 > أعمق طاقم كان على 1500 قدم. راحوا للمصعد، بس الموية سبقتهم للمحطة. فكملوا طلوع لمستوى 1000 قدم وانتظروا دورهم.
 
 **الإحساس:** مستعجل  
 **الشاشة:** رجال يطلعون منحدر ملح بسياراتهم. طابور قدام قفص حديد صغير.
 
-**22.** And four men had not seen the signal. They were working beyond the lights. So the maintenance foreman, Randy La Salle, took a truck, and drove into the flooding mine to find them.
+### 🎭 حوار 6
+
+- **عامل المنجم الشاب:** How many can it take?  
+  كم يشيل؟
+- **مشغل القفص:** Not all of you.  
+  مو كلكم.
+- **عامل المنجم الشاب:** And the rest?  
+  والباقي؟
+- **مشغل القفص:** Next trip.  
+  الرحلة الجاية.
+- **عامل المنجم الشاب:** Will there be one?  
+  بيكون فيه رحلة جاية؟
+
+**الشاشة:** القفص الصغير وقدامه الطابور. الشاب يعد الرجال بعيونه.
+
+**23.** And four men had not seen the signal. They were working beyond the lights. So the maintenance foreman, Randy La Salle, took a truck, and drove into the flooding mine to find them.
 
 > وأربعة ما شافوا الإشارة، كانوا يشتغلون بعيد عن الأنوار. فأخذ مشرف الصيانة راندي لاسال سيارة ودخل المنجم الغرقان يدورهم.
 
 **الإحساس:** إعجاب مكتوم  
 **الشاشة:** سيارة وحدة تمشي عكس الناس. أنوارها تنعكس على الموية. أربع ظلال بعيدة.
 
-**23.** Between eight forty and nine o'clock, the cage went up four times. Fifty-one people had gone down that morning. And fifty-one came out.
+**24.** Between eight forty and nine o'clock, the cage went up four times. Fifty-one people had gone down that morning. And fifty-one came out.
 
 > بين 8:40 و9:00 طلع القفص أربع مرات. نزل ذاك الصباح 51 شخص، وطلع 51.
 
@@ -178,51 +255,58 @@
 **الشاشة:** القفص يطلع للنور. وجوه عليها ملح وطين تشوف السما.
 
 
-## 4:18 البحيرة تنسحب
+## البحيرة تنسحب
 
-**24.** But the hole was growing. Every minute the lake poured through the salt, the salt gave way, and more of the lake could follow.
+**25.** But the hole was growing. Every minute the lake poured through the salt, the salt gave way, and more of the lake could follow.
 
 > لكن الحفرة تكبر. كل دقيقة تنصب البحيرة على الملح، يذوب الملح، ويقدر ينزل منها أكثر.
 
 **الإحساس:** مظلم ويتصاعد  
 **الشاشة:** المقطع من الجنب: الحفرة تتوسع من شعرة إلى بلعوم.
 
-**25.** Two fishermen were still out there. Leonce Viator, and his nephew. They reached the shore, tied the boat to a tree, and ran. When they looked back, the tree was going into the water.
+**26.** Two fishermen were still out there. Leonce Viator, and his nephew. They reached the shore, tied the boat to a tree, and ran. When they looked back, the tree was going into the water.
 
 > كان فيه صيادين على البحيرة، ليونس فياتور وولد أخوه. وصلوا للشط، ربطوا القارب بشجرة وركضوا. لما التفتوا، الشجرة نفسها كانت رايحة للموية.
 
 **الإحساس:** متوتر  
 **الشاشة:** قارب صغير يجدف عكس التيار. الحبل ينشد على الشجرة. الجذور تنقلع.
 
-**26.** "I thought," he said later, "it was the world coming to an end."
+**27.** Later, Viator told a reporter what went through his mind.
 
-> قال بعدين: «حسبتها نهاية العالم».
+> بعدين قال فياتور لصحفي وش جا في باله.
 
-**الإحساس:** ينقل كلامه، مهزوز  
+**الإحساس:** هادي  
 **الشاشة:** وجهه من قريب، والضباب والهدير وراه.
 
-**27.** The lake turned, in a circle a quarter of a mile wide. It took eleven barges. It took a second drilling platform. It took trucks, and trees, and sixty-five acres of the island itself.
+### 🎭 حوار 7
+
+- **الصياد:** I thought it was the world coming to an end.  
+  حسبتها نهاية العالم.
+
+**الشاشة:** وجه الصياد من قريب، والضباب والهدير وراه. مكتوب: Leonce Viator, to UPI, 1980. Voiced by an actor. (كلامه الموثق حرفياً)
+
+**28.** The lake turned, in a circle a quarter of a mile wide. It took eleven barges. It took a second drilling platform. It took trucks, and trees, and sixty-five acres of the island itself.
 
 > البحيرة لفت، في دايرة عرضها ربع ميل. أخذت 11 مركب، ومنصة حفر ثانية، وشاحنات وأشجار، و65 فدان من الجزيرة نفسها.
 
 **الإحساس:** ثقيل وما يوقف  
 **الشاشة:** لقطة مميزة: العين السوداء من فوق. كل كلمة ينزل معها شي.
 
-**28.** And in about three hours, Lake Peigneur was gone.
+**29.** And in about three hours, Lake Peigneur was gone.
 
 > وخلال ثلاث ساعات تقريباً، اختفت بحيرة بينيور.
 
 **الإحساس:** فاضي، بارد  
 **الشاشة:** صمت كامل. قاع طين فاضي لآخر الأفق، وسمك وقوارب مرمية.
 
-**29.** Where the water had been, there was only mud. Some men were left stranded out there, standing on the bottom of a lake that no longer existed.
+**30.** Where the water had been, there was only mud. Some men were left stranded out there, standing on the bottom of a lake that no longer existed.
 
 > مكان الموية صار طين. وفيه رجال علقوا هناك، واقفين على قاع بحيرة ما عادت موجودة.
 
 **الإحساس:** هادي، كأنه حلم  
 **الشاشة:** رجال صغار وسط طين ما له نهاية، وضباب، وقاطرة مايلة على جنبها.
 
-**30.** Below the ground, the air had nowhere to go. It came roaring up the mine shafts. And in the early afternoon, the mine threw its water back into the sky.
+**31.** Below the ground, the air had nowhere to go. It came roaring up the mine shafts. And in the early afternoon, the mine threw its water back into the sky.
 
 > تحت الأرض، الهوا ما لقى مكان. انطلق من فتحات المنجم. وبعد الظهر بشوي، رمى المنجم مويته للسما.
 
@@ -230,23 +314,34 @@
 **الشاشة:** برج المنجم. عمود طين وموية ينفجر منه لفوق.
 
 
-## 5:33 القناة تمشي بالعكس
+## القناة تمشي بالعكس
 
-**31.** There was a canal, that carried the lake's water out, toward the Gulf of Mexico. That day, it slowed. It stopped. And then, it turned around.
+**32.** There was a canal, that carried the lake's water out, toward the Gulf of Mexico. That day, it slowed. It stopped. And then, it turned around.
 
 > كان فيه قناة تاخذ موية البحيرة لبرا، باتجاه خليج المكسيك. ذاك اليوم بطّت، وقفت، ثم لفت ومشت بالعكس.
 
 **الإحساس:** متعجب  
 **الشاشة:** لقطة مميزة: ورقة شجر طافية تمشي، توقف، ثم ترجع من وين جت.
 
-**32.** The sea came inland. It fell into the empty lake as a waterfall, about a hundred and fifty feet high, and it kept falling, for two days.
+### 🎭 حوار 8
+
+- **قبطان القاطرة:** Give me full ahead.  
+  عطني أقصى سرعة قدام.
+- **بحّار:** That is full ahead.  
+  هذي أقصى سرعة قدام.
+- **قبطان القاطرة:** Then why are we going backwards?  
+  أجل ليه نمشي ورا؟
+
+**الشاشة:** غرفة قيادة قاطرة في القناة. الضفة تمشي في الاتجاه الغلط.
+
+**33.** The sea came inland. It fell into the empty lake as a waterfall, about a hundred and fifty feet high, and it kept falling, for two days.
 
 > البحر دخل اليابسة، وانصب في البحيرة الفاضية كشلال ارتفاعه حوالي 150 قدم، وظل ينصب يومين.
 
 **الإحساس:** رهبة  
 **الشاشة:** الشلال من تحت، وإنسان صغير جداً على الحافة. الليل والنهار يتبدلون.
 
-**33.** And when the lake was full again, the barges came back. One after another, they rose out of the deep. Nine of the eleven. The other two were never found.
+**34.** And when the lake was full again, the barges came back. One after another, they rose out of the deep. Nine of the eleven. The other two were never found.
 
 > ولما امتلت البحيرة، رجعت المراكب. واحد ورا الثاني طلعوا من العمق. تسعة من 11. والاثنين الباقين ما لقوهم أبداً.
 
@@ -254,51 +349,68 @@
 **الشاشة:** سطح أسود ساكن. مركب ينفجر من تحت لفوق. ثم صمت، وننتظر الباقي.
 
 
-## 6:09 مين السبب؟
+## مين السبب؟
 
-**34.** Most people will tell you what caused this. The drill hit the mine. But the investigators could not say that.
+**35.** Most people will tell you what caused this. The drill hit the mine. But the investigators could not say that.
 
 > أغلب الناس بيقولون لك السبب: الحفار ضرب المنجم. لكن المحققين ما قدروا يقولونها.
 
 **الإحساس:** مباشر  
 **الشاشة:** غرفة مظلمة، ملف على طاولة، خريطة منجم وعليها دبوس.
 
-**35.** The drilling records were at the bottom of the crater. So was the rig. And the mine was full of water. There was nothing left to examine.
+### 🎭 حوار 9
 
-> سجلات الحفر في قاع الحفرة، والمنصة معها، والمنجم مليان موية. ما بقى شي ينفحص.
+- **محقق:** Where are the drilling records?  
+  وين سجلات الحفر؟
+- **محقق ثاني:** In the crater.  
+  في الحفرة.
+- **محقق:** The rig?  
+  والبرج؟
+- **محقق ثاني:** In the crater.  
+  في الحفرة.
+- **محقق:** And the mine?  
+  والمنجم؟
+- **محقق ثاني:** Under the lake.  
+  تحت البحيرة.
+
+**الشاشة:** غرفة التحقيق. محققين اثنين فوق خريطة، ولمبة وحدة. كل جواب نشوف مكانه تحت الموية.
+
+**36.** There was almost nothing left to examine.
+
+> تقريباً ما بقى شي ينفحص.
 
 **الإحساس:** جاف وكئيب  
 **الشاشة:** أوراق تذوب في موية بنية. القاعة البيضاء غرقانة في الظلام.
 
-**36.** Their report gives three possibilities. The drill. The mine itself, where, ten months earlier, a zone of slow movement had been marked, right above the place the water first appeared. Or both.
+**37.** Their report gives three possibilities. The drill. The mine itself, where, ten months earlier, a zone of slow movement had been marked, right above the place the water first appeared. Or both.
 
 > تقريرهم يعطي ثلاث احتمالات: الحفار. أو المنجم نفسه، اللي قبلها بعشرة شهور انرسمت فيه منطقة تتحرك ببطء، فوق المكان اللي طلعت منه الموية. أو الاثنين.
 
 **الإحساس:** دقيق ومقلق  
 **الشاشة:** الخريطة: دائرة حمراء من يناير، وفوقها بالضبط نقطة الموية.
 
-**37.** There was evidence against the drill. When the well was plotted on the mine's own map, the owners said, the point fell just inside a room that had already been dug out.
+**38.** There was evidence against the drill. When the well was plotted on the mine's own map, the owners said, the point fell just inside a room that had already been dug out.
 
 > كان فيه دليل ضد الحفار. لما انرسم مكان البير على خريطة المنجم، قال أصحابه إن النقطة طاحت داخل غرفة محفورة بالضبط.
 
 **الإحساس:** يعرض الأدلة  
 **الشاشة:** إصبع ينزل على الخريطة. النقطة داخل المربع الأبيض، على الحافة.
 
-**38.** But the report goes further. It says the drill would not even have needed to touch the mine. Being close to it could have been enough. And then, its conclusion. It was not possible to determine the exact cause.
+**39.** But the report goes further. It says the drill would not even have needed to touch the mine. Being close to it could have been enough. And then, its conclusion. It was not possible to determine the exact cause.
 
 > لكن التقرير يروح أبعد: الحفار ما يحتاج حتى يلمس المنجم، قربه منه ممكن يكفي. وبعدها الخلاصة: ما أمكن تحديد السبب بالضبط.
 
 **الإحساس:** يقلب الفكرة  
 **الشاشة:** صفحة التقرير، الكاميرا تمشي على سطر الخلاصة وتوقف. ختم سنة 1981.
 
-**39.** Texaco said its well was exactly where it was supposed to be. The mine's owners said it came through their roof. In 1983, they settled, for thirty-two million dollars. That is an agreement. It is not an answer.
+**40.** Texaco said its well was exactly where it was supposed to be. The mine's owners said it came through their roof. In 1983, they settled, for thirty-two million dollars. That is an agreement. It is not an answer.
 
 > تكساكو قالت إن بيرها في مكانه الصحيح بالضبط. وأصحاب المنجم قالوا إنه خرق سقفهم. سنة 1983 اتفقوا على 32 مليون دولار. هذا اتفاق، مو جواب.
 
 **الإحساس:** مكبوت  
 **الشاشة:** طرفين متقابلين على طاولة طويلة، وبينهم نموذج البحيرة. مصافحة بدون ابتسام.
 
-**40.** Even the whirlpool is uncertain. People on the shore saw the water swirling. But the investigators studied the footage, and wrote that it never formed a vortex at all.
+**41.** Even the whirlpool is uncertain. People on the shore saw the water swirling. But the investigators studied the footage, and wrote that it never formed a vortex at all.
 
 > حتى الدوامة مو مؤكدة. الناس على الشط شافوا الموية تلف. لكن المحققين درسوا التصوير وكتبوا إنها ما صارت دوامة حقيقية أبداً.
 
@@ -306,37 +418,37 @@
 **الشاشة:** لقطة العين نفسها توقف وتتحول لصورة على شاشة عرض قديمة. يد توقف الشريط.
 
 
-## 7:49 النهاية المفتوحة
+## النهاية المفتوحة
 
-**41.** Today, the lake is quiet again. But it is not the same lake. The water is no longer fresh. In one place, it is two hundred feet deep.
+**42.** Today, the lake is quiet again. But it is not the same lake. The water is no longer fresh. In one place, it is two hundred feet deep.
 
 > اليوم البحيرة هادية مرة ثانية، بس مو نفس البحيرة. مويتها ما عادت حلوة، وفي مكان منها العمق 200 قدم.
 
 **الإحساس:** هادي ومتأمل  
 **الشاشة:** نفس لقطة البداية بالضبط، بدون البرج.
 
-**42.** And near the shore, a brick chimney still stands in the water. The house around it is gone.
+**43.** And near the shore, a brick chimney still stands in the water. The house around it is gone.
 
 > وقريب من الشط، مدخنة طوب للحين واقفة في الموية. والبيت اللي حولها راح.
 
 **الإحساس:** ناعم ومسكون  
 **الشاشة:** لقطة مميزة: المدخنة لحالها وسط الموية وقت الغروب.
 
-**43.** So. Did the drill open the mine? Or had the mine already begun to fall, and taken hold of the drill?
+**44.** So. Did the drill open the mine? Or had the mine already begun to fall, and taken hold of the drill?
 
 > طيب، الحفار هو اللي فتح المنجم؟ أو المنجم كان بادي يطيح، ومسك الحفار؟
 
 **الإحساس:** بطيء، سؤال  
 **الشاشة:** الكاميرا تغطس تحت المدخنة وتنزل في الأسود.
 
-**44.** If it was the drill, it was a mistake. One hole, in the wrong place. But if it was the mine, then it may have been coming all along. On that Thursday, or on any other.
+**45.** If it was the drill, it was a mistake. One hole, in the wrong place. But if it was the mine, then it may have been coming all along. On that Thursday, or on any other.
 
 > لو كان الحفار، فهي غلطة: حفرة وحدة في المكان الغلط. لكن لو كان المنجم، فيمكن إنها كانت جاية من زمان. في ذاك الخميس، أو في أي يوم ثاني.
 
 **الإحساس:** ثقيل، يخلي الفكرة توصل  
 **الشاشة:** العمال الـ51 واقفين في القاعة البيضاء مثل أول الفيديو، والأنوار تنطفي وراهم وحدة وحدة.
 
-**45.** Whatever could have told us, is still down there.
+**46.** Whatever could have told us, is still down there.
 
 > أي شي كان يقدر يجاوبنا، للحين تحت.
 
@@ -365,34 +477,35 @@
 | 14 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
 | 15 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
 | 16 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
-| 17 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
+| 17 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
 | 18 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
 | 19 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
-| 20 | Damn Interesting |
-| 21 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
+| 20 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
+| 21 | Damn Interesting |
 | 22 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
-| 23 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
-| 24 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
-| 25 | UPI 1980 |
+| 23 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
+| 24 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
+| 25 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
 | 26 | UPI 1980 |
-| 27 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
-| 28 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Wikipedia |
-| 29 | KLFY (كلام الشاهد Michael Richard) |
-| 30 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
-| 31 | Wikipedia، التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
-| 32 | Wikipedia، Damn Interesting، التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
-| 33 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Mother Jones نقلاً عن AP |
-| 34 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
+| 27 | UPI 1980 |
+| 28 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Damn Interesting |
+| 29 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Wikipedia |
+| 30 | KLFY (كلام الشاهد Michael Richard) |
+| 31 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
+| 32 | Wikipedia، التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
+| 33 | Wikipedia، Damn Interesting، التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
+| 34 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، Mother Jones نقلاً عن AP |
 | 35 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
 | 36 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
 | 37 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
 | 38 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
-| 39 | UPI 1980، UPI 1983 |
-| 40 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، UPI 1980 |
-| 41 | Shreveport Times عن Yahoo/AOL، Wikipedia |
-| 42 | neworleansmom / Democratic Underground، 64 Parishes |
-| 43 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
-| 45 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
+| 39 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
+| 40 | UPI 1980، UPI 1983 |
+| 41 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)، UPI 1980 |
+| 42 | Shreveport Times عن Yahoo/AOL، Wikipedia |
+| 43 | neworleansmom / Democratic Underground، 64 Parishes |
+| 44 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
+| 46 | التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com) |
 
 ### الروابط
 
@@ -405,7 +518,7 @@
 - **عدد الناس تحت:** 51 حسب التفصيل في التقرير (48 + 3). مصادر ثانية تقول 50 أو 52 أو 55.
 - **عمق البحيرة:** «أقل من 11 قدم» من التقرير. UPI قال 3 أقدام، وغيرهم 10.
 - **ارتفاع الشلال:** بين 150 و164 قدم، فقلت «حوالي 150».
-- **الدوامة:** الشهود وصفوا موية تلف، والتقرير يقول ما صارت دوامة كاملة. حطيناها في القصة كجزء من الغموض (السطر 40).
+- **الدوامة:** الشهود وصفوا موية تلف، والتقرير يقول ما صارت دوامة كاملة. حطيناها في القصة كجزء من الغموض (السطر 41).
 - **المساحة:** 65 فدان في التقرير، و70 في مصدر ثاني.
 - **القاطرة:** مصدر يقول انبلعت، والتقرير يقول سحبت المراكب بعيد. ما ذكرنا إنها انبلعت.
 - **برج الحفر:** طاح الساعة 7:25 قبل ما تفضى البحيرة. فلقطة الدوامة لازم يكون فيها المنصة الثانية، مو البرج الأول.

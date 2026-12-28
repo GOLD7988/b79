@@ -1,5 +1,19 @@
 # Narration of episode 3. Writes SCRIPT.md. Each line: (voice direction for the TTS, mood in Arabic, English text, Arabic meaning, picture, sources)
 S = {"M": "التقرير الفيدرالي MSHA 1981 (عن ملخص formalinvestigation.com)", "D": "Damn Interesting", "U": "UPI 1980", "U3": "UPI 1983", "W": "Wikipedia", "J": "Mother Jones نقلاً عن AP", "Y": "Shreveport Times عن Yahoo/AOL", "P": "64 Parishes", "K": "KLFY (كلام الشاهد Michael Richard)", "T": "neworleansmom / Democratic Underground"}
+WHO = {"visitor": ("الزائرة", "Sarah", "EXAVITQu4vr4xnSDxMaL"), "oldminer": ("العامل الكبير", "Bill", "pqHfZKP75CvOlQylNhV4"), "driller": ("الحفّار", "Callum", "N2lVS1w4EtoT3dr4eOWO"), "hand": ("عامل شاب", "Liam", "TX3LPaxmHKxFdv7VOQHJ"), "foreman": ("المشرف", "Adam", "pNInz6obpgDQGcFmaJgB"), "youngminer": ("عامل المنجم الشاب", "Chris", "iP95p4xoKVk53GoZ742B"), "cageman": ("مشغل القفص", "Harry", "SOYHLrjzK2X1ezoPC6cr"), "fisherman": ("الصياد", "Roger", "CwhRBWXzGAHq8TQ4Fs17"), "captain": ("قبطان القاطرة", "Brian", "nPczCjzI2devNBz1zQrb"), "deckhand": ("بحّار", "Will", "bIHbv24MWmeRgasZH58o"), "inv1": ("محقق", "Eric", "cjVigY5qzO86Huf0OWal"), "inv2": ("محقق ثاني", "Adam", "pNInz6obpgDQGcFmaJgB")}
+class D:
+    """a break in the narration: people in the scene talk"""
+    def __init__(s, pic, *lines): s.pic, s.lines = pic, lines
+def flat():
+    """everything spoken, in order: (id, who or None, tag, english)"""
+    n = d = 0; o = []
+    for _, L in C:
+        for l in L:
+            if isinstance(l, D):
+                d += 1
+                for i, (w, tag, en, ar) in enumerate(l.lines): o.append((f"d{d}{'abcdef'[i]}", w, tag, en))
+            else: n += 1; o.append((f"n{n:02d}", None, l[0], l[2]))
+    return o
 C = [
 ("البداية", [
  ("[quiet, tense]", "هادي ومشدود", "November twentieth, 1980. Louisiana. On a lake less than eleven feet deep, two men are watching a drilling rig fall over.", "20 نوفمبر 1980، لويزيانا. على بحيرة عمقها أقل من 11 قدم، رجالين يشوفون برج حفر وهو يطيح.", "فجر. بحيرة ساكنة مثل المراية. البرج يميل ببطء، ورجالين واقفين بظهورهم لنا.", "M"),
@@ -12,13 +26,18 @@ C = [
  ("[measured, descending]", "بطيء، ينزل مع الكاميرا", "Under the water, mud. Under the mud, sand and clay. And under the clay, something enormous. A mountain of salt, rising from miles below.", "تحت الموية طين، وتحته رمل وصلصال، وتحتهم شي ضخم: جبل ملح طالع من عمق أميال.", "نفس اللقطة: ننزل بجنب عمود الحفر، الطبقات تمر، ثم الملح الأبيض يملا الشاشة.", "P W"),
  ("[with quiet awe]", "رهبة هادية", "For sixty years, men had been hollowing it out. Thirteen hundred feet beneath the lake, there were great white rooms, held up by nothing but pillars of salt.", "ستين سنة والرجال يحفرون فيه. على عمق 1300 قدم تحت البحيرة، غرف بيضاء ضخمة ما يشيلها إلا أعمدة ملح.", "نفس اللقطة: نخترق السقف وندخل القاعة البيضاء. لمبات ممتدة للبعيد.", "M W D"),
  ("[steady, human]", "إنساني وثابت", "And that morning, a little before seven, fifty-one people rode down into them. Forty-eight miners, and three visitors from a university. It was dry. It was quiet. It was an ordinary Thursday.", "وذاك الصباح، قبل السابعة بشوي، نزل لها 51 شخص: 48 عامل و3 زوار من جامعة. جاف، هادي، خميس عادي.", "نهاية اللقطة: العمال يمشون لشغلهم. الكاميرا توقف على وجه واحد منهم.", "M"),
+ D('داخل القاعة البيضاء. الزائرة ترفع راسها للسقف، والعامل الكبير يناظر فوق معها. أول حوار، وتحته سطر صغير: Dialogue dramatized', ('visitor', '[curious] [softly]', "What's right above us?", 'وش اللي فوقنا بالضبط؟'), ('oldminer', '[calm]', 'Thirteen hundred feet of salt and clay.', 'ألف وثلاثمية قدم من الملح والطين.'), ('visitor', '[quietly]', 'And above that?', 'وفوقه؟'), ('oldminer', '[quietly] [slowly]', 'The lake.', 'البحيرة.')),
 ]),
 ("الحفر يعلق", [
  ("[matter-of-fact, uneasy]", "عادي بس فيه قلق", "Above their heads, on the lake, Texaco was drilling for oil. And something was already wrong.", "فوق روسهم، على البحيرة، تكساكو تحفر تدور نفط. وكان فيه شي غلط من قبل.", "نطلع للسطح. البرج منور في الظلام قبل الفجر.", "M U"),
  ("[tightening]", "التوتر يزيد", "At four forty in the morning, the drill had stopped. The pipe was stuck, more than twelve hundred feet down. The crew pumped heavy mud into the hole, and waited for it to come free.", "الساعة 4:40 الفجر وقف الحفر. الأنبوب علق على عمق أكثر من 1200 قدم. ضخوا طين ثقيل في الحفرة وانتظروا يفك.", "الأنبوب يرتج ويوقف. الطاقم حول أرضية الحفر، وجوه متعرقة تحت اللمبات.", "M"),
+ D('أرضية الحفر قبل الفجر. الحفّار على الذراع، والشاب ماسك الأنبوب بيدينه.', ('driller', '[tense]', 'Anything?', 'فيه شي؟'), ('hand', '[strained]', "Nothing. She won't turn.", 'ولا شي. ما يلف.'), ('driller', '[low, firm]', 'Give her more.', 'زيدوه.')),
  ("[slowly, disturbed]", "منزعج، بطيء", "It did not. Instead, the gauge began to climb. The pipe weighed seventy-eight thousand pounds. The needle went past that, and kept going. As if something, down there, was pulling back.", "ما فك. وبدل كذا بدا العداد يطلع. وزن الأنبوب 78 ألف رطل، والإبرة عدته وكملت. كأن شي تحت يسحب.", "عداد من قريب جداً، الإبرة تعدي العلامة الحمراء. عيون الحفّار تتوسع.", "M"),
  ("[hushed]", "همس", "Then came the sounds. Popping, from somewhere below. And the rig began to lean.", "ثم جت الأصوات. طقطقة من مكان تحت. وبدا البرج يميل.", "كوب قهوة ينزلق على الطاولة لحاله. صمت، ثم طقة.", "M"),
- ("[firm, urgent]", "حازم ومستعجل", "They tried to have it leveled. The lean grew worse. So the foreman gave the order. Everyone off. They cut the barges loose, and a tugboat dragged them clear.", "حاولوا يعدلونه، والميلان زاد. فأمر المشرف: الكل ينزل. قطعوا حبال المراكب، وسحبتهم القاطرة بعيد.", "رجال يركضون على المنصة المايلة. فاس يقطع حبل. القاطرة تسحب.", "M"),
+ D('وجوه الاثنين من قريب، والمنصة مايلة وراهم. طقة من تحت توقف كلامهم.', ('hand', '[whispers] [nervous]', 'You hear that?', 'تسمع؟'), ('driller', '[low, uneasy]', "That's not the rig.", 'هذا مو البرج.'), ('hand', '[scared]', 'Then what is it?', 'أجل وش هو؟')),
+ ("[firm, urgent]", "حازم ومستعجل", "They tried to have it leveled. The lean grew worse. So the foreman gave the order.", "حاولوا يعدلونه، والميلان زاد. فعطى المشرف الأمر.", "المنصة تميل أكثر. المشرف يلتفت لطاقمه.", "M"),
+ D('المشرف يصرخ بوجهه للكاميرا، والرجال يركضون وراه على الأرضية المايلة.', ('foreman', '[shouting]', 'Everybody off! Leave it! Leave it, go!', 'الكل ينزل! خلوه! خلوه وامشوا!')),
+ ("[urgent, then calmer]", "مستعجل ثم يهدا", "They cut the barges loose, and a tugboat dragged them clear.", "قطعوا حبال المراكب، وسحبتها القاطرة بعيد.", "فاس يقطع حبل. القاطرة تسحب والبرج مايل وراها.", "M"),
  ("[flat, stunned]", "مصدوم وبارد", "At seven twenty-five, the derrick went over. The men who saw it knew exactly how deep that water was. And they watched the whole platform disappear.", "الساعة 7:25 طاح البرج. اللي شافوه يعرفون عمق الموية بالضبط. وشافوا المنصة كاملة تختفي.", "نرجع لمشهد البداية من جهة الرجالين: وجوههم هالمرة.", "M"),
  ("[low, chilling]", "يخوف، منخفض", "Thirteen hundred feet below them, the shift had just begun.", "وتحتهم بـ1300 قدم، الدوام توه بادي.", "الكاميرا تنزل بسرعة من الفقاعات للمنجم. لمبة ترمش مرة وحدة.", "M"),
 ]),
@@ -27,15 +46,18 @@ C = [
  ("[disbelief turning to fear]", "من الاستغراب للخوف", "Fuel drums were coming toward him, knocking against each other. They were moving, because the floor was moving. A river of brown water, in a place that must never be wet.", "براميل وقود جاية لمه وتضرب في بعض. تتحرك لأن الأرض تتحرك: نهر موية بنية، في مكان ممنوع يتبلل.", "البراميل تطلع من الظلام طافية. الموية توصل جزمته. وجهه.", "M D"),
  ("[grave]", "ثقيل", "Because salt does not hold water back. It dissolves.", "لأن الملح ما يوقف الموية. الملح يذوب.", "قاعدة عمود ملح ضخم تذوب ببطء من تحت.", "M D"),
  ("[clipped, tense]", "جمل قصيرة، توتر", "He and eight others waited at the station for the cage to come down. The water was already around their ankles.", "هو وثمانية غيره انتظروا القفص ينزل لهم في المحطة، والموية واصلة لكعوبهم من قبل.", "رجال متزاحمين قدام باب القفص، والموية تطلع حول جزمهم. كلهم يناظرون فوق.", "M D"),
+ D('عند باب القفص. الشاب يناظر الموية، والعامل الكبير يناظر السقف. نفس سؤال الزائرة، والجواب هالمرة مخيف.', ('youngminer', '[scared]', "Where's it coming from?", 'من وين جاية؟'), ('oldminer', '[grave]', 'Up.', 'من فوق.'), ('youngminer', '[nervous]', "What's up there?", 'وش اللي فوق؟'), ('oldminer', '[quietly] [slowly]', "You know what's up there.", 'أنت تدري وش اللي فوق.')),
  ("[controlled, rhythmic]", "إيقاع مضبوط، وقفات", "In that mine, the alarm was light. The lights went out. And came back. Out. And back. Out. And back. Three times. It meant only one thing. Leave.", "في ذاك المنجم الإنذار كان النور. انطفت الأنوار ورجعت. انطفت ورجعت. انطفت ورجعت. ثلاث مرات، ومعناها شي واحد: اطلعوا.", "لقطة مميزة: الشاشة تظلم كاملة 3 مرات مع الكلام. كل مرة ترجع والموية أعلى.", "D"),
  ("[urgent, pushing forward]", "مستعجل", "The deepest crew was at fifteen hundred feet. They headed for the elevator. But the water had reached that station first. So they kept climbing, to the thousand-foot level, and waited their turn.", "أعمق طاقم كان على 1500 قدم. راحوا للمصعد، بس الموية سبقتهم للمحطة. فكملوا طلوع لمستوى 1000 قدم وانتظروا دورهم.", "رجال يطلعون منحدر ملح بسياراتهم. طابور قدام قفص حديد صغير.", "M D"),
+ D('القفص الصغير وقدامه الطابور. الشاب يعد الرجال بعيونه.', ('youngminer', '[breathless]', 'How many can it take?', 'كم يشيل؟'), ('cageman', '[firm]', 'Not all of you.', 'مو كلكم.'), ('youngminer', '[nervous]', 'And the rest?', 'والباقي؟'), ('cageman', '[low]', 'Next trip.', 'الرحلة الجاية.'), ('youngminer', '[quietly] [scared]', 'Will there be one?', 'بيكون فيه رحلة جاية؟')),
  ("[admiring, restrained]", "إعجاب مكتوم", "And four men had not seen the signal. They were working beyond the lights. So the maintenance foreman, Randy La Salle, took a truck, and drove into the flooding mine to find them.", "وأربعة ما شافوا الإشارة، كانوا يشتغلون بعيد عن الأنوار. فأخذ مشرف الصيانة راندي لاسال سيارة ودخل المنجم الغرقان يدورهم.", "سيارة وحدة تمشي عكس الناس. أنوارها تنعكس على الموية. أربع ظلال بعيدة.", "M D"),
  ("[holding breath, then relief]", "كاتم نفسه ثم يرتاح", "Between eight forty and nine o'clock, the cage went up four times. Fifty-one people had gone down that morning. And fifty-one came out.", "بين 8:40 و9:00 طلع القفص أربع مرات. نزل ذاك الصباح 51 شخص، وطلع 51.", "القفص يطلع للنور. وجوه عليها ملح وطين تشوف السما.", "M"),
 ]),
 ("البحيرة تنسحب", [
  ("[dark, building]", "مظلم ويتصاعد", "But the hole was growing. Every minute the lake poured through the salt, the salt gave way, and more of the lake could follow.", "لكن الحفرة تكبر. كل دقيقة تنصب البحيرة على الملح، يذوب الملح، ويقدر ينزل منها أكثر.", "المقطع من الجنب: الحفرة تتوسع من شعرة إلى بلعوم.", "M D"),
  ("[tense]", "متوتر", "Two fishermen were still out there. Leonce Viator, and his nephew. They reached the shore, tied the boat to a tree, and ran. When they looked back, the tree was going into the water.", "كان فيه صيادين على البحيرة، ليونس فياتور وولد أخوه. وصلوا للشط، ربطوا القارب بشجرة وركضوا. لما التفتوا، الشجرة نفسها كانت رايحة للموية.", "قارب صغير يجدف عكس التيار. الحبل ينشد على الشجرة. الجذور تنقلع.", "U"),
- ("[quoting, shaken]", "ينقل كلامه، مهزوز", "\"I thought,\" he said later, \"it was the world coming to an end.\"", "قال بعدين: «حسبتها نهاية العالم».", "وجهه من قريب، والضباب والهدير وراه.", "U"),
+ ("[quietly]", "هادي", "Later, Viator told a reporter what went through his mind.", "بعدين قال فياتور لصحفي وش جا في باله.", "وجهه من قريب، والضباب والهدير وراه.", "U"),
+ D('وجه الصياد من قريب، والضباب والهدير وراه. مكتوب: Leonce Viator, to UPI, 1980. Voiced by an actor. (كلامه الموثق حرفياً)', ('fisherman', '[shaken] [slowly]', 'I thought it was the world coming to an end.', 'حسبتها نهاية العالم.')),
  ("[relentless, heavy]", "ثقيل وما يوقف", "The lake turned, in a circle a quarter of a mile wide. It took eleven barges. It took a second drilling platform. It took trucks, and trees, and sixty-five acres of the island itself.", "البحيرة لفت، في دايرة عرضها ربع ميل. أخذت 11 مركب، ومنصة حفر ثانية، وشاحنات وأشجار، و65 فدان من الجزيرة نفسها.", "لقطة مميزة: العين السوداء من فوق. كل كلمة ينزل معها شي.", "M D"),
  ("[hollow]", "فاضي، بارد", "And in about three hours, Lake Peigneur was gone.", "وخلال ثلاث ساعات تقريباً، اختفت بحيرة بينيور.", "صمت كامل. قاع طين فاضي لآخر الأفق، وسمك وقوارب مرمية.", "M W"),
  ("[quiet, unreal]", "هادي، كأنه حلم", "Where the water had been, there was only mud. Some men were left stranded out there, standing on the bottom of a lake that no longer existed.", "مكان الموية صار طين. وفيه رجال علقوا هناك، واقفين على قاع بحيرة ما عادت موجودة.", "رجال صغار وسط طين ما له نهاية، وضباب، وقاطرة مايلة على جنبها.", "K"),
@@ -43,12 +65,14 @@ C = [
 ]),
 ("القناة تمشي بالعكس", [
  ("[wondering]", "متعجب", "There was a canal, that carried the lake's water out, toward the Gulf of Mexico. That day, it slowed. It stopped. And then, it turned around.", "كان فيه قناة تاخذ موية البحيرة لبرا، باتجاه خليج المكسيك. ذاك اليوم بطّت، وقفت، ثم لفت ومشت بالعكس.", "لقطة مميزة: ورقة شجر طافية تمشي، توقف، ثم ترجع من وين جت.", "W M"),
+ D('غرفة قيادة قاطرة في القناة. الضفة تمشي في الاتجاه الغلط.', ('captain', '[firm]', 'Give me full ahead.', 'عطني أقصى سرعة قدام.'), ('deckhand', '[nervous]', 'That is full ahead.', 'هذي أقصى سرعة قدام.'), ('captain', '[low, uneasy]', 'Then why are we going backwards?', 'أجل ليه نمشي ورا؟')),
  ("[awed]", "رهبة", "The sea came inland. It fell into the empty lake as a waterfall, about a hundred and fifty feet high, and it kept falling, for two days.", "البحر دخل اليابسة، وانصب في البحيرة الفاضية كشلال ارتفاعه حوالي 150 قدم، وظل ينصب يومين.", "الشلال من تحت، وإنسان صغير جداً على الحافة. الليل والنهار يتبدلون.", "W D M"),
  ("[quiet, eerie]", "هادي وغريب", "And when the lake was full again, the barges came back. One after another, they rose out of the deep. Nine of the eleven. The other two were never found.", "ولما امتلت البحيرة، رجعت المراكب. واحد ورا الثاني طلعوا من العمق. تسعة من 11. والاثنين الباقين ما لقوهم أبداً.", "سطح أسود ساكن. مركب ينفجر من تحت لفوق. ثم صمت، وننتظر الباقي.", "M J"),
 ]),
 ("مين السبب؟", [
  ("[direct]", "مباشر", "Most people will tell you what caused this. The drill hit the mine. But the investigators could not say that.", "أغلب الناس بيقولون لك السبب: الحفار ضرب المنجم. لكن المحققين ما قدروا يقولونها.", "غرفة مظلمة، ملف على طاولة، خريطة منجم وعليها دبوس.", "M"),
- ("[dry, bleak]", "جاف وكئيب", "The drilling records were at the bottom of the crater. So was the rig. And the mine was full of water. There was nothing left to examine.", "سجلات الحفر في قاع الحفرة، والمنصة معها، والمنجم مليان موية. ما بقى شي ينفحص.", "أوراق تذوب في موية بنية. القاعة البيضاء غرقانة في الظلام.", "M"),
+ D('غرفة التحقيق. محققين اثنين فوق خريطة، ولمبة وحدة. كل جواب نشوف مكانه تحت الموية.', ('inv1', '[calm]', 'Where are the drilling records?', 'وين سجلات الحفر؟'), ('inv2', '[flat]', 'In the crater.', 'في الحفرة.'), ('inv1', '[calm]', 'The rig?', 'والبرج؟'), ('inv2', '[flat]', 'In the crater.', 'في الحفرة.'), ('inv1', '[quietly]', 'And the mine?', 'والمنجم؟'), ('inv2', '[quietly] [slowly]', 'Under the lake.', 'تحت البحيرة.')),
+ ("[dry, bleak]", "جاف وكئيب", "There was almost nothing left to examine.", "تقريباً ما بقى شي ينفحص.", "أوراق تذوب في موية بنية. القاعة البيضاء غرقانة في الظلام.", "M"),
  ("[precise, unsettling]", "دقيق ومقلق", "Their report gives three possibilities. The drill. The mine itself, where, ten months earlier, a zone of slow movement had been marked, right above the place the water first appeared. Or both.", "تقريرهم يعطي ثلاث احتمالات: الحفار. أو المنجم نفسه، اللي قبلها بعشرة شهور انرسمت فيه منطقة تتحرك ببطء، فوق المكان اللي طلعت منه الموية. أو الاثنين.", "الخريطة: دائرة حمراء من يناير، وفوقها بالضبط نقطة الموية.", "M"),
  ("[laying out evidence]", "يعرض الأدلة", "There was evidence against the drill. When the well was plotted on the mine's own map, the owners said, the point fell just inside a room that had already been dug out.", "كان فيه دليل ضد الحفار. لما انرسم مكان البير على خريطة المنجم، قال أصحابه إن النقطة طاحت داخل غرفة محفورة بالضبط.", "إصبع ينزل على الخريطة. النقطة داخل المربع الأبيض، على الحافة.", "M"),
  ("[turning, doubtful]", "يقلب الفكرة", "But the report goes further. It says the drill would not even have needed to touch the mine. Being close to it could have been enough. And then, its conclusion. It was not possible to determine the exact cause.", "لكن التقرير يروح أبعد: الحفار ما يحتاج حتى يلمس المنجم، قربه منه ممكن يكفي. وبعدها الخلاصة: ما أمكن تحديد السبب بالضبط.", "صفحة التقرير، الكاميرا تمشي على سطر الخلاصة وتوقف. ختم سنة 1981.", "M"),
@@ -64,20 +88,24 @@ C = [
 ]),
 ]
 if __name__ == "__main__":
-    W = sum(len(l[2].split()) for _, L in C for l in L); K = sum(len(l[2]) for _, L in C for l in L); T = sum(len(l[0]) + 1 for _, L in C for l in L); N = sum(len(L) for _, L in C)
-    o = [f"# سكربت الفيديو 3: البحيرة اللي انبلعت\n\n**الحالة:** نسخة 1، معتمدة. {N} سطر، {W} كلمة، {K:,} حرف (مع توجيهات المشاعر {K+T:,}). المدة المتوقعة حوالي {K/716:.0f} دقايق. الصوت: Declan Sage. الملف يتولد من `script.py`.\n\n**القاعدة:** جدي وغامض، بدون ضحك. الكلام المنسوب لشخص حقيقي موثق حرفياً، وما فيه إلا اقتباس واحد (الصياد).\n"]
-    k = 0; t = 0
+    F = flat(); K = sum(len(x[3]) for x in F); W = sum(len(x[3].split()) for x in F); N = sum(1 for x in F if not x[1]); ND = sum(isinstance(l, D) for _, L in C for l in L)
+    o = [f"# سكربت الفيديو 3: البحيرة اللي انبلعت\n\n**الحالة:** معتمد، ومضاف له {ND} حوارات. {N} سطر للمعلق و{len(F)-N} جملة للشخصيات، {W} كلمة. صوت المعلق: Declan Sage. الملف يتولد من `script.py`.\n\n**القاعدة:** جدي وغامض، بدون ضحك. حوارات الشخصيات اللي بدون أسماء تمثيل، ومكتوب على الشاشة Dialogue dramatized. الشخص الحقيقي ما ينقال على لسانه إلا كلامه الموثق (الصياد).\n"]
+    k = d = 0
     for name, L in C:
-        o.append(f"\n## {int(t//60)}:{int(t%60):02d} {name}\n")
-        for tag, mood, en, ar, pic, src in L:
-            k += 1; t += len(en) / 716 * 60
+        o.append(f"\n## {name}\n")
+        for l in L:
+            if isinstance(l, D):
+                d += 1; o.append(f"### 🎭 حوار {d}\n"); o += [f"- **{WHO[w][0]}:** {en}  \n  {ar}" for w, tag, en, ar in l.lines]; o.append(f"\n**الشاشة:** {l.pic}\n"); continue
+            tag, mood, en, ar, pic, src = l; k += 1
             o.append(f"**{k}.** {en}\n\n> {ar}\n\n**الإحساس:** {mood}  \n**الشاشة:** {pic}\n")
     o.append("\n## المصادر\n\nما قدرت أفتح نسخة التقرير الأصلية (موقعها معطل، والنسخة الثانية تمنع القراءة الآلية). الأرقام من ملخصات تنقل عنه، ومن أخبار 1980 و1983.\n\n| السطر | المصدر |\n|---|---|")
     k = 0
     for _, L in C:
         for l in L:
+            if isinstance(l, D): continue
             k += 1
             if l[5]: o.append(f"| {k} | {'، '.join(S[x] for x in l[5].split())} |")
+    v = next(int(x[0][1:]) for x in F if "vortex" in x[3])
     o.append("""
 ### الروابط
 
@@ -95,4 +123,4 @@ if __name__ == "__main__":
 - **القاطرة:** مصدر يقول انبلعت، والتقرير يقول سحبت المراكب بعيد. ما ذكرنا إنها انبلعت.
 - **برج الحفر:** طاح الساعة 7:25 قبل ما تفضى البحيرة. فلقطة الدوامة لازم يكون فيها المنصة الثانية، مو البرج الأول.
 """)
-    k = [l[2] for _, L in C for l in L]; v = next(i for i, x in enumerate(k) if "vortex" in x) + 1; open("SCRIPT.md", "w").write("\n".join(o).replace("@V", str(v))); print(N, "lines", W, "words", K, "chars", K + T, "with tags", round(K / 716, 2), "min", "est credits", (K + T) / 2)
+    open("SCRIPT.md", "w").write("\n".join(o).replace("@V", str(v))); print(N, "narration", len(F) - N, "dialogue", W, "words", K, "chars; dialogue chars", sum(len(x[3]) + len(x[2]) + 1 for x in F if x[1]))
