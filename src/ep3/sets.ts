@@ -106,7 +106,7 @@ export const mine = () => {
 
 // ---------------- the eye ----------------
 export const eye = () => {
-  const R = new THREE.Group(), a = adder(R), w = whirl(1100); R.add(w);
+  const R = new THREE.Group(), a = adder(R), w = whirl(1100); R.add(w); { const h = new THREE.Mesh(new THREE.CircleGeometry(4, 32), flat("#03060c")); h.rotation.x = -Math.PI / 2; h.position.y = dip(1.2) - 0.4; h.layers.set(NOINK); R.add(h); }
   /** put something on the surface: r from the eye, q around it, following the slope and the spin */
   const float = (o: THREE.Object3D, r: number, q: number, sink = 0, roll = 0, yaw = 0, s = 1) => { const G = new THREE.Group(), I = new THREE.Group(); G.position.set(Math.cos(q) * r, dip(r) + sink, Math.sin(q) * r); G.rotation.order = "YXZ"; G.rotation.y = -q - Math.PI / 2; I.rotation.order = "XYZ"; I.rotation.x = -slope(r) + roll; o.rotation.y = yaw; o.scale.setScalar(s); I.add(o); G.add(I); R.add(G); G.userData = { r, q, sink, I, roll }; return G; };
   const B = [float(barge("#8a4a3e", 1), 80, 3.75, 0.2, 0.04, 0.16), float(barge("#56606e", 2, 40), 96, 0.35, 0.4, 0, -0.12), float(barge("#77523c", 3), 132, 2.35, 0.6, 0, 0.1), float(barge("#8a4a3e", 4, 42), 150, 5.55, 0.6, 0, 0.2), float(barge("#5b6a5a", 5, 40), 40, 2.5, -1.4, 0.14, 0.34), float(barge("#7a5a48", 6, 40), 176, 1.25, 0.6, 0.02, 0.1)];

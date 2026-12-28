@@ -24,6 +24,7 @@ export const LOOKS: Record<string, ALook> = {
   nephew: L({ skin: "#e3a982", hair: "#4a3328", hat: "#c9503f", hatKind: "cap", shirt: "#5b7bb8", shirtSh: "#35407a", outfit: "tee", pants: "#4a4a55", seed: 45 }),
   captain: L({ skin: "#e3a982", hair: "#d5d3dc", beard: "#d5d3dc", hat: "#263056", hatKind: "cap", shirt: "#39456a", shirtSh: "#20284a", outfit: "coat", under: "#e9e3d6", pants: "#2f3442", fat: 1.1, seed: 47 }),
   deckhand: L({ skin: "#c98f63", hair: "#2a2026", hat: "#dfa63d", hatKind: "beanie", shirt: "#dfa63d", shirtSh: "#8c5a35", outfit: "hivis", pants: "#3f4a63", seed: 23 }),
+  reporter: L({ skin: "#f0c4a0", hair: "#4a3328", shirt: "#e9e3d6", shirtSh: "#a39a94", outfit: "coat", under: "#7aa7b8", glasses: true, pants: "#4a4a55", seed: 45 }),
   // the investigators and the two companies
   inv1: L({ skin: "#f0c4a0", hair: "#5a3b2a", shirt: "#6d7f8c", shirtSh: "#3d4a5e", outfit: "coat", under: "#f3eddc", glasses: true, pants: "#3a3f55", seed: 23 }),
   inv2: L({ skin: "#8a5a3f", hair: "#2a2430", shirt: "#e9e3d6", shirtSh: "#a39a94", outfit: "sweater", accent: "#a8543f", under: "#c9d3dc", pants: "#4a4238", seed: 61 }),
