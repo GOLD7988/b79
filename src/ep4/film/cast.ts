@@ -42,4 +42,6 @@ Object.assign(A, {
   geo: man({ hatKind: "cap", hat: "#c9a35a", outfit: "plain", shirt: "#8a9a6a", shirtSh: "#4f5a44", accent: "#e9e3d6", pants: "#7a684e", glasses: true, hair: "#8d8a92", seed: 107 }),
   sci: man({ outfit: "coat", shirt: "#e9ecf0", shirtSh: "#98a2b8", under: "#5f8a9a", hair: "#33262c", glasses: true, seed: 109 }),
 } satisfies Record<string, Look>);
+/** the same man in the last light above the trees: shoes and trousers a little lighter so the drawing reads */
+A.jumperLit = { ...A.jumper, pants: "#484872", shoe: "#5c4240" };
 export { LOOKS };
