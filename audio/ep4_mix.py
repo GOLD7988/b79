@@ -26,7 +26,7 @@ def bedgen(kind, D=24.):
     r = rng(sum(ord(c) * (i + 5) for i, c in enumerate(kind))); n = ns(D); t = tt(D); w = lambda s=1.: colored(n, r, s); two = lambda f: np.stack([f(), f()]); sl = lambda q, a=.5: 1 + a * smooth_noise(n, r, q); hum = lambda *q: sum(a * np.sin(TAU * f * t + i) for i, (f, a) in enumerate(q))
     drops = lambda rate, g: two(lambda: crackle(D, rate, 1800, 8000, int(r.integers(1e6)))) * g
     if kind == "cabin": y = two(lambda: lp(w(1.5), 260) * .8 + bp(w(), 300, 1700) * .28 * sl(.3, .15)) + hum((117, .10), (234, .05), (351, .02))
-    elif kind == "cockpit": y = two(lambda: lp(w(1.3), 320) * .6 + bp(w(), 400, 2600) * .34 * sl(.4, .12)) + hum((117, .08), (400, .035), (800, .012))
+    elif kind == "cockpit": y = two(lambda: lp(w(1.3), 320) * .6 + bp(w(), 400, 2600) * .34 * sl(.4, .12)) + hum((117, .08), (234, .03), (400, .008))
     elif kind == "gale": y = two(lambda: bp(w(), 70, 700) * .9 * sl(.7, .5) + bp(w(), 700, 4200) * .30 * sl(1.1, .6)) + reson(w(), 430, 16) * .5 * np.maximum(0, smooth_noise(n, r, .5))
     elif kind == "fall": y = two(lambda: bp(w(), 90, 900) * .9 * sl(1.6, .4) + bp(w(), 900, 6000) * .30 * sl(2.2, .5)) * (1 + .18 * np.sin(TAU * 10.5 * t) * (.5 + .5 * smooth_noise(n, r, .8)))
     elif kind == "storm": y = two(lambda: bp(w(), 90, 800) * .7 * sl(.4, .6) + bp(w(.4), 2200, 9000) * .22 * sl(.8, .3)) + two(lambda: lp(w(1.6), 130)) * .7 * sl(.2, .7) + drops(30, .3)
@@ -45,7 +45,7 @@ def bedgen(kind, D=24.):
             for j in range(int(r.integers(2, 4))): c = np.sin(phase(f * (1 + .12 * np.linspace(0, 1, ns(.11)) * r.uniform(-1, 1)))) * np.sin(np.pi * np.linspace(0, 1, ns(.11))) ** 2; place(y, pan(c, r.uniform(-.8, .8)), a + j * .19, .16)
     elif kind == "deepwoods": y = two(lambda: bp(w(), 160, 1000) * .5 * sl(.2, .8)) + reson(w(), 310, 20) * .6 * np.maximum(0, smooth_noise(n, r, .3))
     elif kind == "rainlake": y = two(lambda: bp(w(.7), 900, 6500) * .40 * sl(.4, .15) + lp(w(), 260) * .4) + two(lambda: bubbles(D, 26, 500, 1900, int(r.integers(1e6)))) * .5
-    elif kind == "lab": y = two(lambda: lp(w(), 420) * .5 + bp(w(), 600, 2200) * .06) + hum((60, .08), (120, .13), (240, .05))
+    elif kind == "lab": y = two(lambda: lp(w(), 420) * .5 + bp(w(), 600, 2200) * .06) + hum((60, .06), (120, .06))
     elif kind == "attic":
         y = two(lambda: lp(w(1.6), 170) * .9 + bp(w(), 250, 900) * .12 * sl(.2, .9))
         for a in r.uniform(0, D - 3, 4): place(y, pan(groan(2.2, r.uniform(180, 330), int(a * 10), 22), r.uniform(-.6, .6)), a, .35)
@@ -75,7 +75,7 @@ seq(325.4, [(0, 64), (1.65, 60), (3.3, 62), (4.95, 58), (6.6, 57)], .38); mot(34
 mot(405.4, .85, .5, 12); seq(411.6, [(0, 72), (1.9, 69), (3.8, 67), (5.7, 64)], .40, 6); seq(421.7, [(0, 62), (1.6, 58), (3.25, 57), (4.9, 55), (6.5, 50)], .46, 6); seq(445.6, [(0, 64), (1.4, 60), (2.8, 62), (4.2, 58), (5.6, 58), (8.4, 57)], .34); seq(464, [(0, 69), (3.05, 67), (6.1, 65), (9.1, 64)], .36); seq(484.8, [(0, 76), (1.6, 72), (3.2, 69), (6.4, 77), (8, 74), (9.6, 73)], .38, 6)
 seq(508.4, [(0, 58), (3.45, 57), (6.9, 51), (10.3, 50)], .38, 7); seq(522.6, [(0, 64), (1.7, 60), (3.35, 62), (5, 58), (6.7, 58)], .36); seq(541.4, [(0, 70), (1.9, 67), (3.85, 65), (5.7, 62)], .42, 6); mot(549.4, .95, .5, 12); mot(561.6, .75, .66)
 CEL = [(-1, 8.6, 38), (20.8, 4.4, 34), (25.4, 3.4, 38), (72.4, 9.4, 38), (111, 7.6, 39), (131, 5.8, 38), (151.2, 4.4, 39), (170, 6.4, 43), (189.4, 7.8, 44), (210.4, 8, 38), (226, 7.6, 38), (246, 6.4, 34), (254, 11, 38), (300.8, 10, 38), (317, 7, 44), (330.6, 5, 43), (345, 5.4, 50), (350.4, 5, 46), (368, 8, 38), (378, 8.6, 38), (398, 6.4, 43), (421.6, 8, 38), (434.2, 4, 45), (446, 9, 38), (457, 5.8, 43), (464.6, 5.6, 38), (470.4, 5.2, 34), (498, 8.6, 38), (510, 5.4, 43), (516.6, 5, 39), (526, 5.8, 34), (533.2, 6.4, 38), (542, 6.4, 43), (549.6, 7, 38), (557, 4.2, 43), (561.6, 6.2, 38)]
-PULSE = [(-1., 7.4, .8, .5, .9), (70.9, 81.8, 1., .4, .6), (99.8, 109.6, .8, .35, .5), (111, 118.6, 1., .35, .5), (189.6, 196.2, .9, .35, .55), (198.6, 209.2, .75, .35, .5), (225.8, 233.8, .6, .5, .75), (253.8, 265.4, .9, .4, .7), (266.4, 270.8, .7, .45, .7), (291.6, 299.8, .8, .4, .6), (301, 310, 1.2, .35, .5), (344.6, 355.2, .6, .5, .85), (388, 396.8, .625, .4, .6), (430.8, 438, .8, .35, .5), (445.4, 456, 1.4, .3, .4), (476.6, 483.4, 1.2, .3, .45), (498, 506.4, 1.5, .35, .5), (549.4, 556.4, .95, .4, .7)]
+PULSE = [(-1., 7.4, .8, .4, .62), (70.9, 81.8, 1., .4, .6), (99.8, 109.6, .8, .35, .5), (111, 118.6, 1., .35, .5), (189.6, 196.2, .9, .35, .55), (198.6, 209.2, .75, .35, .5), (225.8, 233.8, .6, .5, .75), (253.8, 265.4, .9, .4, .7), (266.4, 270.8, .7, .45, .7), (291.6, 299.8, .8, .4, .6), (301, 310, 1.2, .35, .5), (344.6, 355.2, .6, .5, .85), (388, 396.8, .625, .4, .6), (430.8, 438, .8, .35, .5), (445.4, 456, 1.4, .3, .4), (476.6, 483.4, 1.2, .3, .45), (498, 506.4, 1.5, .35, .5), (549.4, 556.4, .95, .4, .7)]
 # the walking bass of a thriller of its time: plucked, dry
 BASS = [(30.4, 45.4, .55, [38, 45, 50, 45, 36, 43, 48, 43], .16, .22), (99.8, 110, .4, [38, 38, 45, 38, 41, 38, 45, 39], .16, .24), (129.8, 137, .465, [38, 45, 50, 49, 48, 45, 43, 45], .18, .22), (161, 166.8, .5, [38, 50, 45, 50], .14, .18), (198.6, 209.4, .375, [38, 38, 45, 38, 44, 38, 45, 50], .15, .22), (225.8, 233.6, .3, [38, 45, 50, 45, 39, 45, 50, 45], .2, .3), (356.6, 365.2, .36, [38, 45, 50, 53, 50, 45, 43, 45], .16, .22), (388, 397, .3125, [43, 50, 55, 50, 41, 48, 53, 48], .18, .26), (430.8, 438.2, .4, [38, 45, 39, 45], .16, .22), (484.8, 496.8, .4, [38, 50, 57, 50, 41, 48, 57, 48], .12, .17), (549.4, 556.6, .475, [38, 45, 50, 57], .2, .26)]
 
@@ -119,11 +119,14 @@ if __name__ == "__main__":
     for a, b, ch, st_, v, w in PADS:
         k = 0; t0 = a
         while t0 < b - .3: jobs.append(("pad", (t0, ch[k % len(ch)], min(st_, b - t0), v, w))); t0 += st_; k += 1
-    H = hashlib.md5((repr(jobs) + inspect.getsource(bedgen) + inspect.getsource(pad)).encode()).hexdigest()[:10]; C = f"{B}/ep4pads_{H}.npz"
-    if os.path.exists(C): z = np.load(C, allow_pickle=True); out = [(k, z[f"y{i}"].astype(float)) for i, k in enumerate(z["k"].tolist())]
-    else:
-        with Pool(int(os.environ.get("CPU", 3))) as P: out = P.map(job, jobs, chunksize=1)
-        np.savez(C, k=np.array([k for k, _ in out], object), **{f"y{i}": y.astype(np.float32) for i, (_, y) in enumerate(out)})
+    # every pad and loop is kept on its own, so a change only makes the changed ones again
+    CD = f"{B}/ep4cache"; os.makedirs(CD, exist_ok=True); src = {"bed": inspect.getsource(bedgen), "pad": inspect.getsource(pad)}
+    name = lambda a: f"{CD}/{a[0]}_{hashlib.md5((repr(a) + src[a[0]]).encode()).hexdigest()[:12]}.npy"
+    todo = [a for a in jobs if not os.path.exists(name(a))]
+    if todo:
+        with Pool(int(os.environ.get("CPU", 3))) as P:
+            for a, (_, y) in zip(todo, P.imap(job, todo)): np.save(name(a), y.astype(np.float32))
+    out = [(a[1][0] if a[0] == "pad" else a[1], np.load(name(a)).astype(float)) for a in jobs]
     loops = {}
     for (k, q), (key, y) in zip(jobs, out):
         if k == "pad": M(y, key, .55)
@@ -141,7 +144,7 @@ if __name__ == "__main__":
 
     # ------------------------------------------------------------ chapter hits, risers
     for v, g in ((-1.1, 1.), (25.3, 1.1), (28.0, .3), (W("d1a", "bomb") - .02, 1.), (82.5, .4), (99.6, .4), (110.5, .5), (151.2, .6), (160.5, .5), (177, .4), (W("n20", "never") - .05, .8), (W("n21", "is", 2) if sum(q[0].lower().startswith("is.") for q in L["n21"][3]) else 223.2, .6), (252.1, .7), (253.4, .5), (267.1, .7), (S("d5b"), .5), (317, .4), (342.5, .7), (344.3, .7), (376.2, .4), (385.9, .4), (404.9, .5), (420.75, .7), (W("n41", "coopers"), .6), (434.2, .7), (462.2, .5), (475.2, .4), (481.6, .4), (496.2, .6), (505.6, .7), (516.8, .5), (531.2, .5), (549.8, .7), (561.5, 1.)): F(boom(), v, .42 * g)
-    for a, b, g in ((8.4, 12.2, .6), (23.6, 25.3, .4), (68.6, 70.7, .4), (194.6, 196.0, .35), (264.6, 267.05, .4), (281.2, 284.25, .5), (353.4, 355.9, .4), (418.6, 420.0, .3), (503.6, 505.6, .4), (547.6, 549.7, .4)): F(riser(b - a), a, .30 * g)
+    for a, b, g in ((9.2, 12.2, .28), (23.6, 25.3, .4), (68.6, 70.7, .4), (194.6, 196.0, .35), (264.6, 267.05, .4), (281.2, 284.25, .5), (353.4, 355.9, .4), (418.6, 420.0, .3), (503.6, 505.6, .4), (547.6, 549.7, .4)): F(riser(b - a), a, .30 * g)
     # ------------------------------------------------------------ 1: the jump, the money, the airport, the note
     F(thunder(6, .8, 3), -.95, .55, .3); F(thunder(6, .6, 5), 1.95, .5, -.3); F(step_("metal", 2), -.4, .3); F(step_("metal", 3), .35, .35)
     F(whoosh(2.4, 120, 1500), .5, .8); F(jetpass(6., .12, 70, 1700, 2600, 11), .5, .5, .2); F(flap(7.2, 12, 14), 1.4, .35, .15); F(lp(nz(3, 14), 240) * np.linspace(1, 0, ns(3)) ** 2, 9.4, .4)
@@ -188,12 +191,12 @@ if __name__ == "__main__":
     F(boom(4, 92, 30), kick - .02, 1.1); F(groan(3.4, 64, 145, 12, .15), kick, .9); F(crackle(1.8, 60, 300, 3200, 146) * E(1.8, .01, .5), kick, .5); [F(clang(300 + 90 * k, .5, .3, 147 + k), kick + .12 + k * .11, .10, R.uniform(-.5, .5)) for k in range(6)]; F(groan(2.6, 96, 153, 18), 295.3, .35)
     F(thud(66, .8), W("n29", "door") + .1, .3); x = 307.0; k = 0
     while x < 311.2: F(tick(1., 2100 if k % 2 else 2500), x, .26); x += max(.09, .5 - (x - 307.0) * .1); k += 1
-    d = 4.4; F(clang(170, 2.4, 1, 160), 316.75, .4); F((resbank(nz(d, 161), [(420, 18, 1.), (930, 24, .8), (1730, 30, .6), (2900, 30, .4)]) * 3 + crackle(d, 90, 1200, 7000, 162) * .8) * hump(d, .1, 1.6), 316.7, .5, -.2)
-    F(bp(nz(.9, 163), 500, 4200) * hump(.9, .1, .2), W("n30", "open") - .1, .3); [F(clunk(480 - 30 * k), 321.7 + k * .55, .3, (-.2, .2, -.1, .1, 0)[k]) for k in range(5)]
+    d = 4.4; F(clang(170, 2.4, 1, 160), 316.75, .4); F((resbank(nz(d, 161), [(310, 9, 1.), (640, 11, .8), (1180, 12, .4)]) * 2.4 + crackle(d, 90, 700, 4200, 162) * .7) * hump(d, .1, 1.6), 316.7, .36, -.2)
+    F(bp(nz(.9, 163), 500, 4200) * hump(.9, .1, .2), W("n30", "open") - .1, .3); [F(clunk(330 - 20 * k), 321.7 + k * .55, .22, (-.2, .2, -.1, .1, 0)[k]) for k in range(5)]
     F(paper(.6, 165), W("n31", "note"), .24); F(paper(.3, 166), W("n31", "match"), .2); F(thud(120, .4), W("n31", "tie"), .2); F(snap(900, 7), W("n31", "clip"), .16); F(paper(.9, 167), W("n31", "cut"), .3)
     # ------------------------------------------------------------ 5: the fall; the search
-    F(whoosh(3, 160, 2200), 344.1, .7); F(flap(11, 170, 15), 344.4, .4, .1); F(thunder(6, .5, 171), W("n33", "cloud"), .5, .3); F(whoosh(3.4, 100, 900), 350.2, .5); F(modal(3, [(m2f(50), .4, 1.2), (m2f(57), .2, .9)]), 355.9, .2)
-    [F(step_("leaf", 180 + k), 356.5 + k * .23 + R.uniform(-.05, .05), .16, R.uniform(-.6, .6)) for k in range(10)]; F(splash(2.4, .8, 190), 358.75, .3); F(bubbles(3, 20, 160, 800, 191), 358.9, .3); [F(ping(), v, .20, p) for v, p in ((359.5, -.2), (361.0, .2))]; F(lp(signal.sawtooth(TAU * 47 * tt(3)), 260) * hump(3, .4, .4), 358.8, .14)
+    F(whoosh(3, 160, 2200), 344.1, .7); F(flap(11, 170, 15), 344.4, .24, .1); F(thunder(6, .5, 171), W("n33", "cloud"), .5, .3); F(whoosh(3.4, 100, 900), 350.2, .5); F(modal(3, [(m2f(50), .4, 1.2), (m2f(57), .2, .9)]), 355.9, .2)
+    [F(step_("leaf", 180 + k), 356.5 + k * .23 + R.uniform(-.05, .05), .16, R.uniform(-.6, .6)) for k in range(10)]; F(splash(2.4, .8, 190), 358.75, .3); F(bubbles(3, 20, 160, 800, 191), 358.9, .3); [F(ping(860, 3.4), v, .10, p) for v, p in ((359.5, -.2), (361.0, .2))]; F(lp(signal.sawtooth(TAU * 47 * tt(3)), 260) * hump(3, .4, .4), 358.8, .14)
     F(jetpass(4.4, .3, 60, 2600, 3000, 192), 361.6, 1.1); F(shutter(193), W("n34", "photograph"), .4); F(shutter(194), W("n34", "route") + .1, .35)
     F(bp(nz(1.6, 195), 150, 1400) * hump(1.6, .2, .3) + 0, W("n35", "push"), .5); F(groan(1.6, 150, 196, 26), W("n35", "heavy") - .2, .3); F(whoosh(1.4, 150, 1500), W("n35", "stairs") - .1, .4); k2 = W("n35", "kicks"); F(boom(3.4, 92, 30), k2, 1.); F(groan(2.6, 64, 197, 12, .15), k2, .7); F(whoosh(2.6, 90, 700), 374.3, .3)
     for k, v in enumerate((W("n36", "body"), W("n36", "parachute"), W("n36", "briefcase"))): F(bell(74 - 3 * k, 2.4), v, .10); F(whoosh(.7, 300, 1500), v - .3, .10)
@@ -202,7 +205,7 @@ if __name__ == "__main__":
     [F(step_("leaf", 211 + k), 395.5 + k * .28, .14, R.uniform(-.5, .5)) for k in range(6)]; F(paper(.7, 215), 398.2, .2)
     a, d = 402.0, 2.95; t = tt(d); u = t / d; F(modal(d, [(3150, .5, 1.6), (4870, .3, 1.1), (6420, .15, .7)]) * (.35 + .65 * np.abs(np.sin(phase(5 + 24 * u ** 2.2)))) * (1 - u) ** .5, a, .16)
     # ------------------------------------------------------------ 6: the beach
-    [F(whoosh(.62, 240, 1700), 405.25 + k * .465, .16, .4 * (-1) ** k) for k in range(8)]; [F(tick(1., 2300), 405.25 + k * .465, .16) for k in range(8)]; F(bell(74, 2.6), 409.05, .14)
+    [F(whoosh(.62, 160, 700), 405.25 + k * .465, .12, .4 * (-1) ** k) for k in range(8)]; [F(tick(1., 2300), 405.25 + k * .465, .16) for k in range(8)]; F(bell(74, 2.6), 409.05, .14)
     [F(step_("sand", 220 + k), 411.3 + k * .27, .15, R.uniform(-.4, .3)) for k in range(9)]; F(thud(110, .4) + clunk(190)[:ns(.3)].sum() * 0, 413.6, .2, .3)
     for k, v in enumerate((416.0, 416.9, 417.7, 418.4)): F(bp(nz(.6, 230 + k), 700, 4600) * hump(.6, .2, .3), v, .16, .15 * (-1) ** k)
     c_ = W("n40", "catches") + .05; F(bp(nz(.75, 235), 700, 4600) * hump(.75, .3, .05), c_ - .75, .3); F(thud(64, .7), c_, .6); F(paper(.5, 236), c_ + .02, .4); F(crackle(3, 9, 400, 2600, 237), 421.8, .14); F(snap(300, 9), W("n40", "rubber"), .14)
@@ -216,10 +219,10 @@ if __name__ == "__main__":
     F(crackle(2.4, 5, 400, 2200, 258), 464.6, .12); F(splash(1.8, .5, 260), T["clues2"] - .05, .3); F(bubbles(4.6, 18, 180, 900, 261), T["clues2"], .3); r0 = W("n45", "rotted") - .5; F(snap(240, 11), r0 + .05, .5, -.2); F(snap(290, 12), r0 + .42, .5, .2); F(paper(1., 262) * .6, r0 + .8, .12)
     F(bp(nz(.7, 263), 500, 3200) * hump(.7, .1, .3), 476.9, .22); F(thud(80, .5), 477.5, .2)
     # ------------------------------------------------------------ 8: the microscope, the unknown place, the lost evidence
-    F(clunk(520), 485.2, .14); [F(tick(1., 1500), 487.6 + k * .13, .16) for k in range(6)]; F(clunk(640), 489.2, .16); F(riser(1.2, 200, 3000), 489.3, .16); F(whoosh(1.6, 200, 2400), 490.0, .3)
+    F(clunk(520), 485.2, .14); [F(tick(1., 1500), 487.6 + k * .13, .16) for k in range(6)]; F(clunk(640), 489.2, .16); F(riser(1.2, 200, 1600), 489.3, .10); F(whoosh(1.6, 200, 2400), 490.0, .3)
     [F(bell((86, 89, 93, 84, 88, 91)[k % 6], 2.4), 490.8 + k * .52, .035, .6 * np.sin(k * 2.1)) for k in range(9)]; F(bell(77, 2.6), W("n47", "may"), .16); F(bell(81, 2.6), W("n47", "june"), .16); F(thud(58, 1.2), W("n47", "november"), .5)
     F(groan(1.7, 240, 270, 24), 499.6, .16, .4); F(groan(1.3, 310, 271, 28), 502.6, .12, -.4); [F(thud(56, .5) + groan(.5, 280, 272 + k, 34) * .3, 504.75 + k * .62, .34, .5 - .3 * k) for k in range(2)]
-    o_ = T["evidence2"]; F(clunk(220), o_ + .1, .35); F(drawer(.95, 280), o_ + .15, .5); q_ = W("n49", "own"); F(drawer(1.35, 281), q_ - .1, .45); F(clang(150, 1.6, .7, 282) + np.pad(thud(70, .7), (0, ns(1.6) - ns(.7))), q_ + 1.25, .45); [F(bell(69 - k, 1.6), W("n49", "no") + k * .07, .03, .5 * np.sin(k)) for k in range(8)]
+    o_ = T["evidence2"]; F(clunk(220), o_ + .1, .35); F(drawer(.95, 280), o_ + .15, .5); q_ = W("n49", "own"); F(drawer(1.35, 281), q_ - .1, .45); F(clang(150, 1.6, .7, 282) + np.pad(thud(70, .7), (0, ns(1.6) - ns(.7))), q_ + 1.25, .28); [F(bell(69 - k, 1.6), W("n49", "no") + k * .07, .03, .5 * np.sin(k)) for k in range(8)]
     st_ = W("n50", "stopped") - .15; [F(clunk(150 - 8 * k) + 0, st_ + .04 + k * .3, .55, (.1, -.1, .1, -.1, .1, 0)[k]) for k in range(6)]; [F(thud(60, .9), st_ + .04 + k * .3, .3) for k in range(6)]
     F(thunder(6, .3, 290), 532.9, .4, .3); F(clunk(560), W("n51", "night") - .02, .5); F(boom(2.6, 52, 28), W("n51", "night"), .4); F(splash(1.6, .35, 291), 541.0, .12); F(bubbles(3.4, 10, 260, 900, 292), 541.2, .16); [F(step_("sand", 293 + k), 545.0 + k * .5, .12, -.4 + .14 * k) for k in range(6)]
     F(flap(5.4, 300, 9), 549.1, .22); [F(tick(1., 2500), 549.58 + 1.45 * (1 - (1 - k / 34) ** 1.6), .12) for k in range(34)]; F(thud(60, 1.), 551.1, .4); F(paper(.6, 301), 554.5, .18)
@@ -227,7 +230,7 @@ if __name__ == "__main__":
     print("fx", round(time.time() - T0), flush=True)
 
     # ------------------------------------------------------------ beds follow the pictures
-    BED = dict(open="lake .5", portland="hall .6", seat="cabin .4", note="cabin .55", case="cabin .5", tina="cabin .55", ransom="tarmac .6", circle="cabin .6", bank="lab .45", grudge="cabin .5", land="tarmac .8", bag="cabin .35", chutes="cabin .35", orders="cabin .35", plan="cabin .4", storm="cockpit .6", sent="cabin .55", curtain="cabin .55", plane="jetair .8", red="cockpit .65", flash="gale .9", bump="cockpit .65", reno="cabin .22", fall="fall 1.1", search="woods .6", test="jetair .7", nothing="deepwoods .5", five="woods .5", odds="deepwoods .5", beach="lake .55", numbers="lab .4", map="lab .4", clues="lake .45", algae="lab .5", unknown="attic .8", evidence="lab .45", closed="lab .6", ends="rainlake .75", questions="lake .55", last="lab .3")
+    BED = dict(open="lake .5", portland="hall .6", seat="cabin .4", note="cabin .55", case="cabin .5", tina="cabin .55", ransom="tarmac .6", circle="cabin .6", bank="lab .45", grudge="cabin .5", land="tarmac .8", bag="cabin .35", chutes="cabin .35", orders="cabin .35", plan="cabin .4", storm="cockpit .6", sent="cabin .55", curtain="cabin .55", plane="jetair .8", red="cockpit .65", flash="gale .9", bump="cockpit .65", reno="cabin .22", fall="fall .8", search="woods .6", test="jetair .7", nothing="deepwoods .5", five="woods .5", odds="deepwoods .5", beach="lake .55", numbers="lab .4", map="lab .4", clues="lake .45", algae="lab .5", unknown="attic .8", evidence="lab .45", closed="lab .6", ends="rainlake .75", questions="lake .55", last="lab .3")
     ONE = dict(open1="storm 1.1", note1="jetair .9", tina6="cockpit .6", ransom1="rain .5", ransom5="cabin .5", circle1="jetair .7", circle2="rain .7", bag3="tarmac .8", orders2="cockpit .5", orders3="cabin .35", plan1="jetair .8", plan2="cockpit .55", storm1="tarmac 1.", storm3="cockpit .55", plane1="jetair .85", red2="cockpit .65", red4="gale .8", red5="gale .7", red6="gale .75", bump2="jetair 1.", bump8="cockpit .5", reno1="tarmac .75", search2="under .9", search3="jetair .9", test2="jetair .9", test3="cockpit .6", test4="deepwoods .5", nothing2="lab .35", nothing3="lab .3", five2="woods .55", odds2="deepwoods .4", map3="deepwoods .5", clues2="under 1.", ends2="night .6", questions1="lake .7", last2="lab .3", last3="lab .28")
     segs = []
     for tag, a, b in SHOT:
