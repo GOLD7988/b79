@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut the Shorts of an episode out of the finished film (EP=02-wow by default, EP=03-lake for the lake): python3 scripts/shorts.py <film.mp4> <words.json> <Anton.ttf> <outDir> [clip numbers] [--stills] [--music=<music only.wav>]
+"""Cut the Shorts of an episode out of the finished film (EP=02-wow by default, EP=03-lake for the lake, EP=04-cooper for Cooper): python3 scripts/shorts.py <film.mp4> <words.json> <Anton.ttf> <outDir> [clip numbers] [--stills] [--music=<music only.wav>]
 Every shot has its own crop. A square crop keeps the film's own pixels (no enlarging); wide shots are zoomed out until everything fits."""
 import json, os, subprocess, sys
 import cv2, numpy as np
@@ -27,7 +27,16 @@ if EP == "03-lake":
         5: ("no-answer", 403.9, 462.0, ["DID THE DRILL DO IT?", "THE REPORT *COULD NOT SAY*"], dict(room1=(.47, .66), room3=(.5, .66), room4=(.4, 0), room5=(.57, 0), room6=(.42, 0), room7=(.55, .82), room8=(.5, .86), room9=(.6, 0), report1=(.5, .7), report2=(.5, .72), report3=(.38, .76), report4=(.45, .66), report5=(.42, .66), report6=(.48, .64), report7=(.42, 0), report8=(.46, .84))),
     }
     SKIP = set()
-FULL = {"02-wow": "episodes/02-wow/thumbnail-2-never-came-back.jpg", "03-lake": "episodes/03-lake/thumbnail-1-fisherman.jpg"}[EP]; END = 84      # the last 2.8 s: the full film's own thumbnail and where to find it
+if EP == "04-cooper":
+    CLIPS = {
+        1: ("the-jump", 0.4, 27.6, ["HE JUMPED WITH $200,000", "*NO ONE EVER FOUND HIM*"], dict(open1=(.5, .76), open2=(.5, .66), open3=(.45, 0), open4=(.46, 0))),
+        2: ("the-dummy", 183.2, 198.8, ["THEY GAVE HIM A PARACHUTE", "THAT *COULD NOT OPEN*"], dict(chutes1=(.36, .72), chutes2=(.48, .9), chutes3=(.48, .9), chutes4=(.55, .9), chutes5=(.55, .86), chutes6=(.5, .76))),
+        3: ("last-seen", 243.6, 292.4, ["THE LAST TIME ANYONE", "*SAW D.B. COOPER*"], dict(curtain1=(.46, 0), curtain2=(.5, .6), curtain3=(.5, .66), plane1=(.6, .8), red1=(.5, .7), red2=(.5, .86), red3=(.55, .8), red4=(.5, 0), red5=(.42, .66), red6=(.42, 0), flash1=(.5, 0))),
+        4: ("five-more", 388.8, 405.9, ["FIVE MORE HIJACKERS JUMPED", "*ALL FIVE LIVED*"], dict(five1=(.5, 0), five2=(.5, 1.), five3=(.5, .76), odds1=(.5, .7), odds2=(.47, 0))),
+        5: ("the-boy", 409.0, 446.0, ["A BOY FOUND HIS MONEY", "*8 YEARS LATER*"], dict(beach1=(.36, .72), beach2=(.36, .72), beach3=(.58, .72), beach4=(.47, .6), beach5=(.5, .8), numbers1=(.6, .7), numbers2=(.6, .7), numbers3=(.5, .86))),
+    }
+    SKIP = {"$5,800,"}
+FULL = {"04-cooper": "episodes/04-cooper/thumbnail-1-stairs.jpg", "02-wow": "episodes/02-wow/thumbnail-2-never-came-back.jpg", "03-lake": "episodes/03-lake/thumbnail-1-fisherman.jpg"}[EP]; END = 84      # the last 2.8 s: the full film's own thumbnail and where to find it
 
 
 def text(lines, font, size, maxw):

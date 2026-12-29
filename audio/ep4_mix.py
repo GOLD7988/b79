@@ -261,5 +261,5 @@ if __name__ == "__main__":
     if np.abs(mix).max() > lim:
         from scipy.ndimage import minimum_filter1d, uniform_filter1d
         g = np.minimum(1, lim / np.maximum(np.abs(mix).max(0), 1e-9)); w = ns(.004); mix = mix * uniform_filter1d(minimum_filter1d(g, 2 * w + 1), 2 * w + 1)
-    os.makedirs(f"{EP}/audio", exist_ok=True); write_wav(f"{EP}/audio/mix.wav", mix, 16); np.save(f"{B}/ep4bus.npy", np.stack([x.mean(0)[::4] for x in (vo, mus, fx, beds, mix)]).astype(np.float32))
+    write_wav(f"{B}/ep4music.wav", mus * dbg(3), 16); os.makedirs(f"{EP}/audio", exist_ok=True); write_wav(f"{EP}/audio/mix.wav", mix, 16); np.save(f"{B}/ep4bus.npy", np.stack([x.mean(0)[::4] for x in (vo, mus, fx, beds, mix)]).astype(np.float32))
     print("LUFS %.1f peak %.1f | voice %.1f music %.1f fx %.1f beds %.1f | %ds" % (integrated(mix), true_peak(mix), integrated(vo), integrated(mus), integrated(fx), integrated(beds), time.time() - T0))
