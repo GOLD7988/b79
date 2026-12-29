@@ -16,7 +16,7 @@ Description for all five:
 
 ```
 From the full story: He Jumped Out of a Plane With $200,000. No One Ever Found Him. Watch it on Doomflio.
-Some conversations are dramatized. Voices are synthetic.
+Dialogue comes from crew interviews and FBI files and is shortened. Nobody saw the jump: that scene is imagined. Voices are synthetic.
 © 2026 Doomflio
 #Doomflio #DBCooper #Mystery
 ```
