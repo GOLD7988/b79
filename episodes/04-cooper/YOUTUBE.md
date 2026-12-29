@@ -31,7 +31,7 @@ CHAPTERS
 6:29 Five more hijackers
 6:46 The boy on the beach
 7:12 The numbers match
-7:26 The wrong side of the river
+7:26 The money lay upstream
 7:45 The clues disagree
 8:05 What was on the bill
 8:28 The lost evidence
@@ -47,7 +47,7 @@ HistoryLink, the money on the beach, 1980: https://www.historylink.org/File/2305
 Kaye and Meltzer, Scientific Reports, 2020 (the algae on the bill): https://pmc.ncbi.nlm.nih.gov/articles/PMC7400570/
 Wikipedia: https://en.wikipedia.org/wiki/D._B._Cooper
 
-The characters are drawn stand-ins, not portraits. Nobody saw the jump: the opening shot and the three flashes of lightning are imagined, and the time of 8:13 PM is an estimate from the movement of the tail. Dialogue comes from crew interviews and FBI files, shortened and voiced by actors' voices. The narration and voices are synthetic. Sources disagree on some details, such as the number of passengers and the exact take-off time. The algae study looked at a single bill, and its authors say the method needs confirmation. No suspect is named here because the FBI never confirmed one.
+The characters are drawn stand-ins, not portraits. Nobody saw the jump: the opening shot and the three flashes of lightning are imagined, and the time of 8:13 PM is an estimate from the movement of the tail. Dialogue comes from crew interviews and FBI files and is shortened. The narration and all voices are synthetic. Sources disagree on some details, such as the number of passengers and the exact take-off time. The algae study looked at a single bill, and its authors say the method needs confirmation. No suspect is named here because the FBI never confirmed one.
 
 © 2026 Doomflio. All rights reserved. Do not re-upload or reuse this video without permission.
 
@@ -79,14 +79,14 @@ CHAPTERS
 6:29 Five more hijackers
 6:46 The boy on the beach
 7:12 The numbers match
-7:26 The wrong side of the river
+7:26 The money lay upstream
 7:45 The clues disagree
 8:05 What was on the bill
 8:28 The lost evidence
 8:43 The case goes quiet
 9:10 9,710 bills
 
-The characters are drawn stand-ins, not portraits. Nobody saw the jump: the opening shot and the three flashes of lightning are imagined, and the time of 8:13 PM is an estimate from the movement of the tail. Dialogue comes from crew interviews and FBI files, shortened and voiced by actors' voices. The narration and voices are synthetic. Sources disagree on some details, such as the number of passengers and the exact take-off time. The algae study looked at a single bill, and its authors say the method needs confirmation. No suspect is named here because the FBI never confirmed one.
+The characters are drawn stand-ins, not portraits. Nobody saw the jump: the opening shot and the three flashes of lightning are imagined, and the time of 8:13 PM is an estimate from the movement of the tail. Dialogue comes from crew interviews and FBI files and is shortened. The narration and all voices are synthetic. Sources disagree on some details, such as the number of passengers and the exact take-off time. The algae study looked at a single bill, and its authors say the method needs confirmation. No suspect is named here because the FBI never confirmed one.
 
 © 2026 Doomflio. All rights reserved. Do not re-upload or reuse this video without permission.
 
