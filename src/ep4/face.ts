@@ -1,10 +1,10 @@
 // Faces of the ink figures: the same round white eyes, thick brows and thick mouth line as before, painted fresh each frame on the
 // front of the head. Feelings are sets of numbers, so any two blend without a jump; speech opens the mouth inside the feeling.
-import type { Look } from "./look"; import { INK, mul } from "../lib/toon";
+import type { Look } from "./look"; import { INK, mul } from "../lib/toon"; import { name } from "./marks";
 export type Face = {
   /** upper lid 0 open .. 1 closed, lower lid, eye size, pupil size, gaze */ lid: number; low: number; eye: number; pup: number; px: number; py: number;
   /** brow height, angle (+ angry, - sad), one brow higher, pulled together */ by: number; ba: number; bs: number; fr: number;
-  /** mouth: width, corners, open, teeth together, skew, round */ mw: number; mc: number; mo: number; mt: number; ms: number; mr: number; sweat: number; /** blink */ shut: number; drip?: number; blush?: number;
+  /** mouth: width, corners, open, teeth together, skew, round */ mw: number; mc: number; mo: number; mt: number; ms: number; mr: number; sweat: number; /** blink */ shut: number; drip?: number; blush?: number; /** what the dark glasses mirror */ lens?: HTMLCanvasElement;
 };
 const F = (o: Partial<Face>): Face => ({ lid: 0, low: 0, eye: 0.86, pup: 1, px: 0, py: 0, by: 0, ba: 0, bs: 0, fr: 0, mw: 0.52, mc: 0.05, mo: 0, mt: 0, ms: 0, mr: 0, sweat: 0, shut: 0, ...o });
 export const MOODS = {
@@ -23,7 +23,7 @@ export const MOODS = {
 };
 export type Mood = keyof typeof MOODS;
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a: number, b: number, k: number) => a + (b - a) * k, ss = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-export const mixFace = (a: Face, b: Face, k: number): Face => { const o: any = {}; for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) o[q] = lerp((a as any)[q] ?? 0, (b as any)[q] ?? 0, k); return o; };
+export const mixFace = (a: Face, b: Face, k: number): Face => { const o: any = {}; for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) if (q !== "lens") o[q] = lerp((a as any)[q] ?? 0, (b as any)[q] ?? 0, k); return o; };
 const h1 = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 /** feelings over time with a small overshoot, natural blinks and small eye movements; everything depends on t only */
 export const feel = (keys: [number, Mood | Partial<Face>, number?][], seed = 1) => (t: number, x: Partial<Face> = {}): Face => {
@@ -57,7 +57,7 @@ export const drawFace = (g: CanvasRenderingContext2D, L: Look, f: Face, res: num
   }
   if (L.moustache) { const S = [-1, 1].map((s) => { const u = 0.08 * clamp(f.mc, -1, 1); return [[s * 0.03, -0.375], [s * 0.2, -0.365], [s * 0.4, -0.45 + u]] as P2[]; }); for (const [a, b, d] of S) { line([a, b], 0.2); line([b, d], 0.15); } for (const [a, b, d] of S) { line([a, b], 0.105, L.moustache); line([b, d], 0.055, L.moustache); } }
   if (L.glasses) { for (const s of [-1, 1]) { ell(s * X, Y, 0.345, 0.355, null, 0.07); line([[s * (X + 0.345), Y + 0.05], [s * 1.02, Y + 0.08]], 0.06); } }
-  if (dark) { for (const s of [-1, 1]) { const P: P2[] = []; for (let i = 0; i < 40; i++) { const q = (i / 40) * 2 * Math.PI, c = Math.cos(q), d = Math.sin(q), e = 3, r = (Math.abs(c) ** e + Math.abs(d) ** e) ** (-1 / e); P.push([s * X + c * r * 0.3 * (d < 0 ? 0.94 : 1), Y + 0.01 + d * r * 0.24]); } shape(P, "#3b3559", 0.075); g.save(); path(P, true); g.clip(); shape([[s * X - 0.36, Y + 0.3], [s * X + 0.36, Y + 0.3], [s * X + 0.36, Y - 0.02], [s * X - 0.36, Y - 0.02]], "#2a2442"); shape([[s * X - 0.02, Y + 0.3], [s * X + 0.11, Y + 0.3], [s * X - 0.09, Y - 0.3], [s * X - 0.22, Y - 0.3]], "#8f95bd"); g.restore(); shape(P, null, 0.075); line([[s * (X + 0.29), Y + 0.13], [s * 1.02, Y + 0.12]], 0.085); } line([[-0.1, Y + 0.12], [0.1, Y + 0.12]], 0.085); }
+  if (dark) { for (const s of [-1, 1]) { const P: P2[] = []; const n = f.lens ? 160 : 40; for (let i = 0; i < n; i++) { const q = (i / n) * 2 * Math.PI, c = Math.cos(q), d = Math.sin(q), e = 3, r = (Math.abs(c) ** e + Math.abs(d) ** e) ** (-1 / e); P.push([s * X + c * r * 0.3 * (d < 0 ? 0.94 : 1), Y + 0.01 + d * r * 0.24]); } shape(P, "#3b3559", 0.075); g.save(); path(P, true); g.clip(); shape([[s * X - 0.36, Y + 0.3], [s * X + 0.36, Y + 0.3], [s * X + 0.36, Y - 0.02], [s * X - 0.36, Y - 0.02]], "#2a2442"); if (f.lens) { const m = f.lens, h = 0.52, q = (h * m.width) / m.height; g.save(); g.translate(s * X, Y + 0.01); g.scale(1, -1); g.drawImage(m, -q / 2 - 0.012 * s, -h / 2, q, h); g.restore(); if (s > 0) { g.save(); g.scale(1, -1); name(g, X + 0.075, -(Y - 0.17), 0.021, "#c9d2f2", { sp: 0.2, a: 0.42 }); g.restore(); } g.globalAlpha = 0.09; shape([[s * X - 0.02, Y + 0.3], [s * X + 0.05, Y + 0.3], [s * X - 0.15, Y - 0.3], [s * X - 0.22, Y - 0.3]], "#cfd8ff"); g.globalAlpha = 1; } else shape([[s * X - 0.02, Y + 0.3], [s * X + 0.11, Y + 0.3], [s * X - 0.09, Y - 0.3], [s * X - 0.22, Y - 0.3]], "#8f95bd"); g.restore(); shape(P, null, 0.075); line([[s * (X + 0.29), Y + 0.13], [s * 1.02, Y + 0.12]], 0.085); } line([[-0.1, Y + 0.12], [0.1, Y + 0.12]], 0.085); }
   // mouth
   { const w = f.mw * lerp(0.34, 0.27, f.mr), o = f.mo * 0.36, y0 = (L.moustache ? -0.57 : brim ? -0.49 : -0.44) - Math.min(f.mo, 1) * 0.04, cv = f.mc * 0.13, sk = f.ms * 0.075, top: P2[] = [], bot: P2[] = []; for (let i = 0; i <= 24; i++) { const q = i / 12 - 1, r = lerp(Math.sqrt(Math.max(0, 1 - q * q)), 1 - q ** 8, f.mt), b = y0 - cv * (0.45 - q * q) + sk * q, x = q * w + 0.04 * f.ms; top.push([x, b + o * lerp(lerp(0.34, 0.5, f.mr) * (1 - clamp(f.mc) * 0.8), 0.72, f.mt) * r]); bot.push([x, b - o * lerp(lerp(1, 0.75, f.mr), 0.78, f.mt) * r]); }
     if (o < 0.03) { line(top, L.lips ? 0.085 : 0.094, INKC); if (L.lips) line(top.slice(5, 20), 0.05, L.lips); }

@@ -1,0 +1,7 @@
+// The channel's own marks, hidden in the things of the world: a name on a placard, a stamp on a stair, a maker's name on a pair of glasses.
+export type Ctx = CanvasRenderingContext2D;
+export const NAME = "DOOMFLIO";
+/** the name, h = letter height in pixels, centred on x, y */
+export const name = (g: Ctx, x: number, y: number, h: number, col: string, o: { a?: number; sp?: number; font?: string; rot?: number; al?: CanvasTextAlign; pre?: string; post?: string } = {}) => { g.save(); g.translate(x, y); g.rotate(o.rot ?? 0); g.globalAlpha *= o.a ?? 1; g.fillStyle = col; g.font = `${o.font ?? "600"} ${h * 1.38}px 'Barlow Condensed',sans-serif`; g.textAlign = o.al ?? "center"; g.textBaseline = "middle"; (g as any).letterSpacing = `${(o.sp ?? 0.12) * h}px`; g.fillText((o.pre ?? "") + NAME + (o.post ?? ""), ((o.sp ?? 0.12) * h) / 2, 0); (g as any).letterSpacing = "0px"; g.restore(); };
+/** the sign of the channel: a dark sun with its ring and one bright point */
+export const ring = (g: Ctx, x: number, y: number, r: number, col: string, o: { a?: number; w?: number } = {}) => { g.save(); g.translate(x, y); g.globalAlpha *= o.a ?? 1; g.strokeStyle = g.fillStyle = col; g.lineWidth = r * (o.w ?? 0.2); g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); const a = -0.85, cx = Math.cos(a) * r, cy = Math.sin(a) * r; g.beginPath(); for (let i = 0; i < 8; i++) { const q = a + (i * Math.PI) / 4, l = i % 2 ? r * 0.17 : r * 0.72; g.lineTo(cx + Math.cos(q) * l, cy + Math.sin(q) * l); } g.closePath(); g.fill(); g.restore(); };
