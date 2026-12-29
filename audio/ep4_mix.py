@@ -126,11 +126,11 @@ if __name__ == "__main__":
     if todo:
         with Pool(int(os.environ.get("CPU", 3))) as P:
             for a, (_, y) in zip(todo, P.imap(job, todo)): np.save(name(a), y.astype(np.float32))
-    out = [(a[1][0] if a[0] == "pad" else a[1], np.load(name(a)).astype(float)) for a in jobs]
     loops = {}
-    for (k, q), (key, y) in zip(jobs, out):
-        if k == "pad": M(y, key, .55)
-        else: loops[key] = y
+    for a in jobs:
+        y = np.load(name(a)).astype(float)
+        if a[0] == "pad": M(y, a[1][0], .55)
+        else: loops[a[1]] = y
     print("pads", round(time.time() - T0), flush=True)
     for t0, m, v, p, d in NOTES: M(felt(m2f(m), v, d, int(abs(t0) * 7)), t0, .66, p); m > 60 and M(vibes(m2f(m), v * .5, rng(int(abs(t0) * 9)), 2.6, trem=4.2), t0, .16, -p)
     for a, d, m in CEL: M(cello(m2f(m), d, .55, int(abs(a))), a, .5, -.15)
@@ -250,19 +250,20 @@ if __name__ == "__main__":
     for i, v in enumerate(k64): acc = max(v, a1 * acc + (1 - a1) * v); sm[i] = acc
     duck = np.interp(np.arange(N), np.arange(len(sm)) * 64, sm)
     ir = make_ir(3.0, 5); wet = lambda x: np.stack([signal.oaconvolve(x[c], ir[c])[:N] for c in range(2)]); mus = hp(mus + .28 * wet(mus), 28); fx = hp(fx + .16 * wet(fx), 26)
-    print("levels raw", [round(integrated(x), 1) for x in (mus, fx, beds)], flush=True)
+    loops.clear(); print("levels raw", [round(integrated(x), 1) for x in (mus, fx, beds)], flush=True)
     mus *= dbg(-24.5 - integrated(mus)); fx *= dbg(-21.5 - integrated(fx)); beds *= dbg(-31.0 - integrated(beds)); mus *= dbg(-4.5) ** duck; fx *= dbg(-4.5) ** duck; beds *= dbg(-3.) ** duck
     # speech guard: wherever music + effects come within 11 dB of a line (300-4000 Hz, half a second at a time), step them back for that line only
-    guard = np.zeros(N // 480 + 2); sp = lambda x: signal.sosfilt(signal.butter(2, [300, 4000], "band", fs=SR, output="sos"), x); vb, nb = sp(mono), sp((mus + fx + beds).mean(0)); rms = lambda v: 20 * np.log10(np.sqrt((v ** 2).mean()) + 1e-9)
+    guard = np.zeros(N // 480 + 2); sp = lambda x: signal.sosfilt(signal.butter(2, [300, 4000], "band", fs=SR, output="sos"), x); vb, nb = sp(mono), sp(mus.mean(0) + fx.mean(0) + beds.mean(0)); rms = lambda v: 20 * np.log10(np.sqrt((v ** 2).mean()) + 1e-9)
     for i, (a, b, *_r) in L.items():
         lv = rms(vb[ns(a + LEAD):ns(b + LEAD)])
         for c in np.arange(a, b, .25):
             cut = 11 - (lv - rms(nb[ns(c + LEAD):ns(c + LEAD + .5)]))
             if cut > 0: q = slice(int((c + LEAD - .05) * 100), int((min(c + .5, b) + LEAD) * 100)); guard[q] = np.minimum(guard[q], -min(cut, 11))
-    guard = np.convolve(np.pad(guard, 15, "edge"), np.hanning(31) / np.hanning(31).sum(), "valid")[:len(guard)]; g_ = dbg(1) ** np.interp(np.arange(N), np.arange(len(guard)) * 480, guard); mus *= g_; fx *= g_; beds *= g_; print("guarded seconds", round(float((guard < -1).sum() / 100), 1), "deepest", round(float(guard.min()), 1))
+    guard = np.convolve(np.pad(guard, 15, "edge"), np.hanning(31) / np.hanning(31).sum(), "valid")[:len(guard)]; g_ = dbg(1) ** np.interp(np.arange(N), np.arange(len(guard)) * 480, guard); mus *= g_; fx *= g_; beds *= g_; del vb, nb; print("guarded seconds", round(float((guard < -1).sum() / 100), 1), "deepest", round(float(guard.min()), 1))
     mix = vo + mus + fx + beds; mix *= np.clip((DUR - np.arange(N) / SR) / .8, 0, 1); mix = np.tanh(mix * 1.1) / 1.1; mix *= dbg(-14.3 - integrated(mix)); lim = dbg(-2.6)
     if np.abs(mix).max() > lim:
         from scipy.ndimage import minimum_filter1d, uniform_filter1d
         g = np.minimum(1, lim / np.maximum(np.abs(mix).max(0), 1e-9)); w = ns(.004); mix = mix * uniform_filter1d(minimum_filter1d(g, 2 * w + 1), 2 * w + 1)
     write_wav(f"{B}/ep4music.wav", mus * dbg(3), 16); os.makedirs(f"{EP}/audio", exist_ok=True); write_wav(f"{EP}/audio/mix.wav", mix, 16); np.save(f"{B}/ep4bus.npy", np.stack([x.mean(0)[::4] for x in (vo, mus, fx, beds, mix)]).astype(np.float32))
-    print("LUFS %.1f peak %.1f | voice %.1f music %.1f fx %.1f beds %.1f | %ds" % (integrated(mix), true_peak(mix), integrated(vo), integrated(mus), integrated(fx), integrated(beds), time.time() - T0))
+    lv = [integrated(x) for x in (vo, mus, fx, beds)]; del vo, mus, fx, beds
+    import resource; print("peak memory MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024); print("LUFS %.1f peak %.1f | voice %.1f music %.1f fx %.1f beds %.1f | %ds" % (integrated(mix), true_peak(mix), *lv, time.time() - T0))
