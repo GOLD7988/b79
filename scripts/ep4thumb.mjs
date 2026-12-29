@@ -1,0 +1,5 @@
+// thumbnails of episode 4: node scripts/ep4thumb.mjs <outDir> <name...> [w=3840]   names: fall, or a second of the narration
+import { build } from "esbuild"; import fs from "node:fs"; import { open } from "./ep4.mjs";
+const [dir, ...rest] = process.argv.slice(2), W = +(rest.find((a) => a.startsWith("w="))?.slice(2) ?? 3840), Y = "#ffd23c", js = (await build({ entryPoints: ["src/ep4/film/thumb.ts"], bundle: true, write: false, format: "iife", minify: true, loader: { ".woff2": "dataurl" } })).outputFiles[0].text; fs.mkdirSync(dir, { recursive: true });
+const WORDS = { fall: [["NEVER FOUND", 1850, 1015, 212, Y, "right"]], 8.05: [["NEVER FOUND", 960, 1035, 230, Y, "center"]] };
+const { b, p } = await open(js, W, (W * 9) / 16); for (const n of rest.filter((a) => !a.includes("="))) { const u = await p.evaluate(([n, q]) => { try { return window.thumb(n, q); } catch (e) { return "ERR " + e.stack; } }, [n, WORDS[n]]); if (u.startsWith("ERR")) console.log(n, u.slice(0, 500)); else fs.writeFileSync(`${dir}/${n}.png`, Buffer.from(u.split(",")[1], "base64")); } await b.close();
