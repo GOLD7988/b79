@@ -1,0 +1,2 @@
+// single frames of the movement test: node scripts/ep4grab.mjs <outDir> <w> <h> t,t,t
+import { bundle, open } from "./ep4still.mjs"; import fs from "node:fs"; const [d, w, h, ts] = process.argv.slice(2); fs.mkdirSync(d, { recursive: true }); const { b, p } = await open(await bundle(), +w, +h); for (const t of ts.split(",").map(Number)) { const r = await p.evaluate((t) => window.clip(t), t); fs.writeFileSync(`${d}/t${t.toFixed(2).padStart(6, "0")}.jpg`, Buffer.from(r[0].split(",")[1], "base64")); } await b.close();

@@ -1,0 +1,18 @@
+// Studio for looking at the episode-4 characters: window.still(code, cam, w, h) -> jpeg
+import * as THREE from "three"; import { Stage } from "../ep2/stage"; import { nmat } from "../ep2/light"; import { Puppet, Pose } from "./puppet"; import * as M from "./motion"; import * as F from "./face"; import { LOOKS } from "./look"; import { Actor } from "../film/rig"; import { moods } from "../film/face"; import { LOOKS as OLD } from "../ep3/cast"; import { NOINK } from "../lib/ink"; import { lightAt } from "../ep2/light"; import { untone } from "../lib/shade"; import { CLIP, CUTS, clipFrame } from "./clip";
+let st: Stage, cv: HTMLCanvasElement; const cast: Record<string, Puppet> = {};
+export const actor = (n: string, look: string) => { let a = cast[n]; if (!a) { a = cast[n] = new Puppet(LOOKS[look] ?? (OLD as any)[look]); st.scene.add(a.root); } return a; };
+const olds: Record<string, Actor> = {};
+/** the earlier film's drawing, for comparison */
+const old = (n: string, look: string, x: number, by: number, mood: string, o: any = {}) => { let a = olds[n]; if (!a) { a = olds[n] = new Actor((OLD as any)[look], 1400); a.mesh.layers.set(NOINK); a.proxy.traverse((q) => q.layers.set(NOINK)); st.scene.add(a.mesh, a.proxy); } const k = lightAt(new THREE.Vector3(x, 1.1, 0), 1); a.draw({ root: new THREE.Vector3(x, 0, 0), by, yaw: 0, pitch: 0, tilt: 0, face: moods([[0, mood]], 1)(1.0), t: 1, ...o }, st.cam, k.main.d); a.mat.color.setRGB(...([0, 1, 2].map((i) => Math.min(1.12, (k.amb[i] * 1.2 + k.main.c[i] * 0.8 + k.rim.c[i] * 0.3) * 1.15)) as [number, number, number])); a.mesh.visible = a.proxy.visible = true; };
+(window as any).boot = async (w: number, h: number) => {
+  cv = document.createElement("canvas"); document.body.append(cv); st = new Stage(cv, w, h); st.key.layers.enableAll(); st.scene.background = untone("#8fa3b5"); const S = st.scene;
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), nmat("#b9a58e")); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; S.add(fl); const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 12), nmat("#7f95a8")); wall.position.set(0, 6, -5); wall.receiveShadow = true; S.add(wall); const sk = new THREE.Mesh(new THREE.BoxGeometry(60, 0.22, 0.06), nmat("#e9dfcd")); sk.position.set(0, 0.11, -4.96); S.add(sk);
+  (window as any).M = M; (window as any).F = F; (window as any).THREE = THREE;
+};
+const light = () => st.light({ dir: [-0.55, 0.85, 0.7], at: [0, 0, 0], size: 7, key: [0.72, 0.68, 0.6], amb: [0.34, 0.36, 0.42], sky: [0.05, 0.06, 0.08], fog: ["#8fa3b5", 60, 200] });
+(window as any).still = (code: string, cam: number[], q = 0.92) => { for (const a of Object.values(cast)) a.root.visible = false; for (const a of Object.values(olds)) a.mesh.visible = a.proxy.visible = false; light(); st.look(cam.slice(0, 3), cam.slice(3, 6), cam[6]); st.focus([0, 1, 0], 0); const draw = (n: string, look: string, p: Pose) => { const a = actor(n, look); a.draw(p, st.cam, { boost: 1.15, H: cv.height }); return a; }; const r = new Function("draw", "M", "F", "old", code)(draw, M, F, old); st.render(); return [cv.toDataURL("image/jpeg", q), r ? JSON.stringify(r) : ""]; };
+(window as any).clip = (t: number, q = 0.93) => { for (const a of Object.values(cast)) a.root.visible = false; light(); const j = clipFrame(st, actor, t, cv.height); st.render(); return [cv.toDataURL("image/jpeg", q), j]; }; (window as any).CLIP = CLIP; (window as any).CUTS = CUTS;
+
+/** joints only, no picture: for the movement check */
+(window as any).joints = (t: number) => { for (const a of Object.values(cast)) a.root.visible = false; return clipFrame(st, actor, t, cv.height); };
