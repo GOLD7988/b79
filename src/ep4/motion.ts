@@ -51,7 +51,7 @@ export class Walk {
   /** how much of a walk it is right now (0 standing, 1 full stride) */
   amount(t: number) { const run = this.o.run ?? 0, full = lerp(0.75, 2.2, run) * (this.o.k ?? 1); let a = 0, n = 0; for (let i = -4; i <= 4; i++) { const q = t + i * 0.035; a += q <= this.t0 || q >= this.t1 ? 0 : clamp(this.T[Math.min(this.T.length - 1, Math.max(0, Math.round((q - this.t0) * 120)))].v / full); n++; } return a / n; }
   at(t: number, seed = 0): Partial<Pose> & { root: V3; by: number } {
-    const w = this.way(clamp(t, this.t0, this.t1)), K = this.o.k ?? 1, run = this.o.run ?? 0, a = this.amount(t), F = this.phase(t), g = gait(F * lerp(0.9, 1.5, run), { speed: 1, run }), s = stand(t, seed), p = mixPose(s, g, a) as Partial<Pose>, busy = clamp((this.fEnd - F) * 4) * (t > this.t0 ? 1 : 0); return { ...p, hip: (p.hip ?? 0.85) - 0.012 * busy * (1 - a), fl: this.foot(0, t), fr: this.foot(1, t), root: [w.x, w.y ?? 0, w.z], by: w.by, k: K === 1 ? undefined : undefined };
+    const w = this.way(clamp(t, this.t0, this.t1)), K = this.o.k ?? 1, run = this.o.run ?? 0, a = this.amount(t), F = this.phase(t), g = gait(F * lerp(0.9, 1.5, run), { speed: 1, run }), s = stand(t, seed), p = mixPose(s, g, a) as Partial<Pose>, busy = clamp((this.fEnd - F) * 4) * ss(this.t0, this.t0 + 0.25, t); return { ...p, hip: (p.hip ?? 0.85) - 0.012 * busy * (1 - a), fl: this.foot(0, t), fr: this.foot(1, t), root: [w.x, w.y ?? 0, w.z], by: w.by, k: K === 1 ? undefined : undefined };
   }
 }
 /** a path through points [time, x, z, facing], smooth start and stop between them */
