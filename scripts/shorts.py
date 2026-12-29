@@ -29,7 +29,7 @@ if EP == "03-lake":
     SKIP = set()
 if EP == "04-cooper":
     CLIPS = {
-        1: ("the-jump", 0.4, 27.6, ["HE JUMPED WITH $200,000", "*NO ONE EVER FOUND HIM*"], dict(open1=(.5, .76), open2=(.5, .66), open3=(.45, 0), open4=(.46, 0))),
+        1: ("the-jump", 0.4, 27.6, ["HE JUMPED WITH $200,000", "*NO ONE EVER FOUND HIM*"], dict(open1=(.5, .76), open2=(.5, .66), open3=(.45, 0), open4=(.5, 0))),
         2: ("the-dummy", 183.2, 198.8, ["THEY GAVE HIM A PARACHUTE", "THAT *COULD NOT OPEN*"], dict(chutes1=(.36, .72), chutes2=(.48, .9), chutes3=(.48, .9), chutes4=(.55, .9), chutes5=(.55, .86), chutes6=(.5, .76))),
         3: ("last-seen", 243.6, 292.4, ["THE LAST TIME ANYONE", "*SAW D.B. COOPER*"], dict(curtain1=(.46, 0), curtain2=(.5, .6), curtain3=(.5, .66), plane1=(.6, .8), red1=(.5, .7), red2=(.5, .86), red3=(.55, .8), red4=(.5, 0), red5=(.42, .66), red6=(.42, 0), flash1=(.5, 0))),
         4: ("five-more", 388.8, 405.9, ["FIVE MORE HIJACKERS JUMPED", "*ALL FIVE LIVED*"], dict(five1=(.5, 0), five2=(.5, 1.), five3=(.5, .76), odds1=(.5, .7), odds2=(.47, 0))),
