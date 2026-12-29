@@ -8,6 +8,8 @@ export class Ep4 extends Ep {
   put(n: string, l: string, p: Pose, o: { boost?: number; res?: number; vis?: number; tint?: number[]; floor?: boolean; cheat?: number; ink?: number; /** we look through the eyes of this one */ noHead?: boolean; /** runs when the figure stands in its pose: hang things on it */ then?: (a: Puppet) => void } = {}) { this.late.push(() => { const a = this.fig(n, l, o.res ?? 1024); a.draw(p, this.st.cam, { H: this.st.canvas.height, ...o }); a.headG.visible = !o.noHead; o.then?.(a); }); }
   /** where the head of a figure will be, before the camera is placed: [matrix of the head in the world] */
   headOf(n: string, l: string, p: Pose, res = 1024) { const a = this.fig(n, l, res); a.draw(p, this.st.cam, { H: this.st.canvas.height, cheat: 0 }); a.headG.updateWorldMatrix(true, false); return a.headG.matrixWorld.clone(); }
-  render(v: number) { for (const a of Object.values(this.all)) a.root.visible = false; if (this.st.cam.view?.enabled) this.st.cam.clearViewOffset(); return super.render(v); }
+  /** close shots of a hand that holds something: no line of the thing shows through the fingers */
+  grip() { this.st.ink.hands(true); }
+  render(v: number) { this.st.ink.hands(false); for (const a of Object.values(this.all)) a.root.visible = false; if (this.st.cam.view?.enabled) this.st.cam.clearViewOffset(); return super.render(v); }
 }
 export { THREE };

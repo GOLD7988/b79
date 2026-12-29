@@ -115,6 +115,7 @@ uniform float fadeNear;
 uniform float fadeFar;
 uniform float strength;
 uniform float useMain;
+uniform vec2 tight;   // how much nearer a character must be to hide a line behind it
 uniform float pxScale;   // output px per 1080x1920 px
 uniform vec2 fogRange;   // scene fog near / far (m); far <= near = no fog tint
 uniform float fogStart;  // ink stays pure black up to here (m), then tints toward the fog colour
@@ -150,7 +151,7 @@ void main() {
     zm = min(zm, dist(tMainDepth, vUv - vec2(texel.x, 0.0)));
     zm = min(zm, dist(tMainDepth, vUv + vec2(0.0, texel.y)));
     zm = min(zm, dist(tMainDepth, vUv - vec2(0.0, texel.y)));
-    if (zm < zc * 0.985 - 0.03) { gl_FragColor = vec4(0.0); return; }
+    if (zm < zc * tight.x - tight.y) { gl_FragColor = vec4(0.0); return; }
   }
 
   float t = clamp(log(zc / dNear) / log(dFar / dNear), 0.0, 1.0);
@@ -283,7 +284,7 @@ export class InkPass extends Pass {
       creaseScale: { value: o.creaseScale }, depthLo: { value: o.depthLo }, depthHi: { value: o.depthHi },
       cosLo: { value: Math.cos((o.angleLo * Math.PI) / 180) }, cosHi: { value: Math.cos((o.angleHi * Math.PI) / 180) },
       concaveGain: { value: o.concaveGain }, farOpacity: { value: o.farOpacity },
-      fadeNear: { value: o.fadeNear }, fadeFar: { value: o.fadeFar }, strength: { value: o.strength }, useMain: { value: 0 }, pxScale: { value: 1 }, fogRange: { value: new THREE.Vector2(0, 0) }, fogStart: { value: 60 },
+      fadeNear: { value: o.fadeNear }, fadeFar: { value: o.fadeFar }, strength: { value: o.strength }, useMain: { value: 0 }, tight: { value: new THREE.Vector2(0.985, 0.03) }, pxScale: { value: 1 }, fogRange: { value: new THREE.Vector2(0, 0) }, fogStart: { value: 60 },
     });
     this.compMat = fs(COMP_FRAG, {
       inputBuffer: { value: null }, tMask: { value: this.maskRT.texture }, tNormal: { value: this.rt.texture },
@@ -295,6 +296,9 @@ export class InkPass extends Pass {
     this.quad.frustumCulled = false;
     this.fsScene.add(this.quad);
   }
+
+  /** true: a hand hides the lines of the thing it holds, however close they are */
+  hands(on: boolean) { (this.maskMat.uniforms.tight.value as THREE.Vector2).set(on ? 0.998 : 0.985, on ? 0.002 : 0.03); }
 
   /** live tuning, e.g. ink.set({ widthNear: 4.2, concaveGain: 0.5 }) */
   set(options: InkOptions) {
