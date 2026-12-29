@@ -1,0 +1,13 @@
+// The rest of the places, collected: every builder gives { R, ... }
+import * as THREE from "three"; import { adder, rb } from "../../ep2/sets"; import { nmat } from "../../ep2/light"; import { PI, V, cyl, plane, sheet, txt } from "./places1"; import { name } from "../marks";
+/** the back end of the cabin: the door to the stairs, the seat on it for the attendant, the phone, an ashtray, a trolley */
+const aft = (R: THREE.Group) => { const a = adder(R), door = new THREE.Group(), d = adder(door), gr = nmat("#a8b0bd"), dk = nmat("#5a647c"); d(rb(1.0, 1.92, 0.05, 0.02), gr, [0, 0.96, 0.34]); d(rb(0.78, 0.8, 0.02, 0.02), nmat("#97a0b0"), [0, 1.42, 0.372]); d(rb(0.05, 0.2, 0.05, 0.02), nmat("#c23b34"), [0.38, 1.1, 0.4]); d(plane(0.34, 0.1), nmat("#ffffff", sheet("aftdoor", 340, 100, "#e9e2d2", (g) => txt(g, "AFT STAIR", 170, 53, 58, "#8a3a34", { w: 700, sp: 3 }))), [0, 1.66, 0.384]); R.add(door);
+  const jump = new THREE.Group(), j = adder(jump); j(rb(0.46, 0.1, 0.4, 0.04), nmat("#4f5f86"), [0, 0.42, 0.62]); j(rb(0.46, 0.6, 0.08, 0.04), nmat("#4f5f86"), [0, 0.82, 0.42]); j(rb(0.4, 0.34, 0.05, 0.02), dk, [0, 0.22, 0.5]); jump.visible = false; R.add(jump);
+  // phone on the wall by the door
+  const ph = new THREE.Group(), p = adder(ph); p(rb(0.13, 0.26, 0.05, 0.02), dk, [0, 0, 0]); p(rb(0.04, 0.02, 0.03, 0.005), nmat("#f3ecdc"), [0, 0.1, 0.035]); ph.position.set(-0.72, 1.42, 0.63); R.add(ph);
+  const ash = new THREE.Group(), s = adder(ash); s(rb(0.09, 0.05, 0.07, 0.012), nmat("#9aa3b4"), [0, 0, 0]); s(rb(0.075, 0.004, 0.055, 0.002), nmat("#2b2838"), [0, 0.0255, 0]); ash.visible = false; R.add(ash);
+  // food trolley with the caterer's plate
+  const cart = new THREE.Group(), c = adder(cart); c(rb(0.32, 0.78, 0.6, 0.03), nmat("#c9d1dc"), [0, 0.52, 0]); c(rb(0.34, 0.04, 0.62, 0.02), nmat("#8c94a6"), [0, 0.93, 0]); c(plane(0.28, 0.3), nmat("#ffffff", sheet("cart", 560, 600, "#c23b34", (g) => { g.strokeStyle = "#f3ecdc"; g.lineWidth = 10; g.strokeRect(20, 20, 520, 560); name(g, 280, 240, 74, "#f3ecdc", { sp: 0.1 }); txt(g, "CATERING", 280, 350, 70, "#f3ecdc", { sp: 8 }); })), [0, 0.6, 0.302]); for (const q of [-1, 1]) for (const w of [-0.24, 0.24]) c(cyl(0.05, 0.05, 0.03, 14), nmat("#2b2838"), [q * 0.12, 0.05, w], [0, 0, PI / 2]); for (let i = 0; i < 4; i++) c(cyl(0.03, 0.025, 0.09, 14), nmat(["#f3ecdc", "#e0a04a"][i % 2]), [-0.08 + 0.055 * i, 0.99, 0.1 - 0.07 * (i % 2)]); cart.visible = false; R.add(cart); void V;
+  return { door, jump, phone: ph, ash, cart }; };
+import { bank, cockpit, field4 } from "./places2";
+export const MORE = { aft, sets: { cockpit, tarmac: field4, bank } as Record<string, (e: any) => any> };
